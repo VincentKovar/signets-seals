@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signet &amp; Seal — 5-House Backs &amp; Myriorama Mosaic Sheet</title>
+<style>
+  :root {
+    --ink: #181A1B;
+    --vellum: #F4EFE4;
+    --solis-ink: #A67C00;
+    --solis-bg: #F6F0DF;
+    --lantern-ink: #4A5B6B;
+    --lantern-bg: #ECF0F3;
+    --verdant-ink: #275A3A;
+    --verdant-bg: #EBF1EC;
+    --cairn-ink: #3E4042;
+    --cairn-bg: #EAEAE8;
+    --anvil-ink: #9E2E22;
+    --anvil-bg: #F5EBE8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1E2022;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .toolbar {
+    width: 8.5in;
+    background: #141618;
+    color: #EDE6D6;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+
+  .toolbar strong { color: #D8B24B; letter-spacing: 0.05em; }
+
+  .toolbar button {
+    background: #9E2E22;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    background: #ffffff;
+    padding: 0.35in 0.45in;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 0.32in;
+  }
+
+  .section-label {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #3E4042;
+    border-bottom: 1px solid #C8C2B4;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* 5-House Row */
+  .house-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1.44in);
+    gap: 0.1in;
+    justify-content: center;
+  }
+
+  .card {
+    position: relative;
+    border: 1.25px solid var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    overflow: hidden;
+  }
+
+  .card.mini {
+    width: 1.44in;
+    height: 2.02in; /* Scaled poker aspect ratio for 5-across review */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.09in;
+  }
+
+  .card.mini::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid currentColor;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .house-header {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 6pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .house-emblem {
+    width: 0.85in;
+    height: 0.85in;
+    z-index: 2;
+  }
+
+  .house-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .code-zone {
+    width: 100%;
+    border-top: 1px dashed currentColor;
+    padding-top: 3px;
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 5.8pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    z-index: 2;
+  }
+
+  .solis   { background: var(--solis-bg);   color: var(--solis-ink); }
+  .lantern { background: var(--lantern-bg); color: var(--lantern-ink); }
+  .verdant { background: var(--verdant-bg); color: var(--verdant-ink); }
+  .cairn   { background: var(--cairn-bg);   color: var(--cairn-ink); }
+  .anvil   { background: var(--anvil-bg);   color: var(--anvil-ink); }
+
+  /* Myriorama 4-Card Flush Strip */
+  .myrio-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .myrio-strip {
+    display: flex;
+    gap: 0; /* Flush edge-to-edge to preview seamless horizon */
+    border: 1.5px solid var(--ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  }
+
+  .myrio-card {
+    width: 1.85in;
+    height: 2.95in;
+    position: relative;
+    border-right: 1px dashed rgba(24,26,27,0.45);
+    background: var(--vellum);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .myrio-card:last-child { border-right: none; }
+
+  .myrio-card svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .myrio-tag {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 6pt;
+    font-weight: 700;
+    background: rgba(244,239,228,0.88);
+    color: var(--ink);
+    padding: 1px 4px;
+    border: 0.75px solid var(--ink);
+    letter-spacing: 0.05em;
+  }
+
+  .notes-box {
+    background: #F7F4EC;
+    border: 1px solid #C8C2B4;
+    padding: 10px 14px;
+    font-size: 7.8pt;
+    line-height: 1.4;
+    color: #2B2D2F;
+  }
+
+  .notes-box strong { color: var(--ink); }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  @media print {
+    body { background: none; padding: 0; }
+    .toolbar { display: none; }
+    .sheet { box-shadow: none; padding: 0.25in 0.4in; width: 100%; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div><strong>SIGNET &amp; SEAL</strong> — 5-House Backs + Seamless Myriorama Panoramic Mosaic</div>
+  <button onclick="window.print()">Print Sheet</button>
+</div>
+
+<div class="sheet">
+
+  <!-- SECTION 1: FIVE HOUSE CARD BACKS -->
+  <div>
+    <div class="section-label">
+      <span>01 // Five-House Card Back Specs (Mock Codes)</span>
+      <span>Scale: 100% | Background Graphics: ON</span>
+    </div>
+    <div class="house-row">
+
+      <!-- House Solis -->
+      <div class="card mini solis">
+        <div class="house-header">House I</div>
+        <svg class="house-emblem" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <polygon points="50,10 59,36 86,36 64,53 72,79 50,63 28,79 36,53 14,36 41,36" fill="currentColor" opacity="0.9"/>
+          <circle cx="50" cy="50" r="10" fill="#F6F0DF" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <div class="house-name">Solis</div>
+        <div class="code-zone">SOL-B01-014-7</div>
+      </div>
+
+      <!-- House Lantern -->
+      <div class="card mini lantern">
+        <div class="house-header">House II</div>
+        <svg class="house-emblem" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="50,14 74,50 50,86 26,50" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <polygon points="50,24 64,50 50,76 36,50" fill="currentColor" opacity="0.22"/>
+          <circle cx="50" cy="50" r="7" fill="currentColor"/>
+          <line x1="50" y1="6" x2="50" y2="14" stroke="currentColor" stroke-width="2"/>
+          <line x1="50" y1="86" x2="50" y2="94" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <div class="house-name">Lantern</div>
+        <div class="code-zone">LAN-STR-003-K</div>
+      </div>
+
+      <!-- House Verdant -->
+      <div class="card mini verdant">
+        <div class="house-header">House III</div>
+        <svg class="house-emblem" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <path d="M50,20 C68,20 74,40 62,54 C56,61 52,61 52,72 L48,72 C48,61 44,61 38,54 C26,40 32,20 50,20 Z" fill="currentColor" opacity="0.88"/>
+          <path d="M48,72 Q36,80 28,84 M50,72 L50,86 M52,72 Q64,80 72,84" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="house-name">Verdant</div>
+        <div class="code-zone">VRD-B01-088-2</div>
+      </div>
+
+      <!-- House Cairn -->
+      <div class="card mini cairn">
+        <div class="house-header">House IV</div>
+        <svg class="house-emblem" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="26" y="64" width="48" height="14" rx="7" fill="currentColor"/>
+          <rect x="33" y="48" width="34" height="13" rx="6" fill="currentColor" opacity="0.82"/>
+          <rect x="40" y="34" width="20" height="11" rx="5" fill="currentColor" opacity="0.68"/>
+          <circle cx="50" cy="25" r="6" fill="currentColor"/>
+        </svg>
+        <div class="house-name">Cairn</div>
+        <div class="code-zone">CRN-PR-005-M</div>
+      </div>
+
+      <!-- House Anvil -->
+      <div class="card mini anvil">
+        <div class="house-header">House V</div>
+        <svg class="house-emblem" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2,2"/>
+          <path d="M18,38 L70,38 Q84,38 86,44 Q74,50 64,52 L64,62 L74,72 L28,72 L38,62 L38,52 L28,48 Q18,44 18,38 Z" fill="currentColor"/>
+        </svg>
+        <div class="house-name">Anvil</div>
+        <div class="code-zone">ANV-B01-112-9</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: MYRIORAMA SEAMLESS 4-CARD PANORAMA -->
+  <div class="myrio-wrap">
+    <div class="section-label" style="width: 100%;">
+      <span>02 // Myriorama Mosaic Backs — Shuffle Into Any Order</span>
+      <span>Locked Horizon Y=62% | Waterline Y=78%</span>
+    </div>
+
+    <div class="myrio-strip">
+
+      <!-- TILE A: House Solis — Observatory & Sunlit Ridge -->
+      <div class="myrio-card">
+        <span class="myrio-tag">MYR-A // SOL</span>
+        <svg viewBox="0 0 185 295" preserveAspectRatio="none">
+          <!-- Shared Sky Gradient -->
+          <rect width="185" height="295" fill="#F2EAD8"/>
+          <rect width="185" height="120" fill="#E3D7BA" opacity="0.55"/>
+          <!-- Distant Cloud Band (Locked Y=65..78) -->
+          <path d="M0,72 Q45,58 92,70 T185,72 L185,84 L0,84 Z" fill="#FCF9F2" opacity="0.7"/>
+          <!-- Sun Ring -->
+          <circle cx="92" cy="112" r="28" fill="none" stroke="#A67C00" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <circle cx="92" cy="112" r="14" fill="#D8B24B" opacity="0.45"/>
+          <!-- Locked Horizon Ridge (Starts & Ends at Y=183 = 62%) -->
+          <path d="M0,183 L32,162 L68,144 L95,126 L124,148 L156,166 L185,183 L185,230 L0,230 Z" fill="#6F6755"/>
+          <!-- Observatory Dome on Peak -->
+          <path d="M78,136 Q95,114 112,136 Z" fill="#A67C00" stroke="#181A1B" stroke-width="1"/>
+          <rect x="80" y="136" width="30" height="12" fill="#EDE6D6" stroke="#181A1B" stroke-width="1"/>
+          <!-- Locked Waterline & Foreground (Y=230 = 78%) -->
+          <rect x="0" y="230" width="185" height="65" fill="#3B4952"/>
+          <line x1="0" y1="230" x2="185" y2="230" stroke="#181A1B" stroke-width="1.2"/>
+          <!-- Vault Signet Arc -->
+          <path d="M22,265 Q92,240 162,265" fill="none" stroke="#D8B24B" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="80" y="284" font-family="monospace" font-size="8" fill="#F2EAD8" font-weight="bold">ARC-I</text>
+        </svg>
+      </div>
+
+      <!-- TILE B: House Lantern — Watchtower & Signal Beam -->
+      <div class="myrio-card">
+        <span class="myrio-tag">MYR-B // LAN</span>
+        <svg viewBox="0 0 185 295" preserveAspectRatio="none">
+          <rect width="185" height="295" fill="#F2EAD8"/>
+          <rect width="185" height="120" fill="#E3D7BA" opacity="0.55"/>
+          <path d="M0,72 Q50,62 110,73 T185,72 L185,84 L0,84 Z" fill="#FCF9F2" opacity="0.7"/>
+          <!-- Signal Beam sweeping left/right -->
+          <polygon points="92,118 0,94 0,142" fill="#4A5B6B" opacity="0.16"/>
+          <polygon points="92,118 185,102 185,134" fill="#4A5B6B" opacity="0.16"/>
+          <!-- Locked Horizon Ridge (Y=183) -->
+          <path d="M0,183 L40,174 L76,158 L112,158 L148,175 L185,183 L185,230 L0,230 Z" fill="#5D6469"/>
+          <!-- Diamond Watchtower -->
+          <polygon points="82,162 102,162 97,114 87,114" fill="#4A5B6B" stroke="#181A1B" stroke-width="1"/>
+          <polygon points="92,100 101,114 92,122 83,114" fill="#ECF0F3" stroke="#181A1B" stroke-width="1"/>
+          <!-- Locked Waterline (Y=230) -->
+          <rect x="0" y="230" width="185" height="65" fill="#3B4952"/>
+          <line x1="0" y1="230" x2="185" y2="230" stroke="#181A1B" stroke-width="1.2"/>
+          <!-- Reflection Ripple -->
+          <line x1="65" y1="242" x2="119" y2="242" stroke="#ECF0F3" stroke-width="1.2" opacity="0.5"/>
+          <line x1="74" y1="252" x2="110" y2="252" stroke="#ECF0F3" stroke-width="1" opacity="0.35"/>
+          <text x="76" y="284" font-family="monospace" font-size="8" fill="#F2EAD8" font-weight="bold">ARC-II</text>
+        </svg>
+      </div>
+
+      <!-- TILE C: House Verdant — Ancient Canopy & Rooted Causeway -->
+      <div class="myrio-card">
+        <span class="myrio-tag">MYR-C // VRD</span>
+        <svg viewBox="0 0 185 295" preserveAspectRatio="none">
+          <rect width="185" height="295" fill="#F2EAD8"/>
+          <rect width="185" height="120" fill="#E3D7BA" opacity="0.55"/>
+          <path d="M0,72 Q60,55 120,74 T185,72 L185,84 L0,84 Z" fill="#FCF9F2" opacity="0.7"/>
+          <!-- Locked Horizon Ridge (Y=183) -->
+          <path d="M0,183 L28,168 L66,178 L118,164 L158,176 L185,183 L185,230 L0,230 Z" fill="#4E5E4F"/>
+          <!-- Giant Tree Silhouette -->
+          <rect x="86" y="148" width="12" height="46" fill="#275A3A"/>
+          <circle cx="92" cy="132" r="24" fill="#275A3A"/>
+          <circle cx="72" cy="144" r="16" fill="#36704A"/>
+          <circle cx="114" cy="144" r="16" fill="#36704A"/>
+          <!-- Stone Causeway / Roots -->
+          <path d="M0,210 Q92,196 185,210" fill="none" stroke="#EDE6D6" stroke-width="2" opacity="0.6"/>
+          <!-- Locked Waterline (Y=230) -->
+          <rect x="0" y="230" width="185" height="65" fill="#3B4952"/>
+          <line x1="0" y1="230" x2="185" y2="230" stroke="#181A1B" stroke-width="1.2"/>
+          <path d="M40,260 Q92,238 144,260" fill="none" stroke="#85B093" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="74" y="284" font-family="monospace" font-size="8" fill="#F2EAD8" font-weight="bold">ARC-III</text>
+        </svg>
+      </div>
+
+      <!-- TILE D: House Anvil/Cairn — Standing Stones & Forge Chimney -->
+      <div class="myrio-card">
+        <span class="myrio-tag">MYR-D // ANV</span>
+        <svg viewBox="0 0 185 295" preserveAspectRatio="none">
+          <rect width="185" height="295" fill="#F2EAD8"/>
+          <rect width="185" height="120" fill="#E3D7BA" opacity="0.55"/>
+          <path d="M0,72 Q42,60 98,74 T185,72 L185,84 L0,84 Z" fill="#FCF9F2" opacity="0.7"/>
+          <!-- Smoke Plume rising into sky band -->
+          <path d="M126,112 Q118,92 132,76 Q142,64 128,46" fill="none" stroke="#3E4042" stroke-width="6" opacity="0.22" stroke-linecap="round"/>
+          <!-- Locked Horizon Ridge (Y=183) -->
+          <path d="M0,183 L36,164 L82,150 L122,162 L156,170 L185,183 L185,230 L0,230 Z" fill="#594F49"/>
+          <!-- Standing Cairn Arch + Forge Stack -->
+          <rect x="44" y="142" width="14" height="36" fill="#3E4042" stroke="#181A1B" stroke-width="0.9"/>
+          <rect x="68" y="148" width="14" height="30" fill="#3E4042" stroke="#181A1B" stroke-width="0.9"/>
+          <rect x="40" y="136" width="46" height="8" fill="#3E4042" stroke="#181A1B" stroke-width="0.9"/>
+          <rect x="118" y="114" width="16" height="58" fill="#9E2E22" stroke="#181A1B" stroke-width="1"/>
+          <!-- Locked Waterline (Y=230) -->
+          <rect x="0" y="230" width="185" height="65" fill="#3B4952"/>
+          <line x1="0" y1="230" x2="185" y2="230" stroke="#181A1B" stroke-width="1.2"/>
+          <path d="M24,256 Q92,272 160,256" fill="none" stroke="#D96B5D" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <text x="76" y="284" font-family="monospace" font-size="8" fill="#F2EAD8" font-weight="bold">ARC-IV</text>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DESIGN & PLAYTEST NOTES -->
+  <div class="notes-box">
+    <strong>MYRIORAMA PUZZLE PRINCIPLE:</strong> Every tile pins its horizon at exactly <code>Y=62%</code>, cloud band at <code>Y=26%</code>, and waterline at <code>Y=78%</code>. Because all four left/right edges meet at identical heights, players can shuffle them into <code>4! = 24</code> continuous landscapes.
+    <div class="notes-grid">
+      <div><strong>• Visual Continuity:</strong> Rearranging <code>MYR-A → MYR-B → MYR-C → MYR-D</code> changes which house landmark flanks the watchtower signal beam without breaking the skyline.</div>
+      <div><strong>• Hidden Vault Mechanic:</strong> Only the target permutation (e.g., matching the Roman numerals or aligning the Signet arc marks in the water) reveals the correct 4-card sequence for cracking a Seal.</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
