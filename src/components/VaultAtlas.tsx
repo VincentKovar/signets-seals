@@ -133,7 +133,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
               25 Clue Vaults · Signet Card Duels · Co-op Seal Chambers &amp; Dunbar Guilds
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-stone-900 leading-tight">
-              Uncover the 25 Signet Vaults Together
+              Unseal the 25 Signet Vaults Together
             </h1>
             <p className="text-base text-stone-700 leading-relaxed max-w-xl">
               Journey across five floating Signet Houses, duel with custom Cipher-Shift and Resonance cards, crack
@@ -202,7 +202,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
         <div className="lg:col-span-7 bg-white/95 border border-emerald-900/15 rounded-2xl p-6 space-y-4 shadow-md shadow-emerald-950/10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-bold text-stone-900">The 25 Clue Vaults</h2>
+              <h2 className="text-xl font-bold text-stone-900">The 25 Signet Vaults</h2>
               <p className="text-xs text-stone-600">Select any sealed vault to inspect its clue riddle and rewards.</p>
             </div>
             <div className="flex flex-wrap items-center gap-1 p-1 bg-emerald-50 border border-emerald-200/70 rounded-lg">

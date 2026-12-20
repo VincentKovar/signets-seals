@@ -960,7 +960,7 @@ export const CLUE_VAULTS_25: ClueVault[] = Array.from({ length: 25 }, (_, index)
       cipherPrompt: 'Automatically awarded to every newly sworn Explorer.',
       cipherHash: '8f3d4d09d73c92522c24bb7aa9f22b09c74618df4396b6fc9dab6ab42cd7fe25',
       loreEntry:
-        'Five centuries ago, five sibling archivists divided the Master Formula into 25 encrypted Clues scattered across continents.',
+        'Five centuries ago, five sibling archivists divided The Great Secret into 25 pieces and locked them behind the seals of their five signet rings. Now, the world is out of balance and the Great Secret must once again be brought into the open',
       rewardShards: 25,
       rewardCardId: 'solis_falconer',
       unlockMethod: 'starter',

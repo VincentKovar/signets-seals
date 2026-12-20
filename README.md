@@ -20,6 +20,8 @@
 
 Designed for **game producers, brand leaders, experiential marketers, and puzzle enthusiasts**, every game loop doubles as a natural, non-intrusive surface for **real-world collectibles, retail/event cipher codes, co-branded card drops, referral-driven guilds, and sustained player retention**.
 
+> **Note for Prospective Clients & Partners:** While the Signet House names, puzzle design, and core game concepts are **human-generated**, the current visual artwork is **AI-generated and should be considered FPO (for placement only)**. *The Five Signets* framework is designed to be modular and adaptable to a wide range of third-party IP, brand campaigns, and marketing use-cases.
+>
 > **Contact & Collaboration:** Built by [@VincentKovar](https://github.com/VincentKovar) — reach out on GitHub for partnerships, custom brand activations, or production development inquiries.
 
 ---
@@ -324,6 +326,13 @@ Interested in adapting **Signet & Seal: 25 Vaults** for a brand promotion, live 
 ---
 
 ## Changelog
+
+### Deterministic Engine, CardArena Refactor & Playtest Tooling (Dec 19–20, 2026)
+- **3-Layer Deterministic Rules Engine (`src/engine/`)**: Added `types.ts`, data-driven `cards.json` (32 cards), `catalogAdapter.ts`, `engine.ts` (`RulesEngine`), and `replay.ts` (`MatchRecorder`, keeping `actionHistory` and `targetSelections` outside `GameState`). Patched `RulesEngine` so illegal commands return the original `GameState` reference before cloning (preventing `MatchRecorder` from logging rejected actions), enforced `activePlayerId` turn ownership, restricted `INTERCEPT` / `CHOSEN_AGENT` targeting / state-based defeats to valid `AGENT` definitions, capped `maxWax` and `wax` at `MAX_WAX_CAP` (`12`) on `SEAL_CARD`, and guarded `runStateBasedChecks()` against unknown `definitionId` values.
+- **`CardArena` Single-Source-of-Truth Refactor & Replay Export**: Rewired all player and bot actions (`SEAL_CARD`, `PLAY_CARD`, `CRACK_SEAL`, `INTERCEPT`, `END_TURN`, and `WAITING_FOR_TARGET` selection) through `RulesEngine` and `MatchRecorder`; drove displayed stats, Wax/Clue counters, and disabled states strictly from `GameState` and `getEffectivePower()` / `getEffectiveWillpower()`; added rejected-command toast/shake feedback, `SEALED SHUT` card badges, and a subtle **Export Replay** JSON toolbar button with download, clipboard copy, and preview copy-fallback modal (`src/components/CardArena.tsx`, `src/components/CardVisual.tsx`, `src/index.css`).
+- **Playtest Balance Checklist & Post-Game Summary Banner**: Added `docs/PLAYTEST_BALANCE_CHECKLIST.md` and a compact summary banner inside the game-over overlay showing **Winning House Pair**, **Going First?**, **Final Turn #**, and **Cards Left in Deck** (derived strictly from `GameState` and `ENGINE_CARD_CATALOG`) with a one-click **Copy Log Row** button formatted for the checklist table (`src/components/CardArena.tsx`).
+- **Test Harness & Pre-Commit Security Hardening**: Added `testEngine.ts` (full-turn and replay simulation) and `src/engine/edgeCases.test.ts` (10 edge-case tests + 4 bug probes), audited the codebase for secrets/keys, documented runtime env placeholders (`NODE_ENV`, `DISABLE_HMR`) in `.env.example`, and expanded `.gitignore` to block local credentials, Firebase debug artifacts, `.aistudio/`, compiled `server.js`, and exported replay JSONs.
+- **Vault Atlas Copy Updates**: Updated the hero headline to *"Unseal the 25 Signet Vaults Together"*, renamed the tracker heading to *"The 25 Signet Vaults"*, and refreshed the Clue `#01` opening lore entry (`src/components/VaultAtlas.tsx`, `src/data/inkboundCatalog.ts`).
 
 ### Recent Stability, Security & Gameplay Updates
 - **25-Vault Progression Overhaul (`#01`–`#25`)**: Replaced every even Vault (`#02`–`#24`) with sequential **Best-of-3 Card Arena** series unlocks (win 2 of 3 matches per even Vault), moved Co-op Seal Chambers to `#07`, `#15`, and `#23`, kept `#09`, `#17`, and `#25` as Vault Atlas riddles, and turned `#03`, `#05`, `#11`, `#13`, `#19`, and `#21` into hard-copy physical Puzzle Card unlocks with a printable sample cards modal (`src/data/inkboundCatalog.ts`, `src/context/GameSessionContext.tsx`, `src/components/VaultAtlas.tsx`, `src/components/CardArena.tsx`, `src/components/CoopPuzzles.tsx`, `server.ts`).
