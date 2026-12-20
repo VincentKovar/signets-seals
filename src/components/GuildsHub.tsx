@@ -3,6 +3,7 @@ import { Shield, Users, UserPlus, LogOut, Crown } from 'lucide-react';
 import { DUNBAR_TIERS, HOUSE_META } from '../data/inkboundCatalog';
 import { useGameSession } from '../context/GameSessionContext';
 import { HouseSymbol } from './HouseSymbol';
+import { DunbarPodExplorer } from './DunbarPodExplorer';
 import type { DunbarRing, HouseId } from '../types/game';
 
 export const GuildsHub: React.FC = () => {
@@ -35,6 +36,16 @@ export const GuildsHub: React.FC = () => {
   };
 
   const onlineSet = new Set(presence.map((p) => p.uid));
+  const tierTitleByKey = (key: DunbarRing) =>
+    DUNBAR_TIERS.find((t) => t.key === key)?.title ?? key;
+  const activeTierCounts: Record<DunbarRing, number> | undefined = currentGuild
+    ? {
+        inner: currentGuild.innerCount,
+        sympathy: currentGuild.sympathyCount,
+        affinity: currentGuild.affinityCount,
+        clan: currentGuild.clanCount,
+      }
+    : undefined;
 
   return (
     <section className="space-y-8">
@@ -46,11 +57,22 @@ export const GuildsHub: React.FC = () => {
               Expedition Alliances · Five Signet Houses · 150-Explorer Cap
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-stone-900">
-              Guild Hall &amp; Dunbar Circles
+              Archive Hall &amp; Nested Dunbar Pods
             </h1>
             <p className="text-sm text-stone-700 leading-relaxed">
-              Unite under a House banner with trusted explorers. Every Guild organizes teammates into human-scale
-              circles—5 Inner Vanguard, 15 Sympathy Table, 50 Lodge Band, and a 150-member Clan cap.
+              Built for game producers and alliance founders: grow communities bottom-up through nested pods—
+              Quorum (5) → Chapter (15) → Circle (50) → Archive (150 cap before Charter Split).
+            </p>
+            <p className="text-xs text-stone-600 leading-relaxed">
+              Players band together with their friends to form a Quorum—sharing clues, helping each other solve
+              puzzles, and meeting other Quorums to form a Chapter. Three to four Chapters coordinate as a Circle, and
+              three Circles charter a House Archive capped at 150 active explorers before splitting into a sibling
+              Archive with existing bonds intact.
+            </p>
+            <p className="text-xs text-stone-600 leading-relaxed">
+              When players join a Quorum, they agree to play as a team—meaning misbehavior may affect their entire
+              Quorum. Widespread issues can result in suspension from their Chapter, or even entire Circles being
+              expelled from the Archive.
             </p>
           </div>
 
@@ -81,78 +103,16 @@ export const GuildsHub: React.FC = () => {
         </div>
       </div>
 
-      {/* Dunbar's Number Overview + Active Guild */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 bg-white/95 border border-emerald-900/15 rounded-2xl p-6 space-y-5 shadow-md shadow-emerald-950/10">
-          <div>
-            <h2 className="text-xl font-bold text-stone-900">Dunbar’s Number Guild Circles</h2>
-            <p className="text-xs text-stone-600 mt-1">
-              Every Five Signets Guild enforces Robin Dunbar’s social architecture: 5 Inner Vanguard, 15 Sympathy
-              Table, 50 Lodge Band, and a strict 150-member Clan cap.
-            </p>
-          </div>
+      {/* Interactive Nested Dunbar Pod Architecture */}
+      <div className="bg-white/95 border border-emerald-900/15 rounded-2xl p-6 shadow-md shadow-emerald-950/10">
+        <DunbarPodExplorer
+          tierCounts={activeTierCounts}
+          totalMembers={currentGuild?.memberCount}
+        />
+      </div>
 
-          {/* Concentric SVG Diagram */}
-          <div className="flex justify-center py-2">
-            <svg viewBox="0 0 260 260" className="w-56 h-56" aria-label="Dunbar concentric circles 5, 15, 50, 150">
-              <circle cx="130" cy="130" r="118" fill="#F5F3FF" stroke="#6D28D9" strokeWidth="2.5" />
-              <circle cx="130" cy="130" r="88" fill="#ECFDF5" stroke="#059669" strokeWidth="2.5" />
-              <circle cx="130" cy="130" r="58" fill="#F0F9FF" stroke="#0284C7" strokeWidth="2.5" />
-              <circle cx="130" cy="130" r="30" fill="#FFFBEB" stroke="#D97706" strokeWidth="2.5" />
-              <text x="130" y="134" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#92400E">
-                5
-              </text>
-              <text x="130" y="84" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0369A1">
-                15
-              </text>
-              <text x="130" y="54" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#047857">
-                50
-              </text>
-              <text x="130" y="24" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#5B21B6">
-                150 Max
-              </text>
-            </svg>
-          </div>
-
-          <div className="space-y-2.5">
-            {DUNBAR_TIERS.map((tier) => {
-              const count = currentGuild
-                ? tier.key === 'inner'
-                  ? currentGuild.innerCount
-                  : tier.key === 'sympathy'
-                  ? currentGuild.sympathyCount
-                  : tier.key === 'affinity'
-                  ? currentGuild.affinityCount
-                  : currentGuild.clanCount
-                : 0;
-              const tierStyles: Record<string, string> = {
-                inner: 'bg-amber-50/75 border-amber-200',
-                sympathy: 'bg-sky-50/75 border-sky-200',
-                affinity: 'bg-emerald-50/75 border-emerald-200',
-                clan: 'bg-violet-50/75 border-violet-200',
-              };
-              return (
-                <div
-                  key={tier.key}
-                  className={`border rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 ${tierStyles[tier.key]}`}
-                >
-                  <div>
-                    <div className="text-xs font-bold text-stone-900">
-                      {tier.title} ({tier.ringNumber})
-                    </div>
-                    <div className="text-[11px] text-stone-600">{tier.perk}</div>
-                  </div>
-                  <div className="text-xs font-mono-nums font-bold shrink-0" style={{ color: tier.colorHex }}>
-                    {currentGuild ? `${count}/${tier.ringNumber}` : `Cap ${tier.ringNumber}`}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Right: Current Guild Roster OR Found / Browse Guilds */}
-        <div className="lg:col-span-7 space-y-6">
+      {/* Active Guild Roster OR Found / Browse Guilds */}
+      <div className="space-y-6">
           {currentGuild ? (
             <div className="bg-white/95 border border-emerald-900/15 rounded-2xl p-6 space-y-5 shadow-md shadow-emerald-950/10">
               <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-stone-200">
@@ -208,14 +168,14 @@ export const GuildsHub: React.FC = () => {
                           onChange={(e) => assignMemberRing(member.uid, e.target.value as DunbarRing)}
                           className="px-2.5 py-1.5 text-xs font-semibold border border-stone-300 rounded-lg bg-white"
                         >
-                          <option value="inner">Inner Circle (5)</option>
-                          <option value="sympathy">Sympathy Group (15)</option>
-                          <option value="affinity">Affinity Band (50)</option>
-                          <option value="clan">Dunbar Clan (150)</option>
+                          <option value="inner">Quorum (5)</option>
+                          <option value="sympathy">Chapter (15)</option>
+                          <option value="affinity">Circle (50)</option>
+                          <option value="clan">Archive (150)</option>
                         </select>
                       ) : (
-                        <span className="text-xs font-mono-nums font-semibold capitalize text-stone-700">
-                          {member.dunbarRing} Circle
+                        <span className="text-xs font-mono-nums font-semibold text-stone-700">
+                          {tierTitleByKey(member.dunbarRing)}
                         </span>
                       )}
                     </div>
@@ -224,15 +184,15 @@ export const GuildsHub: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Found a New Guild */}
               <form
                 onSubmit={handleCreateGuild}
-                className="bg-white/95 border border-emerald-900/15 rounded-2xl p-6 space-y-4 shadow-md shadow-emerald-950/10"
+                className="lg:col-span-5 bg-white/95 border border-emerald-900/15 rounded-2xl p-6 space-y-4 shadow-md shadow-emerald-950/10"
               >
                 <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
                   <Shield className="w-4 h-4 text-amber-600" />
-                  Found a New Dunbar Guild
+                  Found New Dunbar Guild (Archive)
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
@@ -273,11 +233,11 @@ export const GuildsHub: React.FC = () => {
               </form>
 
               {/* Public Guilds Directory */}
-              <div className="bg-white/95 border border-emerald-900/15 rounded-2xl p-6 space-y-4 shadow-md shadow-emerald-950/10">
-                <h3 className="text-lg font-bold text-stone-900">Join an Expedition Guild</h3>
+              <div className="lg:col-span-7 bg-white/95 border border-emerald-900/15 rounded-2xl p-6 space-y-4 shadow-md shadow-emerald-950/10">
+                <h3 className="text-lg font-bold text-stone-900">Join an Archive</h3>
                 {guilds.length === 0 ? (
                   <p className="text-sm text-stone-600">
-                    No public guilds chartered yet. Be the first Explorer to found a Dunbar Guild above!
+                    No public archives chartered yet. Be the first to found a Dunbar Archive above!
                   </p>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -309,7 +269,6 @@ export const GuildsHub: React.FC = () => {
               </div>
             </div>
           )}
-        </div>
       </div>
 
       {/* Explorer Directory & Friends Discovery */}

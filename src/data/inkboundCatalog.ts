@@ -91,36 +91,73 @@ export const DUNBAR_TIERS = [
   {
     key: 'inner' as const,
     ringNumber: 5,
-    title: 'Inner Circle',
-    subtitle: 'The Vault Vanguard',
+    title: 'Quorum',
+    subtitle: 'Core Team · Inner Circle',
+    nestingFormula: 'Base Unit · 5 players',
+    nestingDetail: 'The smallest self-contained party. Every player knows every teammate’s role, schedule, and playstyle.',
+    socialDynamic:
+      'High interpersonal trust, rapid unspoken coordination, and strong mutual accountability. Decisions happen peer-to-peer without formal voting.',
+    keyMechanic:
+      'Zero-bureaucracy co-op play: instant party queue, shared Quorum chest, and +25% Co-op Seal speed with no officer permissions required.',
+    designRisk:
+      'Extreme fragility if one player churns—losing 20% of the pod breaks momentum unless backfill or cross-pod matching is seamless.',
     perk: '+25% Co-op Seal Speed & Shared Party Chest',
     colorHex: '#D97706',
   },
   {
     key: 'sympathy' as const,
     ringNumber: 15,
-    title: 'Sympathy Group',
-    subtitle: 'Cartographer Table',
+    title: 'Chapter',
+    subtitle: '3 Quorums Linked Together',
+    nestingFormula: '3 Quorums (5) = 1 Chapter (15)',
+    nestingDetail: 'Three intact Quorums interlock under one shared roster, forming a tight backup bench without diluting core friendships.',
+    socialDynamic:
+      'Warm familiarity across every seat. Players still recognize personalities and histories, shifting smoothly between sub-teams when someone is offline.',
+    keyMechanic:
+      'Rotation play & backup benches: flexible Seal Chamber subs, instant deck practice, and direct 1:1 trade priority across linked Quorums.',
+    designRisk:
+      'Cliquish silos if Quorums never mix—without rotation incentives, a Chapter behaves like three disconnected squads rather than one safety net.',
     perk: 'Instant Deck Practice & Direct Trade Priority',
     colorHex: '#0284C7',
   },
   {
     key: 'affinity' as const,
     ringNumber: 50,
-    title: 'Affinity Band',
-    subtitle: 'Lodge Chapter',
+    title: 'Circle',
+    subtitle: '3–4 Chapters Operating as One Unit',
+    nestingFormula: '3–4 Chapters (15) = 1 Circle (50)',
+    nestingDetail: 'Three to four Chapters coordinate toward shared weekly goals—too large for everyone to schedule directly, small enough for known stewards.',
+    socialDynamic:
+      'Tribal familiarity gives way to structured coordination. Players trust recognizable Chapter leads even if they only play regularly with their own Quorum.',
+    keyMechanic:
+      'Delegated roles & officers: Chapter stewards manage weekly Clue expeditions, Relic pooling, and lightweight conflict resolution.',
+    designRisk:
+      'Chat noise and leadership burnout—flat all-hands chat floods quickly, and overloading one founder causes rapid disengagement.',
     perk: 'Weekly Guild Clue Expeditions & Relic Pooling',
     colorHex: '#059669',
   },
   {
     key: 'clan' as const,
     ringNumber: 150,
-    title: 'Dunbar Clan',
-    subtitle: 'Grand Expedition (150 Cap)',
-    perk: 'Maximum social cohesion cap — every explorer known by name',
+    title: 'Archive',
+    subtitle: '3 Circles Chartered in One House',
+    nestingFormula: '3 Circles (50) = 1 Archive (150 Cap)',
+    nestingDetail: 'Three Circles chartered under a single Signet House form the largest cohesive social unit before cognitive cohesion breaks down.',
+    socialDynamic:
+      'Every member can still place faces, reputations, and shared accomplishments within the House, fueled by collective lore rather than daily small talk.',
+    keyMechanic:
+      'Shared House lore, unified banner identity, cross-Circle prestige goals, and the Charter Split rule when reaching 150 active players.',
+    designRisk:
+      'Dunbar collapse beyond 150: channels turn into anonymous noise, accountability evaporates, and committed leaders burn out or leave.',
+    perk: 'Shared House identity & Charter Split ceiling (150)',
     colorHex: '#6D28D9',
   },
 ];
+
+export const CHARTER_SPLIT_COPY = {
+  title: 'The Charter Split (Cap: 150)',
+  body: "Beyond 150 active players, Dunbar cohesion collapses—chat turns to noise, leaders burn out, and players become strangers. When an Archive hits capacity, it doesn't bloat; it charters a sibling Archive within the same House. Existing Quorums (5) and Chapters (15) migrate intact, preserving player bonds while resetting the social ceiling.",
+} as const;
 
 export const CARD_CATALOG: CardDefinition[] = [
   // === HOUSE SOLIS (6) ===

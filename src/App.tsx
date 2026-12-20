@@ -14,11 +14,12 @@ import { TradeBazaar } from './components/TradeBazaar';
 import { GuildsHub } from './components/GuildsHub';
 import { SocialDrawer } from './components/SocialDrawer';
 import { InstructionsGuide } from './components/InstructionsGuide';
+import { SecurityGuide } from './components/SecurityGuide';
 import { HouseSymbol } from './components/HouseSymbol';
 import { HOUSE_META } from './data/inkboundCatalog';
 import type { HouseId } from './types/game';
 
-type NavSection = 'atlas' | 'arena' | 'puzzles' | 'trade' | 'guilds' | 'guide';
+type NavSection = 'atlas' | 'arena' | 'puzzles' | 'trade' | 'guilds' | 'security' | 'guide';
 
 const InkboundShell: React.FC = () => {
   const {
@@ -46,6 +47,7 @@ const InkboundShell: React.FC = () => {
       puzzles: 'Co-op Seal Chambers',
       trade: 'Trade Bazaar',
       guilds: 'Dunbar Guilds',
+      security: 'Security & COPPA',
       guide: 'How to Play',
     };
     setActiveLocation(labels[section]);
@@ -128,6 +130,15 @@ const InkboundShell: React.FC = () => {
             </button>
             <button
               type="button"
+              onClick={() => setSection('security')}
+              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                section === 'security' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
+              }`}
+            >
+              Security
+            </button>
+            <button
+              type="button"
               onClick={() => setSection('guide')}
               className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 section === 'guide' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
@@ -169,6 +180,7 @@ const InkboundShell: React.FC = () => {
               ['puzzles', 'Seal Chambers'],
               ['trade', 'Trade'],
               ['guilds', 'Guilds'],
+              ['security', 'Security'],
               ['guide', 'Instructions'],
             ] as const
           ).map(([key, label]) => (
@@ -198,6 +210,7 @@ const InkboundShell: React.FC = () => {
         {section === 'puzzles' && <CoopPuzzles />}
         {section === 'trade' && <TradeBazaar />}
         {section === 'guilds' && <GuildsHub />}
+        {section === 'security' && <SecurityGuide onNavigate={(target) => setSection(target)} />}
         {section === 'guide' && <InstructionsGuide onNavigate={(target) => setSection(target)} />}
       </main>
 

@@ -19,9 +19,10 @@ import {
   Film,
   ExternalLink,
 } from 'lucide-react';
-import { HOUSE_META, DUNBAR_TIERS } from '../data/inkboundCatalog';
+import { HOUSE_META } from '../data/inkboundCatalog';
 import type { HouseId } from '../types/game';
 import { HouseSymbol } from './HouseSymbol';
+import { DunbarPodExplorer } from './DunbarPodExplorer';
 
 interface InstructionsGuideProps {
   onNavigate: (section: 'atlas' | 'arena' | 'puzzles' | 'trade' | 'guilds') => void;
@@ -509,22 +510,13 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
               </div>
 
               <p className="text-sm text-stone-700 leading-relaxed">
-                Instead of anonymous mega-clans, every Five Signets Guild is modeled on Robin Dunbar’s cognitive social
-                layers—capping total membership at <strong>150 explorers</strong> so every teammate stays meaningful.
-                Guild Leaders can promote and organize members across the four rings:
+                Instead of anonymous mega-clans, every Five Signets Guild is engineered for game producers around
+                bottom-up nested pods—growing from a <strong>Quorum (5)</strong> to a <strong>Chapter (15)</strong>,
+                a <strong>Circle (50)</strong>, and an <strong>Archive (150 cap)</strong> so player bonds remain intact
+                as communities scale.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {DUNBAR_TIERS.map((tier) => (
-                  <div key={tier.key} className="border border-stone-200 rounded-xl p-3.5 space-y-1">
-                    <div className="text-xs font-mono-nums font-bold" style={{ color: tier.colorHex }}>
-                      Ring Cap: {tier.ringNumber} · {tier.title}
-                    </div>
-                    <div className="text-xs font-semibold text-stone-900">{tier.subtitle}</div>
-                    <p className="text-xs text-stone-600">{tier.perk}</p>
-                  </div>
-                ))}
-              </div>
+              <DunbarPodExplorer />
 
               <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 text-xs text-stone-700 leading-relaxed flex items-start gap-2.5">
                 <Shield className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
