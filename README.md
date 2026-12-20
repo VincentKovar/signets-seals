@@ -116,9 +116,15 @@ Every subsystem feeds directly into the others, turning solo card players into p
                   │ Surplus Cards & Relics              │ Guild Coordination
                   ▼                                     ▼
   ┌───────────────────────────────┐     ┌───────────────────────────────┐
-  │     4. TRADE BAZAAR           │◄───►│  5. DUNBAR GUILDS & CHAT      │
-  │  Escrow Listings & 1:1 Swaps  │     │  5 / 15 / 50 / 150 Circles    │
-  └───────────────────────────────┘     └───────────────────────────────┘
+  │     4. TRADE BAZAAR           │◄───►│  5. COMMUNITY & ARCHIVE HALL  │
+  │  Escrow Listings & 1:1 Swaps  │     │  5 → 15 → 50 → 150 Nested Pods│
+  └───────────────┬───────────────┘     └───────────────┬───────────────┘
+                  └──────────────────┬──────────────────┘
+                                     ▼
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │       6. SAFETY & COPPA BLUEPRINT (PRODUCERS & MARKETERS)           │
+  │  3-Layer Verification · 10-Item COPPA Tracker · Charter Isolation   │
+  └─────────────────────────────────────────────────────────────────────┘
 ```
 
 ### 1. Vault Atlas & 25-Vault Treasure Hunt
@@ -155,13 +161,14 @@ Three live-synchronized collaborative puzzle rooms powered by WebSockets (`ws`) 
 - **Open Marketplace Listings**: Offer spare Imprints, Writs, or Vault Relics into escrow and specify the exact item wanted in return; fulfilled listings award an instant **Claim Item** escrow payout.
 - **Direct Explorer Offers**: Send targeted 1-for-1 proposals with personal notes directly to friends or guildmates.
 
-### 5. Human-Scale Social & Dunbar Guilds
-Built around anthropologist **Robin Dunbar’s cognitive social layers**, replacing anonymous mega-clans with high-trust communities capped at **150 explorers**:
-- **5 · Inner Vanguard** — Core expedition officers and trusted co-leaders.
-- **15 · Sympathy Table** — Close-knit puzzle and duel partners.
-- **50 · Lodge Band** — Active trading circle for completing 25-Vault sets.
-- **150 · Dunbar Clan Cap** — Hard ceiling per guild to keep every member meaningful.
-- **Live Multi-Channel Chat Dock**: Global Plaza, Trade Bazaar, and private Guild Hall channels plus instant friend discovery.
+### 5. Community, Archive Hall & Nested Dunbar Pods
+Built around anthropologist **Robin Dunbar’s cognitive social layers**, the **Community** tab replaces anonymous mega-clans with an interactive **bottom-up nested pod architecture** capped at **150 active players** (with shared team accountability across tiers):
+- **Quorum (5)** — The smallest core team / inner circle. Zero bureaucracy, rapid peer-to-peer coordination.
+- **Chapter (15)** — **3 Quorums linked together**. Unlocks rotation play, backup benches, and direct trade priority.
+- **Circle (50)** — **3–4 Chapters operating as one unit**. Introduces delegated stewards, weekly Clue expeditions, and scoped channels.
+- **Archive (150 Cap)** — **3 Circles chartered within a single House**. Largest cohesive group before cognitive cohesion breaks down.
+- **The Charter Split (Cap: 150)** — When an Archive hits capacity, it charters a sibling Archive within the same House rather than bloating; existing **Quorums (5)** and **Chapters (15)** migrate intact to preserve player bonds while resetting the social ceiling.
+- **Live Multi-Channel Chat Dock**: Global Plaza, Trade Bazaar, and private Archive/Guild channels plus instant friend discovery.
 
 ---
 
@@ -232,8 +239,41 @@ For **brand leaders, publishers, and live-ops producers**, Signet & Seal provide
 ### 3. Live Pop-Up & Retail Co-op Chambers
 - Host timed **Seal Chamber** activations at conventions, campuses, retail stores, or brand festivals where visitors scan in and solve a synchronized 4×4 conduit or cipher dial together in real time.
 
-### 4. High-Retention Referral Loops via Dunbar Guilds
-- Because Guilds cap at **150 members** with curated **5 / 15 / 50** inner circles, players actively recruit real-world friends, classmates, and coworkers to complete group challenges and unlock regional Vault sets together.
+### 4. High-Retention Referral Loops via Community Pods
+- Because Archives cap at **150 members** built from nested **Quorum (5)**, **Chapter (15)**, and **Circle (50)** pods, players naturally recruit real-world friends, classmates, and coworkers—keeping group identity intact through the **Charter Split** rule.
+
+---
+
+## Safety, Privacy & COPPA Readiness (For Game Producers & Marketers)
+
+Family-friendly games and brand-sponsored puzzle hunts carry real privacy, moderation, and reputational stakes—especially when **under-13 players or mixed-age audiences** participate. The **Safety** tab in the app translates COP / COPPA principles and [Internet Safety 101’s Online Gaming Safety Settings](https://internetsafety101.org/digital-smart-guide/online-gaming-safety-settings/) into an actionable producer blueprint covering **system design, marketing data boundaries, and live-ops moderation**.
+
+### Multilayer Verification Architecture (Defense-in-Depth)
+Rather than relying on self-reported ages alone—or hoarding sensitive government IDs inside a game database—the framework recommends a **3-layer verification flow** rendered interactively in the **Safety** tab:
+
+| Layer | Purpose | Key Controls | Data Stored | Protects |
+| :--- | :--- | :--- | :--- | :--- |
+| **Layer 1: Age Gate & Frictionless Entry** | Neutral Screening | Separate under-13 from teen/adult flows upfront; zero persistent identifiers before screening; sandboxed guest/youth mode with preset emotes. | `None (Session Only)` | Onboarding |
+| **Layer 2: Privacy-Preserving Assurance ([TruAnon](https://truanon.com/))** | Eligibility Broker | Validate age/identity thresholds through an independent assurance broker without storing raw ID documents or biometrics inside the game. | `Pass/Fail Token Only` | Account Integrity |
+| **Layer 3: VPC & Tier Moderation** | Ongoing Safeguards | Verifiable Parental Consent (VPC), revocable guardian locks, Wax-Shard spend caps, automated + human moderation, and abuse monitoring. | `Consent Flag & Audit Log` | Seal Chambers & Archive Chat |
+
+### What’s Inside the Safety Tab
+- **Interactive Producer COPPA Readiness Checklist (`0 / 10 Ready`)**: A `localStorage`-persisted launch tracker organized into three collapsible sections—**Parental Consent & Age Screening**, **Data Retention & Deletion**, and **Third-Party Disclosures & Boundaries**—with one-click **Copy Unchecked Items** (Markdown export for Jira/Linear/GitHub) and **Reset Checklist**.
+- **Marketing & Third-Party Boundaries**: Separates service-essential gameplay operations from optional analytics, external comms, AI model training, and marketing SDKs so promotional campaigns never silently harvest under-13 identifiers.
+- **Comms, Lobby & Economy Safeguards**: Reference grid covering restricted minor contacts by default, one-tap mute/block/report across matches and trades, moderated text with voice off by default, Wax-Shard spend caps/purchase locks, and display-name/location hygiene.
+- **Charter & Tier Safety Notes + Safe Charter Split Migration Rule**: Tier-by-tier guardrails for **Quorum (5)**, **Chapter (15)**, **Circle (50)**, and **Archive (150)**.
+
+### How Safety Integrates with the Community Tab
+The **Safety** and **Community** tabs are designed as paired systems:
+- **Cohort-Safe Pod Formation**: Minor accounts enter **Quorums (5)** via invite-only or guardian-approved seating with preset safe chat until VPC clears; unapproved adults cannot rotate into youth Quorums at the **Chapter (15)** level.
+- **Shared Accountability & Escalation**: Joining a Quorum means playing as a team—misbehavior can affect the whole Quorum, escalate to **Chapter** suspension, or result in an entire **Circle** being expelled from an **Archive**. One-tap reporting connects pod members directly to delegated stewards and human moderators.
+- **Safe Charter Split Migration**: When an Archive hits **150 active players** and triggers a **Charter Split**, automated migration preserves age-cohort flags, guardian consent states, mute/block lists, and verified moderator ratios—ensuring **youth Quorums and Chapters are never auto-merged into unmoderated or open-adult public Archives**.
+- **Data-Minimized Rosters**: Community rosters rely on anonymized internal IDs rather than exposing emails, real names, or location data across social surfaces or replay exports.
+
+### Limitations & Important Disclaimer
+> **Not Legal Advice:** The **Safety** tab, its interactive checklist, and this README summarize **operational system-design, product, and marketing-boundary guidance**—they are **not formal legal advice** and do not constitute COPPA, GDPR-K, or regional compliance certification. Interactive verification steps (such as third-party assurance brokers, VPC emails, and automated retention jobs) are architectural recommendations for production deployment and are **not wired into live production payment/ID flows** in this demo build. Always consult qualified privacy and youth-safety counsel before launching commercial titles or brand promotions, particularly for under-13 or multi-region audiences.
+
+**Key References:** [Internet Safety 101 — Online Gaming Safety Settings](https://internetsafety101.org/digital-smart-guide/online-gaming-safety-settings/) · [FTC COPPA Rule](https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa) · [FTC COPPA FAQ](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions) · [TruAnon](https://truanon.com/)
 
 ---
 
@@ -310,7 +350,11 @@ npm run build
         ├── CardVisual.tsx            # House-coordinated Imprint, Writ, Relic & Vault Epic renderer
         ├── CoopPuzzles.tsx           # 3 Real-Time WebSocket Co-op Seal Chambers
         ├── TradeBazaar.tsx           # Escrow Marketplace & Direct 1:1 Player Swaps
-        ├── GuildsHub.tsx             # Dunbar 5/15/50/150 Guild management & Explorer Directory
+        ├── GuildsHub.tsx             # Community / Archive Hall & Explorer Directory
+        ├── DunbarPodExplorer.tsx     # Interactive Quorum -> Chapter -> Circle -> Archive diagram
+        ├── SecurityGuide.tsx         # Safety tab: Comms safeguards, Tier notes & Safe Charter Split
+        ├── LayeredVerificationDiagram.tsx # Interactive 3-layer verification flow (TruAnon broker)
+        ├── CoppaReadinessChecklist.tsx    # localStorage-persisted 10-item COPPA launch tracker
         ├── SocialDrawer.tsx          # Bottom-right live chat & friend request dock
         ├── HouseSymbol.tsx           # Vector emblems for all 5 Signet Houses
         └── InstructionsGuide.tsx     # Interactive Field Manual, Play-Flow & Trailer Player
@@ -327,6 +371,12 @@ Interested in adapting **Signet & Seal: 25 Vaults** for a brand promotion, live 
 ---
 
 ## Changelog
+
+### Community Nested Pods, Safety Tab & COPPA Readiness Tooling (Dec 20, 2026)
+- **Navigation Renamed for Clarity (`src/App.tsx`)**: Renamed top-level **Guilds** tab to **Community** and added/renamed **Safety** (desktop nav, mobile nav strip, and active location labels).
+- **Nested Dunbar Pod Explorer & Archive Hall (`src/components/DunbarPodExplorer.tsx`, `src/components/GuildsHub.tsx`, `src/components/InstructionsGuide.tsx`, `src/data/inkboundCatalog.ts`)**: Replaced the static concentric circle graphic with an interactive bottom-up pod explorer (**Quorum 5 → Chapter 15 → Circle 50 → Archive 150**) featuring **Social Dynamic**, **Key Mechanic Unlocked**, and **Design Risk if Ignored** producer breakdowns plus **The Charter Split (Cap: 150)** callout. Updated Archive Hall headings, onboarding summary, and Quorum-to-Circle team accountability copy while keeping internal Firestore ring keys backwards-compatible.
+- **Safety Tab, Layered Verification & Deduplicated Blueprint (`src/components/SecurityGuide.tsx`, `src/components/LayeredVerificationDiagram.tsx`)**: Added the producer-focused **Safety** tab featuring an interactive horizontal 3-layer **Layered Verification Architecture** diagram (**Age Gate & Frictionless Entry** → **Privacy-Preserving Assurance via TruAnon** → **VPC & Tier Moderation**) with **Data Stored** tags and dynamic **Producer Takeaway** banner; consolidated redundant checklists into a clean Internet Safety 101 **Comms, Lobby & Economy Safeguards** reference grid; and added **Charter & Tier Safety Notes** with the **Safe Charter Split Migration Rule**.
+- **Interactive Producer COPPA Readiness Checklist (`src/components/CoppaReadinessChecklist.tsx`)**: Added a `localStorage`-persisted 10-item tracker (`0 / 10 Ready` live progress bar) grouped into three collapsible categories (**Parental Consent & Age Screening**, **Data Retention & Deletion**, **Third-Party Disclosures & Boundaries**) with **Reset Checklist** and Markdown **Copy Unchecked Items** export (including preview-safe clipboard fallback).
 
 ### Deterministic Engine, CardArena Refactor & Playtest Tooling (Dec 19–20, 2026)
 - **3-Layer Deterministic Rules Engine (`src/engine/`)**: Added `types.ts`, data-driven `cards.json` (32 cards), `catalogAdapter.ts`, `engine.ts` (`RulesEngine`), and `replay.ts` (`MatchRecorder`, keeping `actionHistory` and `targetSelections` outside `GameState`). Patched `RulesEngine` so illegal commands return the original `GameState` reference before cloning (preventing `MatchRecorder` from logging rejected actions), enforced `activePlayerId` turn ownership, restricted `INTERCEPT` / `CHOSEN_AGENT` targeting / state-based defeats to valid `AGENT` definitions, capped `maxWax` and `wax` at `MAX_WAX_CAP` (`12`) on `SEAL_CARD`, and guarded `runStateBasedChecks()` against unknown `definitionId` values.

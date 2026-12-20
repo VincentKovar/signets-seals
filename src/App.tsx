@@ -46,8 +46,8 @@ const InkboundShell: React.FC = () => {
       arena: 'Card Arena',
       puzzles: 'Co-op Seal Chambers',
       trade: 'Trade Bazaar',
-      guilds: 'Dunbar Guilds',
-      security: 'Security & COPPA',
+      guilds: 'Community',
+      security: 'Safety',
       guide: 'How to Play',
     };
     setActiveLocation(labels[section]);
@@ -126,7 +126,7 @@ const InkboundShell: React.FC = () => {
                 section === 'guilds' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
               }`}
             >
-              Guilds
+              Community
             </button>
             <button
               type="button"
@@ -135,7 +135,7 @@ const InkboundShell: React.FC = () => {
                 section === 'security' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
               }`}
             >
-              Security
+              Safety
             </button>
             <button
               type="button"
@@ -179,8 +179,8 @@ const InkboundShell: React.FC = () => {
               ['arena', 'Card Arena'],
               ['puzzles', 'Seal Chambers'],
               ['trade', 'Trade'],
-              ['guilds', 'Guilds'],
-              ['security', 'Security'],
+              ['guilds', 'Community'],
+              ['security', 'Safety'],
               ['guide', 'Instructions'],
             ] as const
           ).map(([key, label]) => (
