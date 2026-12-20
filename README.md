@@ -1,7 +1,8 @@
 <div align="center">
   <img src="src/assets/images/hero_vault_atlas_1797020931829.jpg" alt="Signet & Seal: 25 Vaults — Floating islands of the five Signet Houses surrounding the golden central vault" width="100%" />
 
-  <h1>Signet &amp; Seal: 25 Vaults</h1>
+  <h1>Signets &amp; Seals: 25 Vaults</h1>
+  working title AKA 5 Signets
   <p><strong>A Playable "Phygital" Framework for Multiplayer Card Duels, Real-Time Co-op Puzzle Hunts, Escrow Trading &amp; Dunbar-Scaled Guild Communities</strong></p>
 
   <p>
