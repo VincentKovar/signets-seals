@@ -13,6 +13,8 @@ import {
   IdCard,
   X,
   Eye,
+  Headphones,
+  ExternalLink,
 } from 'lucide-react';
 import {
   CARD_CATALOG,
@@ -25,6 +27,8 @@ import { useGameSession } from '../context/GameSessionContext';
 import type { ClueVault, HouseId } from '../types/game';
 import { CardVisual } from './CardVisual';
 import { HouseSymbol } from './HouseSymbol';
+
+const AUDIO_OVERVIEW_URL = 'https://notebooklm.link.google/aeXZIWJ09N9s';
 
 interface VaultAtlasProps {
   onNavigatePlay: () => void;
@@ -63,6 +67,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
   const [activeClueNum, setActiveClueNum] = useState<number>(1);
   const [cipherInput, setCipherInput] = useState('');
   const [recentPackCards, setRecentPackCards] = useState<string[]>([]);
+  const [audioPanelOpen, setAudioPanelOpen] = useState(false);
   const [heroImgError, setHeroImgError] = useState(false);
   const [showSampleCardsModal, setShowSampleCardsModal] = useState(false);
   const [revealedHintNums, setRevealedHintNums] = useState<Record<number, boolean>>({});
@@ -108,8 +113,8 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
     } else {
       notify(
         activeClue.unlockMethod === 'physical-card'
-          ? `Card code "${rawTrimmed}" did not unlock Clue #${activeClue.number}. Check the puzzle card.`
-          : `Cipher "${rawTrimmed}" did not unlock Clue #${activeClue.number}. Check the clue riddle!`
+          ? `Card code "${rawTrimmed}" did not unlock Seal #${activeClue.number}. Check the puzzle card.`
+          : `Cipher "${rawTrimmed}" did not unlock Seal #${activeClue.number}. Check the seal riddle!`
       );
     }
   };
@@ -130,7 +135,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
         <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-6">
           <div className="space-y-4">
             <div className="text-xs font-semibold text-emerald-800">
-              25 Clue Vaults · Signet Card Duels · Co-op Seal Chambers &amp; Dunbar Guilds
+              25 Seal Vaults · Signet Card Duels · Co-op Seal Chambers &amp; Dunbar Guilds
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-stone-900 leading-tight">
               Unseal the 25 Signet Vaults Together
@@ -142,7 +147,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
           </div>
 
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
               <button
                 type="button"
                 onClick={onNavigatePlay}
@@ -157,11 +162,68 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
               >
                 Open Seal Chambers
               </button>
+              <button
+                type="button"
+                onClick={() => setAudioPanelOpen((v) => !v)}
+                aria-expanded={audioPanelOpen}
+                className="flex-1 min-w-[150px] px-4 py-2.5 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-stone-950 border border-amber-500/70 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shadow-xs cursor-pointer inline-flex items-center justify-center gap-2"
+              >
+                <Headphones className="w-4 h-4 shrink-0" />
+                <span>Audio Overview</span>
+              </button>
             </div>
+
+            <AnimatePresence initial={false}>
+              {audioPanelOpen && (
+                <motion.div
+                  key="vault-audio-overview"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="rounded-xl border border-amber-300 bg-amber-50/90 px-4 py-3 space-y-2.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="space-y-0.5">
+                      <div className="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+                        <Headphones className="w-3.5 h-3.5 text-orange-700 shrink-0" />
+                        Five Signets Audio Overview
+                      </div>
+                      <p className="text-[11px] text-stone-700 leading-relaxed">
+                        Google NotebookLM blocks inline playback inside third-party pages (sign-in &amp;{' '}
+                        <span className="font-mono-nums">X-Frame-Options</span>). Launch it directly to listen:
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setAudioPanelOpen(false)}
+                      aria-label="Close Audio Overview panel"
+                      className="p-1 rounded-md text-stone-500 hover:text-stone-900 hover:bg-amber-200/60 cursor-pointer shrink-0"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={AUDIO_OVERVIEW_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs transition-colors"
+                    >
+                      Listen on NotebookLM
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <span className="text-[11px] text-stone-600">
+                      To play natively right here, upload the exported MP3/M4A file.
+                    </span>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <div className="grid grid-cols-3 gap-4 pt-4 border-t border-emerald-900/10">
               <div>
-                <div className="text-xs text-stone-600">Clues Solved</div>
+                <div className="text-xs text-stone-600">Seals Broken</div>
                 <div className="text-xl font-mono-nums font-bold text-emerald-700">{unlockedCount} / 25</div>
               </div>
               <div>
@@ -360,7 +422,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
                     className="w-full px-4 py-2 bg-pink-50 hover:bg-pink-100 text-[#9D1D58] border border-pink-200 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <IdCard className="w-4 h-4" />
-                    View Printable Sample Cards (#03, #05, #11, #13, #19, #21)
+                    View Printable Sample Cards (#05, #13, #19, #21)
                   </button>
                 </div>
               )}
@@ -470,7 +532,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-lg font-bold text-stone-900">Vault Booster Packs</h3>
-              <p className="text-xs text-stone-600">Spend 50 Wax earned from Clues &amp; Seal Chambers.</p>
+              <p className="text-xs text-stone-600">Spend 50 Wax earned from Seals &amp; Seal Chambers.</p>
             </div>
             <span className="font-mono-nums text-sm font-bold text-amber-700">
               {privateAccount?.inkShards ?? 120} Wax
@@ -570,7 +632,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
                 <div>
                   <h3 className="text-lg font-bold text-stone-900">Hard-Copy Physical Puzzle Cards</h3>
                   <p className="text-xs text-stone-600">
-                    Inspect or print these 6 sample physical cards—solve the visual puzzle on each card to decode its Vault key.
+                    Inspect or print these 4 sample physical cards—solve the visual puzzle on each card to decode its Vault key.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">

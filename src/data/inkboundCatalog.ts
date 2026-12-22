@@ -175,7 +175,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Ward', 'Clue-Lock'],
     abilityText: 'Ward. Clue-Lock: When questing, gain +1 Clue-Lock charge (3 = +2 Clues & Draw 1).',
     loreSnippet: 'Her falcon spots glinting brass vaults hidden beneath shifting desert dunes.',
-    clueTag: 'Clue #01 · Heliopolis Spire',
+    clueTag: 'Seal #01 · Heliopolis Spire',
     rarity: 'Vault Epic',
     artImage: '/src/assets/images/card_art_solis_1797020931006.jpg',
   },
@@ -193,7 +193,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Sentinel'],
     abilityText: 'Sentinel (Opponents must challenge this Imprint before other allies).',
     loreSnippet: 'Carved from sun-baked limestone, its roar awakens only when a riddle is spoken wrong.',
-    clueTag: 'Clue #04 · Gate of Dawn',
+    clueTag: 'Seal #04 · Gate of Dawn',
     rarity: 'Common',
   },
   {
@@ -210,7 +210,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Resonance'],
     abilityText: 'Resonance: Counts as Cost 4 when exerting to invoke a Writ.',
     loreSnippet: 'Every morning he polishes the twenty-five brass pins on the observatory dome.',
-    clueTag: 'Clue #07 · Meridian Pin',
+    clueTag: 'Seal #07 · Meridian Pin',
     rarity: 'Common',
   },
   {
@@ -228,7 +228,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     shiftCost: 4,
     abilityText: 'Cipher-Shift 4 (Play onto a Solis Imprint for 4 Wax). Sentinel. Gains +1 Clue while 2+ Clue-Lock charges held.',
     loreSnippet: 'Armor etched with the golden cipher lets her stride safely through solar vault traps.',
-    clueTag: 'Clue #11 · Solar Seal',
+    clueTag: 'Seal #11 · Solar Seal',
     rarity: 'Rare',
   },
   {
@@ -246,7 +246,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     cantoEffect: 'heal_3_draw_1',
     abilityText: 'Writ (A Cost 3+ Imprint may exert to invoke free). Restore 3 Willpower to all allies and Draw 1 card.',
     loreSnippet: 'Sung at first light to unlock the eastern terrace doors.',
-    clueTag: 'Clue #15 · Dawn Verse',
+    clueTag: 'Seal #15 · Dawn Verse',
     rarity: 'Uncommon',
   },
   {
@@ -263,7 +263,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Clue-Lock'],
     abilityText: 'Relic: On play, gain +1 Clue-Lock charge and +1 Wax available this turn.',
     loreSnippet: 'Its needle ignores north and points unerringly toward the nearest unopened vault.',
-    clueTag: 'Clue #19 · Sun Needle',
+    clueTag: 'Seal #19 · Sun Needle',
     rarity: 'Uncommon',
   },
 
@@ -282,7 +282,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Evasive', 'Clue-Lock'],
     abilityText: 'Evasive (Only Evasive Imprints may challenge). Clue-Lock: Questing grants +1 Clue-Lock charge.',
     loreSnippet: 'Each tick of his copper heart calculates wind currents across the floating archipelagos.',
-    clueTag: 'Clue #02 · Sky Astrolabe',
+    clueTag: 'Seal #02 · Sky Astrolabe',
     rarity: 'Vault Epic',
     artImage: '/src/assets/images/card_art_lumen_1797020933643.jpg',
   },
@@ -300,7 +300,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Evasive'],
     abilityText: 'Evasive. Nimble messenger of the Cerulean Fleet.',
     loreSnippet: 'Carries cipher tubes sealed in sapphire wax from guildhall to guildhall.',
-    clueTag: 'Clue #05 · Cloud Post',
+    clueTag: 'Seal #05 · Cloud Post',
     rarity: 'Common',
   },
   {
@@ -317,7 +317,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Resonance'],
     abilityText: 'When played, draw 1 card if you have a Relic in play.',
     loreSnippet: 'She drafted the brass sky-bridges linking all five expedition islands.',
-    clueTag: 'Clue #09 · Gear Blueprint',
+    clueTag: 'Seal #09 · Gear Blueprint',
     rarity: 'Uncommon',
   },
   {
@@ -335,7 +335,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     shiftCost: 3,
     abilityText: 'Cipher-Shift 3. Evasive. On play, exert target opposing Imprint.',
     loreSnippet: 'No storm cloud can hide an island vault from Vespera’s spyglass.',
-    clueTag: 'Clue #14 · Star Chart',
+    clueTag: 'Seal #14 · Star Chart',
     rarity: 'Rare',
   },
   {
@@ -353,7 +353,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     cantoEffect: 'draw_2',
     abilityText: 'Writ (Cost 3+ Imprint invokes free). Draw 2 cards from your Chronicle.',
     loreSnippet: 'Airship crews hum these verses to keep compasses calibrated at high altitude.',
-    clueTag: 'Clue #18 · Wind Hymn',
+    clueTag: 'Seal #18 · Wind Hymn',
     rarity: 'Uncommon',
   },
   {
@@ -370,7 +370,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Clue-Lock'],
     abilityText: 'Relic: On play, draw 1 card and gain +1 Clue-Lock charge.',
     loreSnippet: 'Spinning rings of miniature moons reveal hidden vault coordinates.',
-    clueTag: 'Clue #22 · Brass Orrery',
+    clueTag: 'Seal #22 · Brass Orrery',
     rarity: 'Rare',
   },
 
@@ -389,7 +389,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Ward', 'Sentinel'],
     abilityText: 'Ward. Sentinel. Blooming antlers shelter allied explorers.',
     loreSnippet: 'Flowers bloom along his antlers whenever a puzzle door opens peacefully.',
-    clueTag: 'Clue #03 · Moss Threshold',
+    clueTag: 'Seal #03 · Moss Threshold',
     rarity: 'Vault Epic',
     artImage: '/src/assets/images/card_art_verdant_1797020933812.jpg',
   },
@@ -407,7 +407,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Clue-Lock'],
     abilityText: 'On play, gain +1 max Signet Wax capacity (Wax Surge).',
     loreSnippet: 'Distills luminous emerald wax from morning dew on ancient archive leaves.',
-    clueTag: 'Clue #06 · Dew Flask',
+    clueTag: 'Seal #06 · Dew Flask',
     rarity: 'Common',
   },
   {
@@ -424,7 +424,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Resonance'],
     abilityText: 'Sturdy explorer that thrives in prolonged vault expeditions.',
     loreSnippet: 'Knows every underground root tunnel beneath the twenty-five sanctuaries.',
-    clueTag: 'Clue #10 · Root Tunnel',
+    clueTag: 'Seal #10 · Root Tunnel',
     rarity: 'Common',
   },
   {
@@ -442,7 +442,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     shiftCost: 4,
     abilityText: 'Cipher-Shift 4. Ward. Grants +1 Strength to all friendly Imprints on play.',
     loreSnippet: 'Her rings record three centuries of guild alliances.',
-    clueTag: 'Clue #16 · Heartwood Ring',
+    clueTag: 'Seal #16 · Heartwood Ring',
     rarity: 'Rare',
   },
   {
@@ -460,7 +460,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     cantoEffect: 'lore_surge_2',
     abilityText: 'Writ (Cost 2+ Imprint invokes free). Gain +2 Clues immediately and +1 Clue-Lock charge.',
     loreSnippet: 'Birds and wind join the refrain whenever a lost clue returns home.',
-    clueTag: 'Clue #20 · Grove Refrain',
+    clueTag: 'Seal #20 · Grove Refrain',
     rarity: 'Uncommon',
   },
   {
@@ -477,7 +477,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Clue-Lock'],
     abilityText: 'Relic: On play, gain +1 max Signet Wax and restore 2 Willpower to an ally.',
     loreSnippet: 'Warm to the touch, sprouting tiny golden leaves near hidden locks.',
-    clueTag: 'Clue #24 · Seed Key',
+    clueTag: 'Seal #24 · Seed Key',
     rarity: 'Uncommon',
   },
 
@@ -496,7 +496,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Rush', 'Clue-Lock'],
     abilityText: 'Rush (May challenge the same turn played). Clue-Lock: Challenging grants +1 Clue-Lock charge.',
     loreSnippet: 'Swings across red sandstone chasms before rival houses finish reading the map.',
-    clueTag: 'Clue #08 · Ruby Arch',
+    clueTag: 'Seal #08 · Ruby Arch',
     rarity: 'Vault Epic',
     artImage: '/src/assets/images/card_art_crimson_1797020932936.jpg',
   },
@@ -514,7 +514,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Rush'],
     abilityText: 'Rush. Fast opener for aggressive relic runs.',
     loreSnippet: 'First through every canyon doorway, chalking clues on stone walls.',
-    clueTag: 'Clue #12 · Chalk Arrow',
+    clueTag: 'Seal #12 · Chalk Arrow',
     rarity: 'Common',
   },
   {
@@ -531,7 +531,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Rush'],
     abilityText: 'Rush. Deals fierce challenge damage to exerted Guardians.',
     loreSnippet: 'His brass hammer rings out the exact pitch of ancient vault tumblers.',
-    clueTag: 'Clue #17 · Hammer Pitch',
+    clueTag: 'Seal #17 · Hammer Pitch',
     rarity: 'Uncommon',
   },
   {
@@ -549,7 +549,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     shiftCost: 3,
     abilityText: 'Cipher-Shift 3. Rush. On play, deal 2 damage to an opposing Imprint.',
     loreSnippet: 'Collected seven scroll tubes in a single midnight race.',
-    clueTag: 'Clue #21 · Scroll Tube',
+    clueTag: 'Seal #21 · Scroll Tube',
     rarity: 'Rare',
   },
   {
@@ -567,7 +567,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     cantoEffect: 'damage_3',
     abilityText: 'Writ (Cost 3+ Imprint invokes free). Deal 3 damage to target opposing Imprint.',
     loreSnippet: 'Echoes down the red cliffs to signal an expedition breakthrough.',
-    clueTag: 'Clue #25 · Canyon Echo',
+    clueTag: 'Seal #25 · Canyon Echo',
     rarity: 'Uncommon',
   },
   {
@@ -584,7 +584,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Rush'],
     abilityText: 'Relic: On play, give all your Imprints +1 Strength this turn and gain +1 Clue-Lock charge.',
     loreSnippet: 'Forged to latch onto floating island moorings from half a mile away.',
-    clueTag: 'Clue #22 · Grapple Hook',
+    clueTag: 'Seal #22 · Grapple Hook',
     rarity: 'Common',
   },
 
@@ -603,7 +603,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Ward', 'Evasive', 'Clue-Lock'],
     abilityText: 'Ward. Evasive. Clue-Lock: Questing grants +1 Clue-Lock charge (3 = +2 Clues & Draw 1).',
     loreSnippet: 'Threads violet starlight between forgotten bookshelves to reveal invisible ink.',
-    clueTag: 'Clue #13 · Star Thread',
+    clueTag: 'Seal #13 · Star Thread',
     rarity: 'Vault Epic',
     artImage: '/src/assets/images/card_art_umbra_1797020932423.jpg',
   },
@@ -621,7 +621,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Ward'],
     abilityText: 'Ward (Opponents cannot target with Writs).',
     loreSnippet: 'Decodes mirror-writing using silver ink and candlelight.',
-    clueTag: 'Clue #23 · Mirror Script',
+    clueTag: 'Seal #23 · Mirror Script',
     rarity: 'Common',
   },
   {
@@ -638,7 +638,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Evasive'],
     abilityText: 'Evasive. High-Clue silent quester.',
     loreSnippet: 'Its wings shimmer with the map of the 25th Vault.',
-    clueTag: 'Clue #19 · Velvet Wing',
+    clueTag: 'Seal #19 · Velvet Wing',
     rarity: 'Uncommon',
   },
   {
@@ -656,7 +656,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     shiftCost: 3,
     abilityText: 'Cipher-Shift 3. Ward. On play, gain +2 Clues and exert an opposing Imprint.',
     loreSnippet: 'Knows the final cipher syllable spoken when the Vaults were sealed.',
-    clueTag: 'Clue #24 · Oracle Sigil',
+    clueTag: 'Seal #24 · Oracle Sigil',
     rarity: 'Rare',
   },
   {
@@ -674,7 +674,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     cantoEffect: 'exert_enemy',
     abilityText: 'Writ (Cost 3+ Imprint invokes free). Exert target opposing Imprint and gain +1 Clue.',
     loreSnippet: 'Twenty-five notes suspend time for a heartbeat.',
-    clueTag: 'Clue #23 · Star Note',
+    clueTag: 'Seal #23 · Star Note',
     rarity: 'Uncommon',
   },
   {
@@ -691,7 +691,7 @@ export const CARD_CATALOG: CardDefinition[] = [
     keywords: ['Clue-Lock'],
     abilityText: 'Relic: On play, gain +1 Clue-Lock charge and +1 Clue.',
     loreSnippet: 'Splits moonbeams into five house colors to unlock hidden archive drawers.',
-    clueTag: 'Clue #25 · Final Prism',
+    clueTag: 'Seal #25 · Final Prism',
     rarity: 'Vault Epic',
     artImage: '/src/assets/images/card_art_prism_relic_1797183838696.jpg',
   },
@@ -768,8 +768,8 @@ const REGIONS = [
 const HOUSES_LIST: HouseId[] = ['solis', 'lumen', 'verdant', 'crimson', 'umbra'];
 
 export const EVEN_ARENA_VAULTS = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24] as const;
-export const COOP_SEAL_VAULTS = [7, 15, 23] as const;
-export const PHYSICAL_CARD_VAULTS = [3, 5, 11, 13, 19, 21] as const;
+export const COOP_SEAL_VAULTS = [3, 7, 9, 11, 15, 23] as const;
+export const PHYSICAL_CARD_VAULTS = [5, 13, 19, 21] as const;
 
 export function getNextSealedEvenVault(cluesFound: string[]): number | null {
   const found = new Set(cluesFound);
@@ -784,21 +784,21 @@ const DIGITAL_RIDDLES: Record<
   { title: string; loreEntry: string; cipherPrompt: string; cipherHash: string }
 > = {
   9: {
-    title: 'Clue #09: Sky-Bridge Blueprint',
+    title: 'Seal #09: Sky-Bridge Blueprint',
     loreEntry:
       'Archival Log #09 from London Meridian Crypt: Brass suspension cables connect all five floating expedition islands.',
     cipherPrompt: 'Riddle: Enter the first name of the House Lantern Gearwright who drafted the sky-bridges.',
     cipherHash: '35335e0f21518cdee5d4300c930d9edd55018b4e8b8f5b80aac2f1dffdfac6d9',
   },
   17: {
-    title: 'Clue #17: Tumbler Resonance',
+    title: 'Seal #17: Tumbler Resonance',
     loreEntry:
       'Archival Log #17 from Vienna Clockwork Opera: A single hammer strike rings the exact harmonic pitch of ancient vault tumblers.',
     cipherPrompt: 'Riddle: Enter the first name of the House Anvil Forge Raider.',
     cipherHash: '5f66704694938d7fae797d3f7d8cad6f59a321c7f64c4883f45ca7aa386e0dcd',
   },
   25: {
-    title: 'Clue #25: The Final Signet Impression',
+    title: 'Seal #25: The Final Signet Impression',
     loreEntry:
       'Archival Log #25 from Samarkand Azure Dome: Five houses, five symbols, and one molten medium press every seal into the final vault.',
     cipherPrompt: 'Riddle: Name the molten resource (costing 50 per Booster Pack) pressed beneath every Signet ring.',
@@ -823,7 +823,7 @@ const PHYSICAL_CARDS: Record<
   }
 > = {
   3: {
-    title: 'Clue #03: Canopy Root Card',
+    title: 'Seal #03: Canopy Root Card',
     loreEntry:
       'Archival Log #03 from Kyoto Bamboo Archive: This vault opens only with the code stamped on physical Puzzle Card #03.',
     cipherPrompt: 'Enter the code from your hard-copy Puzzle Card #03 (or open Sample Cards to inspect and print it).',
@@ -839,7 +839,7 @@ const PHYSICAL_CARDS: Record<
     },
   },
   5: {
-    title: 'Clue #05: Canyon Hammer Card',
+    title: 'Seal #05: Canyon Hammer Card',
     loreEntry:
       'Archival Log #05 from Andean Cloud Fortress: Forged into a collectible foil card distributed at canyon expedition outposts.',
     cipherPrompt: 'Enter the code from your hard-copy Puzzle Card #05 (or open Sample Cards to inspect and print it).',
@@ -855,7 +855,7 @@ const PHYSICAL_CARDS: Record<
     },
   },
   11: {
-    title: 'Clue #11: Zenith Sundial Card',
+    title: 'Seal #11: Zenith Sundial Card',
     loreEntry:
       'Archival Log #11 from Prague Astrolabe Tower: A pocket card etched with gold solar hours pointing to the eleventh vault.',
     cipherPrompt: 'Enter the code from your hard-copy Puzzle Card #11 (or open Sample Cards to inspect and print it).',
@@ -871,7 +871,7 @@ const PHYSICAL_CARDS: Record<
     },
   },
   13: {
-    title: 'Clue #13: Cairn Mirror Card',
+    title: 'Seal #13: Cairn Mirror Card',
     loreEntry:
       'Archival Log #13 from Alexandria Reef Library: Silver ink across three balanced stones reveals a six-character card key.',
     cipherPrompt: 'Enter the code from your hard-copy Puzzle Card #13 (or open Sample Cards to inspect and print it).',
@@ -887,7 +887,7 @@ const PHYSICAL_CARDS: Record<
     },
   },
   19: {
-    title: 'Clue #19: Skyship Rigging Card',
+    title: 'Seal #19: Skyship Rigging Card',
     loreEntry:
       'Archival Log #19 from Reykjavik Aurora Spire: A navigator’s blueprint card marked with wind-foil altitude notches.',
     cipherPrompt: 'Enter the code from your hard-copy Puzzle Card #19 (or open Sample Cards to inspect and print it).',
@@ -903,7 +903,7 @@ const PHYSICAL_CARDS: Record<
     },
   },
   21: {
-    title: 'Clue #21: Grand Lodge Seal Card',
+    title: 'Seal #21: Grand Lodge Seal Card',
     loreEntry:
       'Archival Log #21 from London Meridian Crypt: A commemorative guild charter card stamped for 150-member expeditions.',
     cipherPrompt: 'Enter the code from your hard-copy Puzzle Card #21 (or open Sample Cards to inspect and print it).',
@@ -922,62 +922,62 @@ const PHYSICAL_CARDS: Record<
 
 const EVEN_ARENA_TITLES: Record<number, { title: string; loreEntry: string }> = {
   2: {
-    title: 'Clue #02: Sun-Glyph Skirmish',
+    title: 'Seal #02: Sun-Glyph Skirmish',
     loreEntry:
       'Archival Log #02 from Parisian Catacombs: Only an explorer who proves tactical mastery in the Card Arena breaks the second seal.',
   },
   4: {
-    title: 'Clue #04: Brass Bridge Clash',
+    title: 'Seal #04: Brass Bridge Clash',
     loreEntry:
       'Archival Log #04 from Vienna Clockwork Opera: Rival archivists guard the fourth vault across two winning Card Arena rounds.',
   },
   6: {
-    title: 'Clue #06: Emerald Canopy Duel',
+    title: 'Seal #06: Emerald Canopy Duel',
     loreEntry:
       'Archival Log #06 from Venice Sunken Vault: Channel Signet Wax cleanly across a Best-of-3 series to claim the sixth Vault.',
   },
   8: {
-    title: 'Clue #08: Ruby Gorge Gauntlet',
+    title: 'Seal #08: Ruby Gorge Gauntlet',
     loreEntry:
       'Archival Log #08 from Petra Rose Treasury: Outpace aggressive challengers to 20 Clues across two victories in three.',
   },
   10: {
-    title: 'Clue #10: Meridian Trial',
+    title: 'Seal #10: Meridian Trial',
     loreEntry:
       'Archival Log #10 from Marrakech Brass Souk: Ten vaults down—defeat a rival deck in a Best-of-3 set to open the tenth.',
   },
   12: {
-    title: 'Clue #12: Starlight Match',
+    title: 'Seal #12: Starlight Match',
     loreEntry:
       'Archival Log #12 from Samarkand Azure Dome: Balance Ward defenders and Clue-Lock charges across a three-match duel.',
   },
   14: {
-    title: 'Clue #14: Sky-Galleon Bout',
+    title: 'Seal #14: Sky-Galleon Bout',
     loreEntry:
       'Archival Log #14 from Cairo & Nile Observatory: Soar past ground Sentinels with Evasive Imprints to win two of three matches.',
   },
   16: {
-    title: 'Clue #16: Heartwood Challenge',
+    title: 'Seal #16: Heartwood Challenge',
     loreEntry:
       'Archival Log #16 from Vienna Clockwork Opera: Prove deck consistency by claiming 2 out of 3 Arena victories.',
   },
   18: {
-    title: 'Clue #18: Wind-Hymn Showdown',
+    title: 'Seal #18: Wind-Hymn Showdown',
     loreEntry:
       'Archival Log #18 from Venice Sunken Vault: Invoke Resonance Writs for zero Wax to sweep your Best-of-3 Arena series.',
   },
   20: {
-    title: 'Clue #20: Grove Crown Series',
+    title: 'Seal #20: Grove Crown Series',
     loreEntry:
       'Archival Log #20 from Petra Rose Treasury: Twenty vaults mark veteran status—win two of three duels to break this lock.',
   },
   22: {
-    title: 'Clue #22: Orrery Championship',
+    title: 'Seal #22: Orrery Championship',
     loreEntry:
       'Archival Log #22 from Marrakech Brass Souk: One step from the summit; prevail in a Best-of-3 Arena series.',
   },
   24: {
-    title: 'Clue #24: Oracle’s Final Duel',
+    title: 'Seal #24: Oracle’s Final Duel',
     loreEntry:
       'Archival Log #24 from Samarkand Azure Dome: The final even vault yields only to a decisive Best-of-3 Arena triumph.',
   },
@@ -991,7 +991,7 @@ export const CLUE_VAULTS_25: ClueVault[] = Array.from({ length: 25 }, (_, index)
   if (num === 1) {
     return {
       number: 1,
-      title: 'Clue #01: The First Sun-Lantern',
+      title: 'Seal #01: The First Sun-Lantern',
       continent: 'Cairo & Nile Observatory',
       house: 'solis',
       cipherPrompt: 'Automatically awarded to every newly sworn Explorer.',
@@ -1004,18 +1004,66 @@ export const CLUE_VAULTS_25: ClueVault[] = Array.from({ length: 25 }, (_, index)
     };
   }
 
+  if (num === 3) {
+    return {
+      number: 3,
+      title: 'Seal #03: Rithmomachia — Battle of Numbers',
+      continent: 'Kyoto Bamboo Archive',
+      house: 'verdant',
+      cipherPrompt: 'Win a match in Seal Chamber 05 (Rithmomachia) to break Seal #03.',
+      cipherHash: 'e9030fa46e6424c1997b0c5e0ada4eec50bbed03caab3d4f2471f9c263d9849c',
+      loreEntry:
+        'Known as the Philosophers’ Game, this medieval board of ratios yields only to Elimination or a three-piece Harmony beyond the gold midline.',
+      rewardShards: 40,
+      rewardCardId: 'verdant_stag',
+      unlockMethod: 'puzzle',
+    };
+  }
+
   if (num === 7) {
     return {
       number: 7,
-      title: 'Clue #07: The Astrolabe Alignment',
+      title: 'Seal #07: The Seljuk Combination Casket',
+      continent: 'Isfahan Clockwork Vault',
+      house: 'lumen',
+      cipherPrompt: 'Solve Seal Chamber 01 (Seljuk Box) in Seal Chambers to break Seal #07 and reveal its prize.',
+      cipherHash: '46d27380af82d6d618e163346c67dd7bc617d40836551d082e0aa6582b8bc934',
+      loreEntry:
+        'When all eight concentric Abjad rings align under their brass pointers, the inlaid lid slides open to reveal the archive inside.',
+      rewardShards: 40,
+      rewardCardId: 'lumen_owl',
+      unlockMethod: 'puzzle',
+    };
+  }
+
+  if (num === 9) {
+    return {
+      number: 9,
+      title: 'Seal #09: The Astrolabe Alignment',
       continent: 'Vienna Clockwork Opera',
       house: 'lumen',
-      cipherPrompt: 'Solve Co-op Seal Chamber 01 (Astrolabe Dial) together in Seal Chambers.',
-      cipherHash: '46d27380af82d6d618e163346c67dd7bc617d40836551d082e0aa6582b8bc934',
+      cipherPrompt: 'Solve Co-op Seal Chamber 02 (Astrolabe Dial) together in Seal Chambers.',
+      cipherHash: '35335e0f21518cdee5d4300c930d9edd55018b4e8b8f5b80aac2f1dffdfac6d9',
       loreEntry:
         'When all four brass rings align to true zenith, the hidden map drawer beneath the opera stage springs open.',
       rewardShards: 40,
-      rewardCardId: 'lumen_owl',
+      rewardCardId: 'lumen_courier',
+      unlockMethod: 'puzzle',
+    };
+  }
+
+  if (num === 11) {
+    return {
+      number: 11,
+      title: 'Seal #11: The Brazen Head Oracle',
+      continent: 'Prague Astrolabe Tower',
+      house: 'solis',
+      cipherPrompt: 'Wake the automaton in Seal Chamber 06 (Brazen Head) and hear it speak to break Seal #11.',
+      cipherHash: '9c5ec59f4c98897bd9015952dd98826c93f80b24be71de973ef25081952515cf',
+      loreEntry:
+        'Forged of riveted bronze and set upon an astrolabe arch, the Brazen Head answers those who knock thrice and pull its lever.',
+      rewardShards: 40,
+      rewardCardId: 'solis_paladin',
       unlockMethod: 'puzzle',
     };
   }
@@ -1023,10 +1071,10 @@ export const CLUE_VAULTS_25: ClueVault[] = Array.from({ length: 25 }, (_, index)
   if (num === 15) {
     return {
       number: 15,
-      title: 'Clue #15: The Alchemical Conduit',
+      title: 'Seal #15: The Alchemical Conduit',
       continent: 'Kyoto Bamboo Archive',
       house: 'verdant',
-      cipherPrompt: 'Solve Co-op Seal Chamber 02 (Conduit Grid) together in Seal Chambers.',
+      cipherPrompt: 'Solve Co-op Seal Chamber 03 (Conduit Grid) together in Seal Chambers.',
       cipherHash: 'cf57d497cf7621aa1e223be8e0370e12b7f6b494c513524493883f70ecff4784',
       loreEntry:
         'Liquid emerald wax flows through bamboo channels only when every explorer turns their stone tile in harmony.',
@@ -1039,10 +1087,10 @@ export const CLUE_VAULTS_25: ClueVault[] = Array.from({ length: 25 }, (_, index)
   if (num === 23) {
     return {
       number: 23,
-      title: 'Clue #23: The Chronicle Cryptogram',
+      title: 'Seal #23: The Chronicle Cryptogram',
       continent: 'Parisian Catacombs',
       house: 'umbra',
-      cipherPrompt: 'Solve Co-op Seal Chamber 03 (Starlight Cryptogram) together in Seal Chambers.',
+      cipherPrompt: 'Solve Co-op Seal Chamber 04 (Starlight Cryptogram) together in Seal Chambers.',
       cipherHash: '8f3d4d09d73c92522c24bb7aa9f22b09c74618df4396b6fc9dab6ab42cd7fe25',
       loreEntry:
         'Carved above the lantern niche: the first House name unlocked the door between starlight and sun.',

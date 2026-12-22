@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
-import { X, Send, Users, MessageSquare, Check, Ban } from 'lucide-react';
+import { X, Send, Users, MessageSquare, Check, Ban, ShieldCheck, Flag } from 'lucide-react';
 import { useGameSession } from '../context/GameSessionContext';
 import { HOUSE_META } from '../data/inkboundCatalog';
 
 interface SocialDrawerProps {
   open: boolean;
   onClose: () => void;
+  onNavigateSafety?: () => void;
 }
 
-export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose }) => {
+export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose, onNavigateSafety }) => {
   const {
     user,
     profile,
@@ -53,6 +54,16 @@ export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose }) => 
             {wsConnected && <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />}
             <span>{wsConnected ? `${presence.length} Explorers Live` : 'Reconnecting...'}</span>
           </div>
+          {onNavigateSafety && (
+            <button
+              type="button"
+              onClick={onNavigateSafety}
+              className="mt-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-2 inline-flex items-center gap-1 cursor-pointer"
+            >
+              <ShieldCheck className="w-3 h-3 shrink-0" />
+              Safety &amp; Community Guidelines
+            </button>
+          )}
         </div>
         <button
           type="button"
@@ -122,7 +133,7 @@ export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose }) => 
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {channel === 'guild' && !currentGuild ? (
               <p className="text-xs text-stone-500 text-center py-8">
-                Join or found a Dunbar Guild in the Guilds &amp; Directory tab to unlock your private Guild Hall channel.
+                Join or found a Dunbar Guild in the Community tab to unlock your private Guild Hall channel.
               </p>
             ) : visibleMessages.length === 0 ? (
               <p className="text-xs text-stone-500 text-center py-8">
@@ -203,7 +214,7 @@ export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose }) => 
             <div className="text-xs font-bold text-stone-700">Confirmed Friends</div>
             {acceptedFriends.length === 0 ? (
               <p className="text-xs text-stone-500">
-                Visit the Guilds &amp; Directory tab to add fellow Explorers as friends!
+                Visit the Community tab to add fellow Explorers as friends!
               </p>
             ) : (
               acceptedFriends.map((fr) => {
@@ -224,6 +235,20 @@ export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose }) => 
               })
             )}
           </div>
+        </div>
+      )}
+
+      {/* Placeholder Report Footer */}
+      {onNavigateSafety && (
+        <div className="px-4 py-2.5 border-t border-stone-200 bg-stone-50/70">
+          <button
+            type="button"
+            onClick={onNavigateSafety}
+            className="w-full py-1.5 px-3 rounded-lg bg-[#F5EFE2] hover:bg-[#ECE3CF] border border-[#DDD0B6] text-stone-700 text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <Flag className="w-3 h-3 text-amber-800 shrink-0" />
+            Report community guidelines issues
+          </button>
         </div>
       )}
     </aside>

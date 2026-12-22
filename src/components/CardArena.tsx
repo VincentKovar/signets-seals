@@ -17,6 +17,9 @@ import {
   Copy,
   Download,
   Check,
+  BookOpen,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import {
   CARD_CATALOG,
@@ -29,6 +32,8 @@ import { useGameSession } from '../context/GameSessionContext';
 import type { CardDefinition as VisualCardDefinition, HouseId } from '../types/game';
 import { CardVisual } from './CardVisual';
 import { HouseSymbol } from './HouseSymbol';
+import { ArenaQuickStartDrawer } from './ArenaQuickStartDrawer';
+import { HowToComicPanel } from './HowToComicPanel';
 import { soundFx } from '../lib/soundFx';
 import {
   CLUES_TO_WIN,
@@ -228,13 +233,13 @@ function explainRejection(state: GameState, cmd: GameCommand): string {
   switch (cmd.type) {
     case 'SEAL_CARD': {
       const player = state.players[cmd.playerId];
-      if (!player) return 'Unable to seal card.';
-      if (player.sealedThisTurn) return 'You already sealed 1 card into Signet Wax this turn.';
+      if (!player) return 'Unable to melt card.';
+      if (player.sealedThisTurn) return 'You already melted 1 card into Signet Wax this turn.';
       const card = state.cards[cmd.instanceId];
       if (!card || card.ownerId !== cmd.playerId || card.zone !== 'hand') {
-        return 'Only cards in your hand can be sealed into Wax.';
+        return 'Only cards in your hand can be melted into Wax.';
       }
-      return 'Unable to seal this card right now.';
+      return 'Unable to melt this card right now.';
     }
     case 'PLAY_CARD': {
       const player = state.players[cmd.playerId];
@@ -245,7 +250,7 @@ function explainRejection(state: GameState, cmd: GameCommand): string {
       const def = getEngineDef(card.definitionId);
       if (!def) return 'Card definition missing.';
       if (player.wax < def.cost) {
-        return `Not enough Wax (need ${def.cost}, have ${player.wax}). Seal a card or end turn!`;
+        return `Not enough Wax (need ${def.cost}, have ${player.wax}). Melt a card or end turn!`;
       }
       return 'Unable to play this card right now.';
     }
@@ -302,6 +307,8 @@ export const CardArena: React.FC = () => {
   const [rivalHouse, setRivalHouse] = useState<HouseId>('crimson');
   const [inspectedCard, setInspectedCard] = useState<VisualCardDefinition | null>(null);
   const [inspectorImgError, setInspectorImgError] = useState(false);
+  const [quickStartOpen, setQuickStartOpen] = useState(false);
+  const [comicOpen, setComicOpen] = useState(false);
 
   useEffect(() => {
     setInspectorImgError(false);
@@ -609,7 +616,7 @@ export const CardArena: React.FC = () => {
 
       resolvePendingForBot();
 
-      // 1. Seal 1 card into Signet Wax if not sealed yet and below MAX_WAX_CAP
+      // 1. Melt 1 card into Signet Wax if not melted yet and below MAX_WAX_CAP
       const botBeforeSeal = gameStateRef.current.players.p2;
       if (!botBeforeSeal.sealedThisTurn && botBeforeSeal.maxWax < MAX_WAX_CAP && botBeforeSeal.zones.hand.length > 0) {
         const sealCandidate = botBeforeSeal.zones.hand[0];
@@ -619,7 +626,7 @@ export const CardArena: React.FC = () => {
           {
             silentReject: true,
             buildLog: () => ({
-              text: `${botMeta.name} sealed ${sealDef?.name || 'a card'} (+1 Max Wax).`,
+              text: `${botMeta.name} melted ${sealDef?.name || 'a card'} (+1 Max Wax).`,
               house: botMeta.house,
             }),
           }
@@ -775,7 +782,7 @@ export const CardArena: React.FC = () => {
             soundFx.playInkDrop();
           },
           buildLog: () => ({
-            text: `${meMeta.name} sealed ${visual.name} (+1 Max Wax).`,
+            text: `${meMeta.name} melted ${visual.name} (+1 Max Wax).`,
             house: meMeta.house,
           }),
         }
@@ -1077,11 +1084,11 @@ export const CardArena: React.FC = () => {
         <div>
           <h2 className="text-xl font-bold text-stone-900">Signet Card Arena</h2>
           <p className="text-xs text-stone-600">
-            Win 2 of 3 matches (each to {CLUES_TO_WIN} Clues) to unlock the next even Vault · Seal cards into Signet Wax once per turn
+            Win 2 of 3 matches (each to {CLUES_TO_WIN} Clues) to unlock the next even Vault · Melt 1 card into Signet Wax per turn
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 p-1 bg-emerald-50 border border-emerald-200/70 rounded-lg">
             <button
               type="button"
@@ -1114,6 +1121,35 @@ export const CardArena: React.FC = () => {
 
           <button
             type="button"
+            onClick={() => setQuickStartOpen(true)}
+            className="px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 cursor-pointer flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+            title="Open Quick Start Guide (5 Languages)"
+          >
+            <BookOpen className="w-3.5 h-3.5 shrink-0" />
+            <span>Quick Start</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setComicOpen((v) => !v)}
+            aria-expanded={comicOpen}
+            className={`px-3 py-2 rounded-lg border cursor-pointer flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              comicOpen
+                ? 'bg-amber-700 border-amber-700 text-white'
+                : 'border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100'
+            }`}
+            title={comicOpen ? 'Slide up How to Comic' : 'Slide down How to Comic'}
+          >
+            {comicOpen ? (
+              <ChevronUp className="w-3.5 h-3.5 shrink-0" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+            )}
+            <span>How to Comic</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => void handleExportReplay()}
             className="px-2.5 py-2 rounded-lg border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 hover:text-stone-900 cursor-pointer flex items-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0"
             title="Export MatchRecorder Replay JSON"
@@ -1133,6 +1169,9 @@ export const CardArena: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Slide-Down Landscape Comic Panel (Right Beneath the White Arena Bar) */}
+      <HowToComicPanel open={comicOpen} onClose={() => setComicOpen(false)} />
 
       {arenaTab === 'lobby' && (
         <div className="bg-white/95 border border-emerald-900/15 rounded-2xl p-6 space-y-5 shadow-md shadow-emerald-950/10">
@@ -1414,11 +1453,11 @@ export const CardArena: React.FC = () => {
 
             <div className="flex items-center justify-between gap-3 bg-emerald-950/60 border border-emerald-700/60 rounded-xl px-4 py-2.5">
               <div>
-                <div className="text-[11px] text-emerald-200">Wax Pool Sealed</div>
+                <div className="text-[11px] text-emerald-200">Melted Wax Pool</div>
                 <div className="flex items-center gap-1.5 mt-1">
                   <Droplets className="w-4 h-4 text-sky-300" />
                   <span className="text-xs font-mono-nums text-amber-200">
-                    {me.zones.waxPool.length} Sealed · {me.maxWax}/{MAX_WAX_CAP} Max
+                    {me.zones.waxPool.length} Melted · {me.maxWax}/{MAX_WAX_CAP} Max
                   </span>
                 </div>
               </div>
@@ -1539,7 +1578,7 @@ export const CardArena: React.FC = () => {
                   }`}
                 >
                   <Droplets className="w-3.5 h-3.5" />
-                  {me.sealedThisTurn ? 'Sealed This Turn' : inkMode ? 'Click Card to Seal' : 'Seal a Card'}
+                  {me.sealedThisTurn ? 'Melted This Turn' : inkMode ? 'Pick Card to Melt' : 'Melt a Card'}
                 </button>
 
                 <button
@@ -1826,7 +1865,7 @@ export const CardArena: React.FC = () => {
 
                 <div className="space-y-2">
                   <div className="text-xs font-semibold text-stone-500">
-                    {inspectedCard.keywords.length > 0 ? inspectedCard.keywords.join(' · ') : 'Card Rules'} · Sealable into Wax
+                    {inspectedCard.keywords.length > 0 ? inspectedCard.keywords.join(' · ') : 'Card Rules'} · Meltable into Wax
                   </div>
                   <p className="text-sm text-stone-800 leading-relaxed bg-amber-50/60 border border-amber-200/80 rounded-xl p-3.5">
                     {inspectedCard.abilityText}
@@ -1918,6 +1957,9 @@ export const CardArena: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Right-Side 5-Language Quick Start Drawer (Ages 8–14) */}
+      <ArenaQuickStartDrawer open={quickStartOpen} onClose={() => setQuickStartOpen(false)} />
     </section>
   );
 };

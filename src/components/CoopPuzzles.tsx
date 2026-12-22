@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { RotateCw, RotateCcw, CheckCircle2, Users, Sparkles, RefreshCw, Lock, Globe } from 'lucide-react';
+import { RotateCw, RotateCcw, CheckCircle2, Users, Sparkles, RefreshCw, Lock, Globe, ExternalLink } from 'lucide-react';
 import { useGameSession } from '../context/GameSessionContext';
 import { HOUSE_META } from '../data/inkboundCatalog';
 import { soundFx } from '../lib/soundFx';
+import { SeljukBoxChamber, SELJUK_PRIZE_URL } from './SeljukBoxChamber';
+import { RithmomachiaChamber } from './RithmomachiaChamber';
+import { BrazenHeadChamber } from './BrazenHeadChamber';
 
 const ALCHEMY_SHAPES: Array<'S' | 'C'> = [
   'S', 'S', 'C', 'C',
@@ -65,18 +68,53 @@ const CRYPTOGRAM_KEYS = [
   { symbol: '❖', hint: 'Vowel between L and S' },
   { symbol: '⚑', hint: 'Final letter matching the first glyph' },
 ];
+const CRYPTOGRAM_TARGET: Record<string, string> = {
+  '☉': 'S',
+  '☽': 'O',
+  '✦': 'L',
+  '❖': 'I',
+  '⚑': 'S',
+};
+const INITIAL_LOCAL_RINGS = [2, 5, 1, 6];
+const INITIAL_LOCAL_ALCHEMY_ANGLES = [
+  90, 180, 90, 0,
+  0, 90, 180, 90,
+  90, 0, 270, 90,
+  180, 90, 0, 90,
+];
+const INITIAL_LOCAL_CRYPTOGRAM: Record<string, string> = {
+  '☉': 'S',
+  '☽': '?',
+  '✦': '?',
+  '❖': '?',
+  '⚑': '?',
+};
 
 export const CoopPuzzles: React.FC = () => {
-  const { puzzleRooms, activePuzzleScope, sendWsMessage, profile, currentGuild, unlockClue, wsConnected } = useGameSession();
-  const [activeChamber, setActiveChamber] = useState<'cipher-dial' | 'alchemy-grid' | 'chronicle-cryptogram'>(
-    'cipher-dial'
-  );
+  const { puzzleRooms, activePuzzleScope, sendWsMessage, profile, currentGuild, unlockClue, unlockedClues, wsConnected } = useGameSession();
+  const [activeChamber, setActiveChamber] = useState<
+    'seljuk-box' | 'cipher-dial' | 'alchemy-grid' | 'chronicle-cryptogram' | 'rithmomachia' | 'brazen-head'
+  >('seljuk-box');
   const [desiredScope, setDesiredScope] = useState<string>('public');
   const [customCodeInput, setCustomCodeInput] = useState<string>('');
   const [rewardedMap, setRewardedMap] = useState<Record<string, boolean>>({});
+  const [seljukResetSignal, setSeljukResetSignal] = useState(0);
+  const [rithmoResetSignal, setRithmoResetSignal] = useState(0);
+  const [brazenResetSignal, setBrazenResetSignal] = useState(0);
+  const [localCipherRings, setLocalCipherRings] = useState<number[]>(() => [...INITIAL_LOCAL_RINGS]);
+  const [localCipherSolved, setLocalCipherSolved] = useState(false);
+  const [localAlchemyAngles, setLocalAlchemyAngles] = useState<number[]>(() => [...INITIAL_LOCAL_ALCHEMY_ANGLES]);
+  const [localAlchemySolved, setLocalAlchemySolved] = useState(false);
+  const [localCryptogram, setLocalCryptogram] = useState<Record<string, string>>(() => ({ ...INITIAL_LOCAL_CRYPTOGRAM }));
+  const [localCryptoSolved, setLocalCryptoSolved] = useState(false);
   const eligibleUnlockRef = useRef<Record<string, boolean>>({});
 
-  const room = puzzleRooms[activeChamber];
+  const seal3Unlocked = unlockedClues.includes('3');
+  const seal7Unlocked = unlockedClues.includes('7');
+  const seal11Unlocked = unlockedClues.includes('11');
+  const isSoloChamber =
+    activeChamber === 'seljuk-box' || activeChamber === 'rithmomachia' || activeChamber === 'brazen-head';
+  const room = isSoloChamber ? undefined : puzzleRooms[activeChamber];
   const actorName = profile?.displayName || 'Guest Explorer';
   const scopeRoomKey = `${activePuzzleScope}::${activeChamber}`;
 
@@ -87,10 +125,10 @@ export const CoopPuzzles: React.FC = () => {
   }, [currentGuild, desiredScope]);
 
   useEffect(() => {
-    if (wsConnected) {
+    if (wsConnected && !isSoloChamber) {
       sendWsMessage({ type: 'puzzle:join', roomId: activeChamber, scope: desiredScope, actorName });
     }
-  }, [activeChamber, desiredScope, wsConnected, actorName, sendWsMessage]);
+  }, [activeChamber, isSoloChamber, desiredScope, wsConnected, actorName, sendWsMessage]);
 
   useEffect(() => {
     if (!room) return;
@@ -101,7 +139,7 @@ export const CoopPuzzles: React.FC = () => {
     if (eligibleUnlockRef.current[scopeRoomKey] && !rewardedMap[scopeRoomKey]) {
       setRewardedMap((prev) => ({ ...prev, [scopeRoomKey]: true }));
       soundFx.playVaultUnlock();
-      if (room.roomId === 'cipher-dial') unlockClue(7);
+      if (room.roomId === 'cipher-dial') unlockClue(9);
       if (room.roomId === 'alchemy-grid') unlockClue(15);
       if (room.roomId === 'chronicle-cryptogram') unlockClue(23);
     }
@@ -110,6 +148,20 @@ export const CoopPuzzles: React.FC = () => {
   const rotateRing = (ringIndex: number, delta: number) => {
     soundFx.playGearClick();
     eligibleUnlockRef.current[scopeRoomKey] = true;
+    if (!wsConnected) {
+      setLocalCipherRings((prev) => {
+        const next = [...prev];
+        next[ringIndex] = (next[ringIndex] + delta + 8) % 8;
+        const solvedNow = next.every((val, i) => val === CIPHER_TARGET[i]);
+        if (solvedNow && !localCipherSolved) {
+          setLocalCipherSolved(true);
+          soundFx.playVaultUnlock();
+          unlockClue(9);
+        }
+        return next;
+      });
+      return;
+    }
     sendWsMessage({
       type: 'puzzle:action',
       roomId: 'cipher-dial',
@@ -123,6 +175,21 @@ export const CoopPuzzles: React.FC = () => {
   const rotatePipeTile = (tileIndex: number) => {
     soundFx.playGearClick();
     eligibleUnlockRef.current[scopeRoomKey] = true;
+    if (!wsConnected) {
+      setLocalAlchemyAngles((prev) => {
+        const next = [...prev];
+        next[tileIndex] = (next[tileIndex] + 90) % 360;
+        const connected = computeConnectedTiles(next);
+        const solvedNow = connected.has(15) && getOpenPorts(ALCHEMY_SHAPES[15], next[15]).includes('E');
+        if (solvedNow && !localAlchemySolved) {
+          setLocalAlchemySolved(true);
+          soundFx.playVaultUnlock();
+          unlockClue(15);
+        }
+        return next;
+      });
+      return;
+    }
     sendWsMessage({
       type: 'puzzle:action',
       roomId: 'alchemy-grid',
@@ -135,6 +202,22 @@ export const CoopPuzzles: React.FC = () => {
   const updateCryptogram = (symbol: string, letter: string) => {
     soundFx.playGearClick();
     eligibleUnlockRef.current[scopeRoomKey] = true;
+    if (!wsConnected) {
+      const cleaned = letter.trim().toUpperCase().slice(0, 1) || '?';
+      setLocalCryptogram((prev) => {
+        const next = { ...prev, [symbol]: cleaned };
+        const solvedNow = Object.entries(CRYPTOGRAM_TARGET).every(
+          ([k, target]) => (next[k] || '').toUpperCase() === target
+        );
+        if (solvedNow && !localCryptoSolved) {
+          setLocalCryptoSolved(true);
+          soundFx.playVaultUnlock();
+          unlockClue(23);
+        }
+        return next;
+      });
+      return;
+    }
     sendWsMessage({
       type: 'puzzle:action',
       roomId: 'chronicle-cryptogram',
@@ -145,7 +228,49 @@ export const CoopPuzzles: React.FC = () => {
     });
   };
 
+  const handleSeljukSolved = () => {
+    soundFx.playVaultUnlock();
+    unlockClue(7);
+  };
+
+  const handleRithmoSolved = () => {
+    soundFx.playVaultUnlock();
+    unlockClue(3);
+  };
+
+  const handleBrazenSolved = () => {
+    soundFx.playVaultUnlock();
+    unlockClue(11);
+  };
+
   const resetChamber = () => {
+    if (activeChamber === 'seljuk-box') {
+      setSeljukResetSignal((n) => n + 1);
+      return;
+    }
+    if (activeChamber === 'rithmomachia') {
+      setRithmoResetSignal((n) => n + 1);
+      return;
+    }
+    if (activeChamber === 'brazen-head') {
+      setBrazenResetSignal((n) => n + 1);
+      return;
+    }
+    if (activeChamber === 'cipher-dial' && !wsConnected) {
+      setLocalCipherRings([...INITIAL_LOCAL_RINGS]);
+      setLocalCipherSolved(false);
+      return;
+    }
+    if (activeChamber === 'alchemy-grid' && !wsConnected) {
+      setLocalAlchemyAngles([...INITIAL_LOCAL_ALCHEMY_ANGLES]);
+      setLocalAlchemySolved(false);
+      return;
+    }
+    if (activeChamber === 'chronicle-cryptogram' && !wsConnected) {
+      setLocalCryptogram({ ...INITIAL_LOCAL_CRYPTOGRAM });
+      setLocalCryptoSolved(false);
+      return;
+    }
     eligibleUnlockRef.current[scopeRoomKey] = true;
     setRewardedMap((prev) => ({ ...prev, [scopeRoomKey]: false }));
     sendWsMessage({
@@ -168,8 +293,17 @@ export const CoopPuzzles: React.FC = () => {
     setDesiredScope(`room:${cleaned}`);
   };
 
-  const connectedPipeTiles = computeConnectedTiles(puzzleRooms['alchemy-grid']?.gridAngles || []);
-  const alreadySolvedBeforeEntry = Boolean(room?.solved && !eligibleUnlockRef.current[scopeRoomKey]);
+  const activeCipherRings = wsConnected
+    ? puzzleRooms['cipher-dial']?.rings || INITIAL_LOCAL_RINGS
+    : localCipherRings;
+  const activeAlchemyAngles = wsConnected
+    ? puzzleRooms['alchemy-grid']?.gridAngles || INITIAL_LOCAL_ALCHEMY_ANGLES
+    : localAlchemyAngles;
+  const activeCryptogramSlots = wsConnected
+    ? puzzleRooms['chronicle-cryptogram']?.cryptogramSlots || INITIAL_LOCAL_CRYPTOGRAM
+    : localCryptogram;
+  const connectedPipeTiles = computeConnectedTiles(activeAlchemyAngles);
+  const alreadySolvedBeforeEntry = Boolean(wsConnected && room?.solved && !eligibleUnlockRef.current[scopeRoomKey]);
 
   return (
     <section className="space-y-6">
@@ -178,11 +312,20 @@ export const CoopPuzzles: React.FC = () => {
           <div>
             <h2 className="text-xl font-bold text-stone-900">Real-Time Co-op Seal Chambers</h2>
             <p className="text-xs text-stone-600">
-              Every move syncs live across Explorers in your room. Crack chambers together to unlock Clues #07, #15, and #23.
+              Unseal solo chambers (Seljuk Box #07, Rithmomachia #03, Brazen Head #11) or solve live co-op rooms (#09, #15, #23).
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-1 p-1 bg-emerald-50 border border-emerald-200/70 rounded-lg">
+            <button
+              type="button"
+              onClick={() => setActiveChamber('seljuk-box')}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeChamber === 'seljuk-box' ? 'bg-[#D1357A] text-white shadow-xs' : 'text-stone-700 hover:text-stone-950'
+              }`}
+            >
+              01. Seljuk Box (Seal #07)
+            </button>
             <button
               type="button"
               onClick={() => setActiveChamber('cipher-dial')}
@@ -190,7 +333,7 @@ export const CoopPuzzles: React.FC = () => {
                 activeChamber === 'cipher-dial' ? 'bg-[#D1357A] text-white shadow-xs' : 'text-stone-700 hover:text-stone-950'
               }`}
             >
-              01. Astrolabe Dial (Clue #07)
+              02. Astrolabe Dial (Seal #09)
             </button>
             <button
               type="button"
@@ -199,7 +342,7 @@ export const CoopPuzzles: React.FC = () => {
                 activeChamber === 'alchemy-grid' ? 'bg-[#D1357A] text-white shadow-xs' : 'text-stone-700 hover:text-stone-950'
               }`}
             >
-              02. Conduit Grid (Clue #15)
+              03. Conduit Grid (Seal #15)
             </button>
             <button
               type="button"
@@ -208,7 +351,25 @@ export const CoopPuzzles: React.FC = () => {
                 activeChamber === 'chronicle-cryptogram' ? 'bg-[#D1357A] text-white shadow-xs' : 'text-stone-700 hover:text-stone-950'
               }`}
             >
-              03. Starlight Cryptogram (Clue #23)
+              04. Starlight Cryptogram (Seal #23)
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveChamber('rithmomachia')}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeChamber === 'rithmomachia' ? 'bg-[#D1357A] text-white shadow-xs' : 'text-stone-700 hover:text-stone-950'
+              }`}
+            >
+              05. Rithmomachia (Seal #03)
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveChamber('brazen-head')}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeChamber === 'brazen-head' ? 'bg-[#D1357A] text-white shadow-xs' : 'text-stone-700 hover:text-stone-950'
+              }`}
+            >
+              06. Brazen Head (Seal #11)
             </button>
           </div>
         </div>
@@ -272,24 +433,39 @@ export const CoopPuzzles: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-emerald-900/10">
             <div>
               <h3 className="text-lg font-bold text-stone-900">
+                {activeChamber === 'seljuk-box' && 'The Seljuk Combination Casket (1200 AD · Isfahan)'}
                 {activeChamber === 'cipher-dial' && 'The Astrolabe Cipher Dial'}
                 {activeChamber === 'alchemy-grid' && 'The Alchemical Wax Conduit'}
                 {activeChamber === 'chronicle-cryptogram' && 'The 25th Chronicle Cryptogram'}
+                {activeChamber === 'rithmomachia' && 'Rithmomachia — The Philosophers’ Game'}
+                {activeChamber === 'brazen-head' && 'The Brazen Head Automaton Oracle'}
               </h3>
               <p className="text-xs text-stone-600">
+                {activeChamber === 'seljuk-box' &&
+                  'Align all 8 concentric Abjad brass rings beneath their 12 o’clock pointers to slide open the lid, unlock Seal #07, and reveal the comic inside.'}
                 {activeChamber === 'cipher-dial' &&
                   'Align all 4 concentric brass rings to their target constellation symbols: ☉ · ⚑ · ✦ · ⚷.'}
                 {activeChamber === 'alchemy-grid' &&
                   'Click any stone pipe tile to rotate it 90°. Channel liquid wax from Top-Left Source to Bottom-Right Vault.'}
                 {activeChamber === 'chronicle-cryptogram' &&
                   'Work with teammates to assign the 5 House letters that decode the Sun-Glyph Vault.'}
+                {activeChamber === 'rithmomachia' &&
+                  'Outwit the oxblood army in this medieval battle of numbers via Elimination or a 3-piece Harmony across the gold midline.'}
+                {activeChamber === 'brazen-head' &&
+                  'Knock thrice upon the brass to wake the 3D automaton, then pull the lever—Seal #11 breaks the moment the Head speaks.'}
               </p>
             </div>
 
             <div className="flex items-center gap-2">
-              {room?.solved && (
+              {((activeChamber === 'seljuk-box' && seal7Unlocked) ||
+                (activeChamber === 'rithmomachia' && seal3Unlocked) ||
+                (activeChamber === 'brazen-head' && seal11Unlocked) ||
+                (activeChamber === 'cipher-dial' && !wsConnected && localCipherSolved) ||
+                (activeChamber === 'alchemy-grid' && !wsConnected && localAlchemySolved) ||
+                (activeChamber === 'chronicle-cryptogram' && !wsConnected && localCryptoSolved) ||
+                (wsConnected && room?.solved)) && (
                 <span className="text-xs font-bold text-emerald-700 flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4" /> Vault Unlocked!
+                  <CheckCircle2 className="w-4 h-4" /> Seal Broken!
                 </span>
               )}
               <button
@@ -304,19 +480,47 @@ export const CoopPuzzles: React.FC = () => {
 
           {alreadySolvedBeforeEntry && (
             <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 text-xs text-emerald-900">
-              This room was already solved before you arrived. Click <strong>Reset</strong> to attempt the chamber yourself and earn your Vault Clue!
+              This room was already solved before you arrived. Click <strong>Reset</strong> to attempt the chamber yourself and earn your Seal!
             </div>
           )}
 
-          {/* Chamber 1: Astrolabe Concentric Rings */}
-          {activeChamber === 'cipher-dial' && room && (
+          {/* Chamber 01: Seljuk Combination Casket (Seal #07) */}
+          {activeChamber === 'seljuk-box' && (
+            <SeljukBoxChamber
+              vaultUnlocked={seal7Unlocked}
+              onSolved={handleSeljukSolved}
+              resetSignal={seljukResetSignal}
+            />
+          )}
+
+          {/* Chamber 05: Rithmomachia (Seal #03) */}
+          {activeChamber === 'rithmomachia' && (
+            <RithmomachiaChamber
+              vaultUnlocked={seal3Unlocked}
+              onSolved={handleRithmoSolved}
+              resetSignal={rithmoResetSignal}
+            />
+          )}
+
+          {/* Chamber 06: Brazen Head Oracle (Seal #11) */}
+          {activeChamber === 'brazen-head' && (
+            <BrazenHeadChamber
+              vaultUnlocked={seal11Unlocked}
+              onSolved={handleBrazenSolved}
+              resetSignal={brazenResetSignal}
+            />
+          )}
+
+          {/* Chamber 02: Classic Astrolabe Concentric Rings (Seal #09) */}
+          {activeChamber === 'cipher-dial' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
               <div className="flex items-center justify-center py-4">
                 <svg viewBox="0 0 260 260" className="w-64 h-64">
                   {[0, 1, 2, 3].map((ringIdx) => {
                     const radius = 112 - ringIdx * 24;
-                    const angle = (room.rings[ringIdx] || 0) * 45;
-                    const matched = room.rings[ringIdx] === CIPHER_TARGET[ringIdx];
+                    const ringVal = activeCipherRings[ringIdx] ?? 0;
+                    const angle = ringVal * 45;
+                    const matched = ringVal === CIPHER_TARGET[ringIdx];
                     const ringFills = ['#FEF3C7', '#E0F2FE', '#D1FAE5', '#FCE7F3'];
                     const ringStrokes = ['#D97706', '#0284C7', '#059669', '#D1357A'];
                     return (
@@ -339,7 +543,7 @@ export const CoopPuzzles: React.FC = () => {
                           fill="#FFFFFF"
                           fontWeight="bold"
                         >
-                          {CIPHER_SYMBOLS[room.rings[ringIdx] || 0]}
+                          {CIPHER_SYMBOLS[ringVal]}
                         </text>
                       </g>
                     );
@@ -353,7 +557,7 @@ export const CoopPuzzles: React.FC = () => {
 
               <div className="space-y-3">
                 {[0, 1, 2, 3].map((ringIdx) => {
-                  const val = room.rings[ringIdx] || 0;
+                  const val = activeCipherRings[ringIdx] ?? 0;
                   const target = CIPHER_TARGET[ringIdx];
                   const matched = val === target;
                   return (
@@ -394,68 +598,95 @@ export const CoopPuzzles: React.FC = () => {
             </div>
           )}
 
-          {/* Chamber 2: 4x4 Alchemical Conduit Grid */}
-          {activeChamber === 'alchemy-grid' && room && (
+          {/* Chamber 03: 4x4 Alchemical Conduit Grid (Seal #15) */}
+          {activeChamber === 'alchemy-grid' && (
             <div className="flex flex-col items-center gap-4 py-2">
               <div className="flex items-center justify-between w-full max-w-md text-xs font-semibold text-stone-600">
-                <span className="text-emerald-700">Source In (Top-Left) →</span>
-                <span>→ Vault Lock Out (Bottom-Right)</span>
+                <span className="text-emerald-700">Enter Left Edge of Row 1, Col 1 →</span>
+                <span>→ Exit Right Edge of Row 4, Col 4</span>
               </div>
 
-              <div className="grid grid-cols-4 gap-2.5 bg-stone-100 p-4 rounded-2xl border border-stone-200">
-                {ALCHEMY_SHAPES.map((shape, idx) => {
-                  const angle = room.gridAngles[idx] ?? 0;
-                  const powered = connectedPipeTiles.has(idx);
-                  return (
-                    <motion.button
-                      key={idx}
-                      type="button"
-                      whileTap={{ scale: 0.94 }}
-                      onClick={() => rotatePipeTile(idx)}
-                      className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 flex items-center justify-center transition-colors ${
-                        powered
-                          ? 'bg-emerald-50 border-emerald-500 shadow-xs'
-                          : 'bg-white border-stone-300 hover:border-stone-400'
-                      }`}
-                    >
-                      <svg
-                        viewBox="0 0 64 64"
-                        className="w-14 h-14 transition-transform duration-150"
-                        style={{ transform: `rotate(${angle}deg)` }}
+              <div className="relative flex items-center">
+                {/* Left (West) Entry Indicator aligned to Row 1 */}
+                <div className="grid grid-rows-4 gap-2.5 mr-2 shrink-0">
+                  <div className="h-16 sm:h-20 flex items-center justify-end text-[11px] font-mono-nums font-bold text-emerald-700 whitespace-nowrap">
+                    IN →
+                  </div>
+                  <div className="h-16 sm:h-20" />
+                  <div className="h-16 sm:h-20" />
+                  <div className="h-16 sm:h-20" />
+                </div>
+
+                <div className="grid grid-cols-4 gap-2.5 bg-stone-100 p-4 rounded-2xl border border-stone-200">
+                  {ALCHEMY_SHAPES.map((shape, idx) => {
+                    const angle = activeAlchemyAngles[idx] ?? 0;
+                    const powered = connectedPipeTiles.has(idx);
+                    const isEntry = idx === 0;
+                    const isExit = idx === 15;
+                    return (
+                      <motion.button
+                        key={idx}
+                        type="button"
+                        whileTap={{ scale: 0.94 }}
+                        onClick={() => rotatePipeTile(idx)}
+                        aria-label={`Rotate conduit tile row ${Math.floor(idx / 4) + 1} col ${(idx % 4) + 1}`}
+                        className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 flex items-center justify-center transition-colors cursor-pointer ${
+                          powered
+                            ? 'bg-emerald-50 border-emerald-500 shadow-xs'
+                            : isEntry || isExit
+                            ? 'bg-amber-50/60 border-amber-400 hover:border-amber-500'
+                            : 'bg-white border-stone-300 hover:border-stone-400'
+                        }`}
                       >
-                        {shape === 'S' ? (
-                          <path
-                            d="M 0 32 L 64 32"
-                            stroke={powered ? '#059669' : '#64748B'}
-                            strokeWidth="12"
-                            strokeLinecap="round"
-                            fill="none"
-                          />
-                        ) : (
-                          <path
-                            d="M 32 0 L 32 32 L 64 32"
-                            stroke={powered ? '#059669' : '#64748B'}
-                            strokeWidth="12"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            fill="none"
-                          />
-                        )}
-                        <circle cx="32" cy="32" r="5" fill={powered ? '#D97706' : '#CBD5E1'} />
-                      </svg>
-                    </motion.button>
-                  );
-                })}
+                        <svg
+                          viewBox="0 0 64 64"
+                          className="w-14 h-14 transition-transform duration-150"
+                          style={{ transform: `rotate(${angle}deg)` }}
+                        >
+                          {shape === 'S' ? (
+                            <path
+                              d="M 0 32 L 64 32"
+                              stroke={powered ? '#059669' : '#64748B'}
+                              strokeWidth="12"
+                              strokeLinecap="round"
+                              fill="none"
+                            />
+                          ) : (
+                            <path
+                              d="M 32 0 L 32 32 L 64 32"
+                              stroke={powered ? '#059669' : '#64748B'}
+                              strokeWidth="12"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              fill="none"
+                            />
+                          )}
+                          <circle cx="32" cy="32" r="5" fill={powered ? '#D97706' : '#CBD5E1'} />
+                        </svg>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                {/* Right (East) Exit Indicator aligned to Row 4 */}
+                <div className="grid grid-rows-4 gap-2.5 ml-2 shrink-0">
+                  <div className="h-16 sm:h-20" />
+                  <div className="h-16 sm:h-20" />
+                  <div className="h-16 sm:h-20" />
+                  <div className="h-16 sm:h-20 flex items-center justify-start text-[11px] font-mono-nums font-bold text-amber-700 whitespace-nowrap">
+                    → OUT
+                  </div>
+                </div>
               </div>
             </div>
           )}
 
           {/* Chamber 3: Starlight Cryptogram */}
-          {activeChamber === 'chronicle-cryptogram' && room && (
+          {activeChamber === 'chronicle-cryptogram' && (
             <div className="space-y-5">
               <div className="grid grid-cols-5 gap-3">
                 {CRYPTOGRAM_KEYS.map((item, idx) => {
-                  const currentVal = room.cryptogramSlots[item.symbol] || '?';
+                  const currentVal = activeCryptogramSlots[item.symbol] || '?';
                   const slotTints = [
                     'bg-amber-50 border-amber-200',
                     'bg-sky-50 border-sky-200',
@@ -483,8 +714,93 @@ export const CoopPuzzles: React.FC = () => {
           )}
         </div>
 
-        {/* Live Teammates & Sync Panel + Decorative Signet Ring */}
+        {/* Right Sidebar: Vault #07 Seljuk Card or Live Teammates & Sync Panel */}
         <div className="lg:col-span-4 space-y-6">
+          {activeChamber === 'seljuk-box' && (
+            <div className="bg-white/95 border border-amber-300/80 rounded-2xl p-6 space-y-3 shadow-md shadow-emerald-950/10">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-base font-bold text-stone-900">Seal #07 · Seljuk Casket</h3>
+                <span
+                  className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                    seal7Unlocked
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-amber-100 text-amber-900'
+                  }`}
+                >
+                  {seal7Unlocked ? 'Unsealed' : 'Sealed'}
+                </span>
+              </div>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Inspired by the 1200 AD Isfahan combination lockbox by Muhammad ibn Hamid al-Asturlabi. Solving all 8
+                Abjad rings breaks <strong>Seal #07</strong> in your Vault Atlas and reveals the hidden comic inside the
+                box.
+              </p>
+              {seal7Unlocked ? (
+                <a
+                  href={SELJUK_PRIZE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2 px-3 rounded-lg bg-[#D1357A] hover:bg-[#B82867] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shadow-xs"
+                >
+                  Open Comic
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              ) : (
+                <div className="text-[11px] text-stone-500 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2">
+                  Tip: Toggle <strong>Astrolabe Key</strong> above the casket to inspect the target 12 o’clock Abjad
+                  characters, or hit <strong>Auto-Solve</strong> to preview the unlocking sequence.
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeChamber === 'rithmomachia' && (
+            <div className="bg-white/95 border border-amber-300/80 rounded-2xl p-6 space-y-3 shadow-md shadow-emerald-950/10">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-base font-bold text-stone-900">Seal #03 · Rithmomachia</h3>
+                <span
+                  className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                    seal3Unlocked ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'
+                  }`}
+                >
+                  {seal3Unlocked ? 'Unsealed' : 'Sealed'}
+                </span>
+              </div>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Also called the <em>Battle of Numbers</em>, this 11th-century board game pits Boethian ratios against
+                each other. Defeat the oxblood army by eliminating its pieces or lining up 3 of yours in an Arithmetic,
+                Geometric, or Harmonic progression beyond the gold midline to break <strong>Seal #03</strong>.
+              </p>
+              <div className="text-[11px] text-stone-500 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2">
+                Tip: Use <strong>Hint</strong> anytime to ask the Court Mathematician for the strongest move on the board.
+              </div>
+            </div>
+          )}
+
+          {activeChamber === 'brazen-head' && (
+            <div className="bg-white/95 border border-amber-300/80 rounded-2xl p-6 space-y-3 shadow-md shadow-emerald-950/10">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-base font-bold text-stone-900">Seal #11 · Brazen Head</h3>
+                <span
+                  className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                    seal11Unlocked ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'
+                  }`}
+                >
+                  {seal11Unlocked ? 'Unsealed' : 'Sealed'}
+                </span>
+              </div>
+              <p className="text-xs text-stone-600 leading-relaxed">
+                Inspired by medieval legends of speaking bronze automatons attributed to Roger Bacon and Gerbert of
+                Aurillac. Knock thrice to wake the Head and pull the brass lever—<strong>Seal #11</strong> unlocks the
+                moment the oracle speaks.
+              </p>
+              <div className="text-[11px] text-stone-500 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2">
+                Features 12 recorded fortunes processed live through a WebAudio <strong>Brass Voice</strong> chamber
+                effect (toggleable above the stage).
+              </div>
+            </div>
+          )}
+
           <div className="bg-white/95 border border-emerald-900/15 rounded-2xl p-6 space-y-4 shadow-md shadow-emerald-950/10">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">

@@ -15,11 +15,12 @@ import { GuildsHub } from './components/GuildsHub';
 import { SocialDrawer } from './components/SocialDrawer';
 import { InstructionsGuide } from './components/InstructionsGuide';
 import { SecurityGuide } from './components/SecurityGuide';
+import { ArchitectureGuide } from './components/ArchitectureGuide';
 import { HouseSymbol } from './components/HouseSymbol';
 import { HOUSE_META } from './data/inkboundCatalog';
 import type { HouseId } from './types/game';
 
-type NavSection = 'atlas' | 'arena' | 'puzzles' | 'trade' | 'guilds' | 'security' | 'guide';
+type NavSection = 'atlas' | 'arena' | 'puzzles' | 'trade' | 'guilds' | 'security' | 'architecture' | 'guide';
 
 const InkboundShell: React.FC = () => {
   const {
@@ -48,6 +49,7 @@ const InkboundShell: React.FC = () => {
       trade: 'Trade Bazaar',
       guilds: 'Community',
       security: 'Safety',
+      architecture: 'Architecture',
       guide: 'How to Play',
     };
     setActiveLocation(labels[section]);
@@ -82,7 +84,7 @@ const InkboundShell: React.FC = () => {
           </button>
 
           {/* Zone 2: Concise Single-Line Nav Links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
+          <nav className="hidden md:flex items-center gap-3.5 lg:gap-5 text-xs lg:text-sm font-medium text-stone-700">
             <button
               type="button"
               onClick={() => setSection('atlas')}
@@ -139,6 +141,15 @@ const InkboundShell: React.FC = () => {
             </button>
             <button
               type="button"
+              onClick={() => setSection('architecture')}
+              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                section === 'architecture' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
+              }`}
+            >
+              Architecture
+            </button>
+            <button
+              type="button"
               onClick={() => setSection('guide')}
               className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 section === 'guide' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
@@ -181,6 +192,7 @@ const InkboundShell: React.FC = () => {
               ['trade', 'Trade'],
               ['guilds', 'Community'],
               ['security', 'Safety'],
+              ['architecture', 'Architecture'],
               ['guide', 'Instructions'],
             ] as const
           ).map(([key, label]) => (
@@ -211,6 +223,7 @@ const InkboundShell: React.FC = () => {
         {section === 'trade' && <TradeBazaar />}
         {section === 'guilds' && <GuildsHub />}
         {section === 'security' && <SecurityGuide onNavigate={(target) => setSection(target)} />}
+        {section === 'architecture' && <ArchitectureGuide onNavigate={(target) => setSection(target)} />}
         {section === 'guide' && <InstructionsGuide onNavigate={(target) => setSection(target)} />}
       </main>
 
@@ -226,13 +239,20 @@ const InkboundShell: React.FC = () => {
       <button
         type="button"
         onClick={() => setDrawerOpen(true)}
-        className="fixed bottom-5 right-5 z-30 px-4 py-2.5 bg-[#D1357A] hover:bg-[#B82867] text-white text-xs font-semibold rounded-xl shadow-lg flex items-center gap-2 transition-transform hover:-translate-y-0.5 cursor-pointer"
+        className="fixed bottom-5 right-5 z-30 min-h-[72px] px-5 py-4 bg-[#D1357A] hover:bg-[#B82867] text-white text-sm font-semibold rounded-2xl shadow-lg flex items-center gap-2.5 transition-transform hover:-translate-y-0.5 cursor-pointer"
       >
-        <MessageSquare className="w-4 h-4 text-pink-100" />
+        <MessageSquare className="w-5 h-5 text-pink-100 shrink-0" />
         <span>Friends &amp; Chat ({presence.length})</span>
       </button>
 
-      <SocialDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <SocialDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        onNavigateSafety={() => {
+          setSection('security');
+          setDrawerOpen(false);
+        }}
+      />
 
       {/* Explorer Profile Modal */}
       {profileModalOpen && profile && (

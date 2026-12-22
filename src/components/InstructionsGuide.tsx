@@ -46,23 +46,23 @@ const VAULT_PATHS = [
     tone: 'bg-pink-50/70 border-pink-200 text-stone-900',
   },
   {
-    vaults: '#03, #05, #11, #13, #19, #21',
+    vaults: '#05, #13, #19, #21',
     title: 'Physical Puzzle Cards',
-    method: '6 Hard-Copy Codes',
+    method: '4 Hard-Copy Codes',
     detail: 'Decode secret keys from collectible puzzle cards (or use Printable Sample Cards in the Vault Atlas).',
     tone: 'bg-amber-50/75 border-amber-200 text-stone-900',
   },
   {
-    vaults: '#07, #15, #23',
-    title: 'Co-op Seal Chambers',
-    method: '3 Live Team Seals',
-    detail: 'Solve the Astrolabe Dial, Alchemical Wax Conduit, and Chronicle Cryptogram together in real time.',
+    vaults: '#03, #07, #09, #11, #15, #23',
+    title: 'Seal Chambers',
+    method: '3 Solo + 3 Co-op Seals',
+    detail: 'Solve the Seljuk Box, Astrolabe Dial, Conduit Grid, Cryptogram, Rithmomachia, and Brazen Head.',
     tone: 'bg-sky-50/75 border-sky-200 text-stone-900',
   },
   {
-    vaults: '#09, #17, #25',
+    vaults: '#17, #25',
     title: 'Vault Atlas Riddles',
-    method: '3 Cipher Vaults',
+    method: '2 Cipher Vaults',
     detail: 'Read the House chronicle clues in the Vault Inspector and enter the matching passphrase.',
     tone: 'bg-emerald-50/75 border-emerald-200 text-stone-900',
   },
@@ -76,7 +76,7 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
     { id: 'overview', label: 'Overview & Play-Flow', icon: <BookOpen className="w-4 h-4" /> },
     { id: 'atlas', label: '01. 25 Vaults & Puzzle Cards', icon: <Compass className="w-4 h-4" /> },
     { id: 'arena', label: '02. Card Arena (Best of 3)', icon: <Swords className="w-4 h-4" /> },
-    { id: 'puzzles', label: '03. Co-op Seal Chambers', icon: <Puzzle className="w-4 h-4" /> },
+    { id: 'puzzles', label: '03. Seal Chambers', icon: <Puzzle className="w-4 h-4" /> },
     { id: 'trade', label: '04. Trade Bazaar', icon: <ArrowLeftRight className="w-4 h-4" /> },
     { id: 'guilds', label: '05. Dunbar Guilds & Chat', icon: <Users className="w-4 h-4" /> },
   ];
@@ -223,7 +223,7 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
                   <h4 className="text-base font-bold text-stone-900">150-Member Guilds</h4>
                   <p className="text-xs text-stone-700 leading-relaxed">
                     Organize friends across Dunbar’s 5 / 15 / 50 / 150 rings, chat live in the bottom dock, and tackle
-                    Vaults #07, #15, and #23 together.
+                    Seals #09, #15, and #23 together.
                   </p>
                 </div>
               </div>
@@ -253,11 +253,11 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
               <div className="bg-amber-50/75 border border-amber-200 rounded-xl p-4 space-y-2">
                 <div className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
                   <IdCard className="w-4 h-4" />
-                  Hard-Copy Physical Puzzle Cards (#03, #05, #11, #13, #19, #21)
+                  Hard-Copy Physical Puzzle Cards (#05, #13, #19, #21)
                 </div>
                 <p className="text-xs text-stone-700 leading-relaxed">
-                  Six odd Vaults bridge tabletop and digital play. Select any of those vaults in the Atlas and click{' '}
-                  <strong>View Printable Sample Cards</strong> to inspect or print all six card plates, read optional
+                  Four odd Vaults bridge tabletop and digital play. Select any of those vaults in the Atlas and click{' '}
+                  <strong>View Printable Sample Cards</strong> to inspect or print all four card plates, read optional
                   decoding hints, and enter the solved code into the Vault Inspector.
                 </p>
               </div>
@@ -280,9 +280,10 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
               <p>
                 <strong>Unlocking All 25 Vaults:</strong> Vault <strong>#01</strong> starts open. Winning a{' '}
                 <strong>Best-of-3</strong> Card Arena series unlocks the next sealed{' '}
-                <strong>even Vault (#02–#24)</strong> in sequence. Vaults <strong>#07, #15, and #23</strong> open via
-                Co-op Seal Chambers, <strong>#03, #05, #11, #13, #19, #21</strong> via Physical Puzzle Cards, and{' '}
-                <strong>#09, #17, #25</strong> via Vault Atlas cipher riddles.
+                <strong>even Vault (#02–#24)</strong> in sequence. <strong>Seals #07, #03, and #11</strong> open via solo
+                Seal Chambers (Seljuk Box, Rithmomachia, Brazen Head), <strong>Seals #09, #15, and #23</strong> open via
+                Co-op Seal Chambers, <strong>#05, #13, #19, #21</strong> via Physical Puzzle Cards, and{' '}
+                <strong>#17, #25</strong> via Vault Atlas cipher riddles.
               </p>
               <p>
                 <strong>Booster Packs:</strong> Melt <strong>50 Wax</strong> in the Vault Atlas to open a 3-Card Vault
@@ -359,6 +360,8 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
                 <p className="text-xs text-stone-700 leading-relaxed">
                   Cards with a <strong>golden ring</strong> around their cost are Meltable. Click{' '}
                   <strong>Melt a Card</strong> and pick one from your hand to permanently increase your Max Wax by +1.
+                  (<strong>Sealed Shut</strong> means a different thing: a card is locked for 1 turn and cannot act until
+                  its owner’s turn ends.)
                 </p>
               </div>
 
@@ -411,8 +414,8 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
               <div>
-                <h2 className="text-xl font-bold text-stone-900">Co-op Seal Chambers (#07, #15, #23)</h2>
-                <p className="text-xs text-stone-500">Live WebSocket synchronization across all players in a room</p>
+                <h2 className="text-xl font-bold text-stone-900">Seal Chambers (#03, #07, #09, #11, #15, #23)</h2>
+                <p className="text-xs text-stone-500">Solo chambers (#03, #07, #11) &amp; live co-op rooms (#09, #15, #23)</p>
               </div>
               <button
                 type="button"
@@ -425,30 +428,51 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
 
             <div className="space-y-3 text-sm text-stone-700 leading-relaxed">
               <p>
-                Every rotation or letter placed in a Seal Chamber broadcasts instantly to all connected Explorers
-                currently inside that chamber. Cracking a chamber unlocks Vault <strong>#07</strong>,{' '}
-                <strong>#15</strong>, or <strong>#23</strong> and awards Wax plus a House Champion card!
+                Chambers 01, 05, and 06 are solo interactive chambers, while every rotation or letter placed in Chambers
+                02–04 broadcasts instantly to all connected Explorers in that room. Cracking all six breaks{' '}
+                <strong>Seals #03, #07, #09, #11, #15, and #23</strong>!
               </p>
               <div className="space-y-2.5">
                 <div className="border border-stone-200 rounded-xl p-3.5">
-                  <div className="text-sm font-bold text-stone-900">01. The Astrolabe Cipher Dial (Clue #07)</div>
+                  <div className="text-sm font-bold text-stone-900">01. The Seljuk Combination Casket (Seal #07)</div>
+                  <p className="text-xs text-stone-600 mt-1">
+                    Rotate all 8 concentric Abjad brass rings under their 12 o’clock pointers (click to advance,
+                    right-click to reverse) to slide open the lid, break Seal #07, and reveal the comic inside.
+                  </p>
+                </div>
+                <div className="border border-stone-200 rounded-xl p-3.5">
+                  <div className="text-sm font-bold text-stone-900">02. The Astrolabe Cipher Dial (Seal #09)</div>
                   <p className="text-xs text-stone-600 mt-1">
                     Use the clockwise and counter-clockwise controls to align all 4 brass rings to the target
                     constellation indices shown beside each ring.
                   </p>
                 </div>
                 <div className="border border-stone-200 rounded-xl p-3.5">
-                  <div className="text-sm font-bold text-stone-900">02. The Alchemical Wax Conduit (Clue #15)</div>
+                  <div className="text-sm font-bold text-stone-900">03. The Alchemical Wax Conduit (Seal #15)</div>
                   <p className="text-xs text-stone-600 mt-1">
                     Click any pipe tile on the 4×4 board to rotate it 90°. Connected tiles glow emerald when liquid wax
                     flows from the Top-Left Source. Reach the Bottom-Right exit to crack the seal!
                   </p>
                 </div>
                 <div className="border border-stone-200 rounded-xl p-3.5">
-                  <div className="text-sm font-bold text-stone-900">03. The 25th Chronicle Cryptogram (Clue #23)</div>
+                  <div className="text-sm font-bold text-stone-900">04. The 25th Chronicle Cryptogram (Seal #23)</div>
                   <p className="text-xs text-stone-600 mt-1">
                     Read the five glyph clues together with teammates and type the matching 5-letter House passphrase
                     into the carved slots.
+                  </p>
+                </div>
+                <div className="border border-stone-200 rounded-xl p-3.5">
+                  <div className="text-sm font-bold text-stone-900">05. Rithmomachia — Battle of Numbers (Seal #03)</div>
+                  <p className="text-xs text-stone-600 mt-1">
+                    Play the 11th-century Philosophers’ Game against the oxblood automaton. Win by eliminating all enemy
+                    pieces or aligning three of yours in a numeric Harmony across the gold midline.
+                  </p>
+                </div>
+                <div className="border border-stone-200 rounded-xl p-3.5">
+                  <div className="text-sm font-bold text-stone-900">06. The Brazen Head Oracle (Seal #11)</div>
+                  <p className="text-xs text-stone-600 mt-1">
+                    Knock thrice upon the 3D bronze automaton to wake it, then pull the brass lever to hear one of 12
+                    recorded fortunes—Seal #11 breaks the moment the Head speaks.
                   </p>
                 </div>
               </div>
