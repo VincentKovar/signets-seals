@@ -69,6 +69,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
   const [recentPackCards, setRecentPackCards] = useState<string[]>([]);
   const [audioPanelOpen, setAudioPanelOpen] = useState(false);
   const [heroImgError, setHeroImgError] = useState(false);
+  const [relicImgErrors, setRelicImgErrors] = useState<Record<string, boolean>>({});
   const [showSampleCardsModal, setShowSampleCardsModal] = useState(false);
   const [revealedHintNums, setRevealedHintNums] = useState<Record<number, boolean>>({});
 
@@ -359,7 +360,38 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
             <div className="text-amber-700 font-mono-nums pt-1">
               Reward: +{activeClue.rewardShards} Wax
               {activeClue.rewardCardId ? ` · +1 ${CARD_CATALOG.find((c) => c.id === activeClue.rewardCardId)?.name}` : ''}
+              {activeClue.rewardRelicId ? ` · +1 ${RELIC_CATALOG.find((r) => r.id === activeClue.rewardRelicId)?.name}` : ''}
             </div>
+            {activeClue.rewardRelicId && (() => {
+              const relic = RELIC_CATALOG.find((r) => r.id === activeClue.rewardRelicId);
+              if (!relic) return null;
+              const relicMeta = HOUSE_META[relic.house];
+              return (
+                <div className={`mt-2.5 flex items-center gap-3 rounded-lg border p-2 bg-white ${relicMeta.borderClass}`}>
+                  <div className="w-12 h-12 rounded-md overflow-hidden border border-stone-200 bg-stone-100 shrink-0">
+                    {!relicImgErrors[relic.id] ? (
+                      <img
+                        src={relic.artImage}
+                        alt={relic.name}
+                        referrerPolicy="no-referrer"
+                        onError={() => setRelicImgErrors((prev) => ({ ...prev, [relic.id]: true }))}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <HouseSymbol house={relic.house} className="w-5 h-5" color={relicMeta.accentHex} />
+                      </div>
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-semibold" style={{ color: relicMeta.accentHex }}>
+                      Relic Reward · {relic.rarity}
+                    </div>
+                    <div className="text-xs font-bold text-stone-900 truncate">{relic.name}</div>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
 
           {!unlockedSet.has(String(activeClue.number)) && (
@@ -582,29 +614,70 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
         <div className="lg:col-span-7 bg-white/95 border border-emerald-900/15 rounded-2xl p-6 space-y-4 shadow-md shadow-emerald-950/10">
           <div>
             <h3 className="text-lg font-bold text-stone-900">Collectible Vault Relics</h3>
-            <p className="text-xs text-stone-600">Tradeable artifacts tied to the 25 Vault expeditions.</p>
+            <p className="text-xs text-stone-600">
+              Tradeable artifacts awarded by unlocking their matching Vaults. Click any relic to inspect its Vault.
+            </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {RELIC_CATALOG.map((relic) => {
-              const owned = privateAccount?.relicCounts[relic.id] || 0;
+              const owned = privateAccount
+                ? privateAccount.relicCounts[relic.id] || 0
+                : unlockedSet.has(String(relic.vaultNumber))
+                ? 1
+                : 0;
               const meta = HOUSE_META[relic.house];
+              const isSelectedVault = activeClueNum === relic.vaultNumber;
               return (
-                <div
+                <button
                   key={relic.id}
-                  className={`border rounded-xl p-3.5 flex items-start justify-between gap-3 ${meta.softBg} ${meta.borderClass}`}
+                  type="button"
+                  onClick={() => {
+                    setActiveClueNum(relic.vaultNumber);
+                    window.scrollTo({ top: 320, behavior: 'smooth' });
+                  }}
+                  className={`group text-left border rounded-xl overflow-hidden flex flex-col transition-all cursor-pointer ${
+                    isSelectedVault
+                      ? 'ring-2 ring-[#D1357A] border-[#D1357A] shadow-sm'
+                      : `${meta.borderClass} hover:shadow-sm`
+                  } ${meta.softBg}`}
                 >
-                  <div>
-                    <div className="text-xs font-semibold" style={{ color: meta.accentHex }}>
-                      {relic.loreOrigin} · {relic.rarity}
+                  <div className="relative aspect-square w-full overflow-hidden bg-stone-200 border-b border-black/10">
+                    {!relicImgErrors[relic.id] ? (
+                      <img
+                        src={relic.artImage}
+                        alt={`${relic.name} — ${relic.loreOrigin}`}
+                        referrerPolicy="no-referrer"
+                        onError={() => setRelicImgErrors((prev) => ({ ...prev, [relic.id]: true }))}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-stone-100 to-amber-50 flex items-center justify-center">
+                        <HouseSymbol house={relic.house} className="w-10 h-10" color={meta.accentHex} />
+                      </div>
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 py-2 flex items-center justify-between gap-2 text-white">
+                      <span className="text-[11px] font-semibold font-mono-nums">
+                        Vault #{String(relic.vaultNumber).padStart(2, '0')}
+                      </span>
+                      <span className="text-[11px] font-bold font-mono-nums inline-flex items-center gap-1">
+                        <Sparkles className="w-3 h-3 text-amber-300" />
+                        ×{owned}
+                      </span>
                     </div>
-                    <div className="text-sm font-bold text-stone-900 mt-0.5">{relic.name}</div>
-                    <p className="text-xs text-stone-700 mt-1">{relic.description}</p>
                   </div>
-                  <div className="text-xs font-mono-nums font-bold text-stone-800 shrink-0 flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                    ×{owned}
+                  <div className="p-3.5 space-y-1 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="text-[11px] font-semibold" style={{ color: meta.accentHex }}>
+                        {meta.name} · {relic.rarity}
+                      </div>
+                      <div className="text-sm font-bold text-stone-900 mt-0.5 leading-snug">{relic.name}</div>
+                      <p className="text-xs text-stone-700 mt-1 leading-relaxed">{relic.description}</p>
+                    </div>
+                    <div className="text-[11px] font-medium text-stone-600 pt-2">
+                      {owned > 0 ? 'Unlocked in ledger' : `Unseal Vault #${String(relic.vaultNumber).padStart(2, '0')} to claim`}
+                    </div>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>

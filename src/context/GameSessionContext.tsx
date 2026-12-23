@@ -20,6 +20,7 @@ import {
   CARD_CATALOG,
   CLUE_VAULTS_25,
   DEFAULT_STARTER_DECK,
+  RELIC_CATALOG,
   STARTER_CARD_COUNTS,
   getNextSealedEvenVault,
 } from '../data/inkboundCatalog';
@@ -650,7 +651,14 @@ export const GameSessionProvider: React.FC<{ children: React.ReactNode }> = ({ c
           // ignore storage errors
         }
         soundFx.playVaultUnlock();
-        notify(`Unlocked Clue #${clueNumber} in preview mode! Sign in to save permanently.`);
+        const relicReward = clue.rewardRelicId
+          ? RELIC_CATALOG.find((r) => r.id === clue.rewardRelicId)
+          : undefined;
+        notify(
+          relicReward
+            ? `Unlocked Clue #${clueNumber} + ${relicReward.name} (preview)! Sign in to save permanently.`
+            : `Unlocked Clue #${clueNumber} in preview mode! Sign in to save permanently.`
+        );
         return true;
       }
 
@@ -677,14 +685,19 @@ export const GameSessionProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
         const nextClues = [...privData.cluesFound, clueKey].slice(0, 25);
         const nextCards = { ...privData.cardCounts };
+        const nextRelics = { ...privData.relicCounts };
         if (clue.rewardCardId) {
           nextCards[clue.rewardCardId] = (nextCards[clue.rewardCardId] || 0) + 1;
+        }
+        if (clue.rewardRelicId) {
+          nextRelics[clue.rewardRelicId] = (nextRelics[clue.rewardRelicId] || 0) + 1;
         }
 
         tx.update(privRef, {
           cluesFound: nextClues,
           inkShards: privData.inkShards + clue.rewardShards,
           cardCounts: nextCards,
+          relicCounts: nextRelics,
           updatedAt: serverTimestamp(),
         });
         tx.update(profRef, {
@@ -701,7 +714,14 @@ export const GameSessionProvider: React.FC<{ children: React.ReactNode }> = ({ c
       }
 
       soundFx.playVaultUnlock();
-      notify(`Unlocked Clue #${clueNumber}! +${clue.rewardShards} Wax`);
+      const relicReward = clue.rewardRelicId
+        ? RELIC_CATALOG.find((r) => r.id === clue.rewardRelicId)
+        : undefined;
+      notify(
+        relicReward
+          ? `Unlocked Clue #${clueNumber}! +${clue.rewardShards} Wax · +1 ${relicReward.name}`
+          : `Unlocked Clue #${clueNumber}! +${clue.rewardShards} Wax`
+      );
       return true;
     } catch (err) {
       handleFirestoreError(err, OperationType.UPDATE, `users/${user.uid}`);

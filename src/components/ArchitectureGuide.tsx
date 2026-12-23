@@ -21,11 +21,13 @@ import {
   type RoadmapPhase,
 } from '../data/architectureBrief';
 import { ArchitectureShiftDiagram } from './ArchitectureShiftDiagram';
+import { ArchitectureCardsRollout } from './ArchitectureCardsRollout';
 
 interface ArchitectureGuideProps {
-  onNavigate?: (section: 'guilds' | 'security' | 'guide' | 'arena') => void;
+  onNavigate?: (section: 'guilds' | 'security' | 'guide' | 'arena' | 'atlas') => void;
 }
 
+type ArchitectureSubTab = 'scaling' | 'cards-rollout';
 type MatrixViewMode = 'target' | 'compare_all';
 
 function getTodayStatusTone(status: string): string {
@@ -36,6 +38,7 @@ function getTodayStatusTone(status: string): string {
 }
 
 export const ArchitectureGuide: React.FC<ArchitectureGuideProps> = ({ onNavigate }) => {
+  const [activeArchTab, setActiveArchTab] = useState<ArchitectureSubTab>('scaling');
   const [selectedPillar, setSelectedPillar] = useState<ArchitecturePillarId>('all');
   const [matrixMode, setMatrixMode] = useState<MatrixViewMode>('compare_all');
   const [expandedRowId, setExpandedRowId] = useState<string | null>('infra-authority');
@@ -67,8 +70,54 @@ export const ArchitectureGuide: React.FC<ArchitectureGuideProps> = ({ onNavigate
 
   return (
     <section className="space-y-6">
-      {/* Executive Hero Banner */}
-      <div className="bg-gradient-to-br from-white via-emerald-50/45 to-stone-50 border border-emerald-900/15 rounded-2xl p-6 sm:p-8 shadow-md shadow-emerald-950/10 space-y-6">
+      {/* Architecture Sub-Tab Bar */}
+      <div className="bg-white/95 border border-emerald-900/15 rounded-2xl px-4 sm:px-5 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div
+          className="inline-flex items-center gap-1 p-1 rounded-lg bg-emerald-50 border border-emerald-200/70"
+          role="tablist"
+          aria-label="Architecture sections"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeArchTab === 'scaling'}
+            onClick={() => setActiveArchTab('scaling')}
+            className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activeArchTab === 'scaling'
+                ? 'bg-[#D1357A] text-white shadow-xs'
+                : 'text-stone-700 hover:text-stone-950'
+            }`}
+          >
+            Scaling Brief
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeArchTab === 'cards-rollout'}
+            onClick={() => setActiveArchTab('cards-rollout')}
+            className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activeArchTab === 'cards-rollout'
+                ? 'bg-[#D1357A] text-white shadow-xs'
+                : 'text-stone-700 hover:text-stone-950'
+            }`}
+          >
+            Cards, Prizes &amp; Rollout
+          </button>
+        </div>
+
+        <div className="text-xs text-stone-600">
+          {activeArchTab === 'scaling'
+            ? 'Technical scaling path · 30 cards to 500+ / 2,000+ TCG class'
+            : 'Card ecosystem · 25% × 4 promo model · Prizes & partner rollout'}
+        </div>
+      </div>
+
+      {activeArchTab === 'cards-rollout' ? (
+        <ArchitectureCardsRollout onNavigate={onNavigate} />
+      ) : (
+        <>
+          {/* Executive Hero Banner */}
+          <div className="bg-gradient-to-br from-white via-emerald-50/45 to-stone-50 border border-emerald-900/15 rounded-2xl p-6 sm:p-8 shadow-md shadow-emerald-950/10 space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
             <div className="text-xs font-semibold text-emerald-800 flex items-center gap-1.5">
@@ -509,6 +558,8 @@ export const ArchitectureGuide: React.FC<ArchitectureGuideProps> = ({ onNavigate
             </button>
           </div>
         </div>
+      )}
+        </>
       )}
     </section>
   );

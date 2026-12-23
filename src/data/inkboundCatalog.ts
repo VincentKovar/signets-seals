@@ -705,6 +705,8 @@ export const RELIC_CATALOG: RelicItem[] = [
     rarity: 'Uncommon',
     description: 'Focuses noon sunlight onto invisible ink parchments.',
     loreOrigin: 'Vault #1 · Egypt Observatory',
+    vaultNumber: 1,
+    artImage: '/src/assets/images/relic_sun_lens_1798048832913.jpg',
   },
   {
     id: 'relic_brass_key',
@@ -713,6 +715,8 @@ export const RELIC_CATALOG: RelicItem[] = [
     rarity: 'Rare',
     description: 'Synchronizes gear-locked doors across the Sky Archipelago.',
     loreOrigin: 'Vault #2 · Cloud Citadel',
+    vaultNumber: 2,
+    artImage: '/src/assets/images/relic_brass_key_1798048832062.jpg',
   },
   {
     id: 'relic_moss_seal',
@@ -721,6 +725,8 @@ export const RELIC_CATALOG: RelicItem[] = [
     rarity: 'Uncommon',
     description: 'A living amber crest that blooms near hidden sanctuaries.',
     loreOrigin: 'Vault #3 · Emerald Canopy',
+    vaultNumber: 3,
+    artImage: '/src/assets/images/relic_moss_seal_1798048833951.jpg',
   },
   {
     id: 'relic_ruby_hook',
@@ -729,6 +735,8 @@ export const RELIC_CATALOG: RelicItem[] = [
     rarity: 'Common',
     description: 'Stamped proof of crossing the Red Arch Span.',
     loreOrigin: 'Vault #8 · Red Gorge',
+    vaultNumber: 8,
+    artImage: '/src/assets/images/relic_ruby_hook_1798048833819.jpg',
   },
   {
     id: 'relic_star_prism',
@@ -737,6 +745,8 @@ export const RELIC_CATALOG: RelicItem[] = [
     rarity: 'Vault Epic',
     description: 'Refracts constellation lines into spoken cipher words.',
     loreOrigin: 'Vault #13 · Twilight Library',
+    vaultNumber: 13,
+    artImage: '/src/assets/images/relic_star_prism_1798048832003.jpg',
   },
   {
     id: 'relic_guild_compass',
@@ -745,8 +755,19 @@ export const RELIC_CATALOG: RelicItem[] = [
     rarity: 'Rare',
     description: 'Links the five inner-circle teammates to a single shared waypoint.',
     loreOrigin: 'Vault #21 · Grand Lodge',
+    vaultNumber: 21,
+    artImage: '/src/assets/images/relic_guild_compass_1798048834379.jpg',
   },
 ];
+
+export const VAULT_RELIC_REWARDS: Record<number, string> = {
+  1: 'relic_sun_lens',
+  2: 'relic_brass_key',
+  3: 'relic_moss_seal',
+  8: 'relic_ruby_hook',
+  13: 'relic_star_prism',
+  21: 'relic_guild_compass',
+};
 
 // Generate all 25 Clue Vaults for the globe-trotting expedition!
 const REGIONS = [
@@ -983,7 +1004,7 @@ const EVEN_ARENA_TITLES: Record<number, { title: string; loreEntry: string }> = 
   },
 };
 
-export const CLUE_VAULTS_25: ClueVault[] = Array.from({ length: 25 }, (_, index) => {
+export const CLUE_VAULTS_25: ClueVault[] = Array.from({ length: 25 }, (_, index): ClueVault => {
   const num = index + 1;
   const house = HOUSES_LIST[index % 5];
   const region = REGIONS[index % REGIONS.length];
@@ -1147,6 +1168,9 @@ export const CLUE_VAULTS_25: ClueVault[] = Array.from({ length: 25 }, (_, index)
     rewardCardId: CARD_CATALOG[index % CARD_CATALOG.length].id,
     unlockMethod: 'code',
   };
+}).map((vault) => {
+  const rewardRelicId = VAULT_RELIC_REWARDS[vault.number];
+  return rewardRelicId ? { ...vault, rewardRelicId } : vault;
 });
 
 export const STARTER_CARD_COUNTS: Record<string, number> = {

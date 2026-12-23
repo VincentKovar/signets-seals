@@ -70,6 +70,7 @@ export interface ClueVault {
   loreEntry: string;
   rewardShards: number;
   rewardCardId?: string;
+  rewardRelicId?: string;
   unlockMethod: 'code' | 'puzzle' | 'duel' | 'starter' | 'physical-card';
   physicalCard?: PhysicalPuzzleCardMeta;
 }
@@ -81,6 +82,8 @@ export interface RelicItem {
   rarity: CardRarity;
   description: string;
   loreOrigin: string;
+  vaultNumber: number;
+  artImage: string;
 }
 
 export interface ExplorerProfile {
