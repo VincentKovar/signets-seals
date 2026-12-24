@@ -13,11 +13,36 @@ import { CHARTER_SPLIT_COPY, DUNBAR_TIERS } from '../data/inkboundCatalog';
 import type { DunbarRing } from '../types/game';
 
 interface DunbarPodExplorerProps {
+  /** View mode toggles producer risk/governance notes vs. friendly player copy */
+  viewMode?: 'producer' | 'player';
   /** Optional live member counts per tier when rendering inside an active Guild */
   tierCounts?: Record<DunbarRing, number>;
   /** Optional total member count in the active Guild */
   totalMembers?: number;
 }
+
+const PLAYER_TIER_NOTES: Record<DunbarRing, { together: string; perk: string }> = {
+  inner: {
+    together:
+      'Your closest 5-player squad. You know each other’s favorite decks, puzzle habits, and best times to jump in.',
+    perk: 'Instant party queue, a shared Quorum chest, and +25% faster Co-op Seal solves.',
+  },
+  sympathy: {
+    together:
+      'Three friendly Quorums linked together so you always have backup partners when a teammate is away.',
+    perk: 'Quick deck-practice matches and direct 1:1 trade priority across linked squads.',
+  },
+  affinity: {
+    together:
+      'Three to four Chapters teaming up on weekly goals—big enough for lively events, small enough to feel familiar.',
+    perk: 'Weekly House clue expeditions and shared Relic goals led by Chapter volunteers.',
+  },
+  clan: {
+    together:
+      'Three Circles sharing one House banner, story milestones, and a cozy 150-explorer roof.',
+    perk: 'Shared House identity and a seamless Sister Archive opening when full.',
+  },
+};
 
 const TIER_THEME: Record<
   DunbarRing,
@@ -268,12 +293,15 @@ function NestedPodDiagram({ activeTier }: { activeTier: DunbarRing }) {
 }
 
 export const DunbarPodExplorer: React.FC<DunbarPodExplorerProps> = ({
+  viewMode = 'producer',
   tierCounts,
   totalMembers,
 }) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const isProducerView = viewMode === 'producer';
   const activeTier = DUNBAR_TIERS[selectedIndex];
   const theme = TIER_THEME[activeTier.key];
+  const playerNote = PLAYER_TIER_NOTES[activeTier.key];
 
   return (
     <div className="space-y-4">
@@ -281,11 +309,14 @@ export const DunbarPodExplorer: React.FC<DunbarPodExplorerProps> = ({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold text-stone-900">
-            Nested Pod Architecture (5 → 15 → 50 → 150)
+            {isProducerView
+              ? 'Nested Pod Architecture (5 → 15 → 50 → 150)'
+              : 'How Guilds Grow (5 → 15 → 50 → 150)'}
           </h2>
           <p className="text-xs text-stone-600 mt-1 max-w-2xl">
-            Bottom-up Dunbar growth for game producers: instead of dumping players into a flat mega-clan, each tier
-            nests the previous pod intact to protect trust, pacing, and leadership health.
+            {isProducerView
+              ? 'Bottom-up Dunbar growth for game producers: instead of dumping players into a flat mega-clan, each tier nests the previous pod intact to protect trust, pacing, and leadership health.'
+              : 'Start with a close-knit Quorum of 5 friends, link into Chapters and Circles as you meet more explorers, and keep every squad together inside a 150-player Archive.'}
           </p>
         </div>
         {totalMembers !== undefined && (
@@ -300,7 +331,7 @@ export const DunbarPodExplorer: React.FC<DunbarPodExplorerProps> = ({
         <div
           className="flex flex-wrap items-center gap-1.5"
           role="tablist"
-          aria-label="Dunbar nested pod tiers"
+          aria-label={isProducerView ? 'Dunbar nested pod tiers' : 'Guild squad tiers'}
         >
           {DUNBAR_TIERS.map((tier, idx) => {
             const isSelected = idx === selectedIndex;
@@ -383,44 +414,66 @@ export const DunbarPodExplorer: React.FC<DunbarPodExplorerProps> = ({
 
         <p className="text-xs text-stone-700 leading-relaxed">{activeTier.nestingDetail}</p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="rounded-xl bg-white/95 border border-stone-200 p-3.5 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-stone-600">
-              <Users className="w-3.5 h-3.5 text-sky-600 shrink-0" />
-              Social Dynamic
+        {isProducerView ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="rounded-xl bg-white/95 border border-stone-200 p-3.5 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-stone-600">
+                <Users className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                Social Dynamic
+              </div>
+              <p className="text-xs text-stone-700 leading-relaxed">{activeTier.socialDynamic}</p>
             </div>
-            <p className="text-xs text-stone-700 leading-relaxed">{activeTier.socialDynamic}</p>
-          </div>
 
-          <div className="rounded-xl bg-white/95 border border-stone-200 p-3.5 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-stone-600">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              Key Mechanic Unlocked
+            <div className="rounded-xl bg-white/95 border border-stone-200 p-3.5 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-stone-600">
+                <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                Key Mechanic Unlocked
+              </div>
+              <p className="text-xs text-stone-700 leading-relaxed">{activeTier.keyMechanic}</p>
             </div>
-            <p className="text-xs text-stone-700 leading-relaxed">{activeTier.keyMechanic}</p>
-          </div>
 
-          <div className="rounded-xl bg-white/95 border border-rose-200/80 p-3.5 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-rose-700">
-              <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-              Design Risk if Ignored
+            <div className="rounded-xl bg-white/95 border border-rose-200/80 p-3.5 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-rose-700">
+                <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                Design Risk if Ignored
+              </div>
+              <p className="text-xs text-stone-700 leading-relaxed">{activeTier.designRisk}</p>
             </div>
-            <p className="text-xs text-stone-700 leading-relaxed">{activeTier.designRisk}</p>
           </div>
-        </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="rounded-xl bg-white/95 border border-stone-200 p-3.5 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-stone-800">
+                <Users className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                Playing Together
+              </div>
+              <p className="text-xs text-stone-700 leading-relaxed">{playerNote.together}</p>
+            </div>
+
+            <div className="rounded-xl bg-white/95 border border-stone-200 p-3.5 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-stone-800">
+                <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                Team Perk Unlocked
+              </div>
+              <p className="text-xs text-stone-700 leading-relaxed">{playerNote.perk}</p>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Highlighted Charter Split Callout Box (exact user copy) */}
+      {/* Charter Split Callout Box (Producer framing vs. friendly Player framing) */}
       <div className="rounded-2xl border-2 border-violet-300 bg-gradient-to-br from-violet-50 via-white to-amber-50/70 p-5 flex items-start gap-3.5 shadow-sm">
         <div className="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
           <GitFork className="w-4 h-4" />
         </div>
         <div className="space-y-1.5 min-w-0">
           <h3 className="text-base font-bold text-violet-950">
-            {CHARTER_SPLIT_COPY.title}
+            {isProducerView ? CHARTER_SPLIT_COPY.title : 'Opening a Sister Archive (150 Cap)'}
           </h3>
           <p className="text-sm text-stone-700 leading-relaxed">
-            {CHARTER_SPLIT_COPY.body}
+            {isProducerView
+              ? CHARTER_SPLIT_COPY.body
+              : 'When an Archive reaches 150 active explorers, it opens a sister Archive in the same House instead of turning into a noisy crowd. Your Quorum (5) and Chapter (15) move together so you never lose your friends.'}
           </p>
         </div>
       </div>

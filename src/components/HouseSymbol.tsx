@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import type { HouseId } from '../types/game';
 
 interface HouseSymbolProps {
@@ -8,14 +8,19 @@ interface HouseSymbolProps {
 }
 
 /**
- * Custom House Signet Symbols:
- * - solis (House Solis): Gold 5-pointed sun symbol
- * - lumen (House Lantern): Silver elongated hollow diamond with vertical slit of light
- * - verdant (House Verdant): Green symmetrical 3-branched tree rooted on horizontal baseline
- * - umbra (House Cairn): Very dark grey column of 3 tapered flat stones
- * - crimson (House Anvil): Rusty red stylized horned anvil silhouette
+ * Refined heraldic House Signet Symbols:
+ * - solis (House Solis): Fine-line compass-sun star inside a delicate signet ring
+ * - lumen (House Lantern): Symmetrical lighthouse beacon tower with twin outward light beams
+ * - verdant (House Verdant): Graceful symmetrical three-branched sanctuary tree on a hairline base
+ * - umbra (House Cairn): Architectural stack of three balanced beveled standing stones
+ * - crimson (House Anvil): Refined tapered horned anvil silhouette with clean waist bevel
+ *
+ * Uses SVG masks for interior cutouts so symbols render cleanly on both light and dark backgrounds.
  */
 export const HouseSymbol: React.FC<HouseSymbolProps> = ({ house, className = 'w-4 h-4', color }) => {
+  const rawId = useId();
+  const maskPrefix = `hs-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
   return (
     <svg
       viewBox="0 0 32 32"
@@ -26,66 +31,122 @@ export const HouseSymbol: React.FC<HouseSymbolProps> = ({ house, className = 'w-
     >
       {house === 'solis' && (
         <g>
-          {/* 5-pointed Sun Symbol */}
-          <path
-            d="M16 2.5 L19.4 10.6 L28.2 11.4 L21.5 17.2 L23.5 25.8 L16 21.3 L8.5 25.8 L10.5 17.2 L3.8 11.4 L12.6 10.6 Z"
-            fill="currentColor"
-          />
-          <circle cx="16" cy="15.8" r="3.4" fill="#FFFBEB" fillOpacity="0.9" />
+          <defs>
+            <mask id={`${maskPrefix}-solis`}>
+              <rect x="0" y="0" width="32" height="32" fill="#FFFFFF" />
+              <circle cx="16" cy="16" r="2.1" fill="#000000" />
+            </mask>
+          </defs>
+          <g stroke="currentColor" strokeLinejoin="round" strokeLinecap="round">
+            <circle cx="16" cy="16" r="13.2" strokeWidth="1.2" opacity="0.82" />
+            <g mask={`url(#${maskPrefix}-solis)`}>
+              {/* Primary cardinal sun-compass points */}
+              <path
+                d="M16 4.2 L17.9 14.1 L27.8 16 L17.9 17.9 L16 27.8 L14.1 17.9 L4.2 16 L14.1 14.1 Z"
+                fill="currentColor"
+                stroke="none"
+              />
+              {/* Fine diagonal radiating needles */}
+              <path
+                d="M16 16 L22.2 9.8 M16 16 L22.2 22.2 M16 16 L9.8 22.2 M16 16 L9.8 9.8"
+                strokeWidth="1.35"
+              />
+            </g>
+            <circle cx="16" cy="16" r="2.1" fill="none" stroke="currentColor" strokeWidth="1.05" />
+          </g>
         </g>
       )}
 
       {house === 'lumen' && (
         <g>
-          {/* Elongated hollow diamond enclosing a single vertical slit of light */}
-          <polygon
-            points="16,2.2 25.2,16 16,29.8 6.8,16"
+          <defs>
+            <mask id={`${maskPrefix}-lumen`}>
+              <rect x="0" y="0" width="32" height="32" fill="#FFFFFF" />
+              <path d="M14.4 27.2 L14.4 23.3 A1.6 1.6 0 0 1 17.6 23.3 L17.6 27.2 Z" fill="#000000" />
+            </mask>
+          </defs>
+          {/* Twin diagonal outward light beams */}
+          <polygon points="12.6,10 2.4,6.4 2.4,12.4" fill="currentColor" opacity="0.2" />
+          <path
+            d="M12.6 9.5 L2.4 6.2 M12.6 10.7 L2.4 12.6"
             stroke="currentColor"
-            strokeWidth="2.8"
-            strokeLinejoin="round"
+            strokeWidth="1.25"
+            strokeLinecap="round"
             fill="none"
           />
-          <rect x="14.6" y="9.2" width="2.8" height="13.6" rx="1.4" fill="currentColor" />
+          <polygon points="19.4,10 29.6,6.4 29.6,12.4" fill="currentColor" opacity="0.2" />
+          <path
+            d="M19.4 9.5 L29.6 6.2 M19.4 10.7 L29.6 12.6"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            strokeLinecap="round"
+            fill="none"
+          />
+          {/* Domed lantern roof cap & finial */}
+          <circle cx="16" cy="4.9" r="1.05" fill="currentColor" />
+          <path d="M12.2 8.2 Q16 4.4 19.8 8.2 Z" fill="currentColor" />
+          {/* Open lantern glass room */}
+          <rect x="13.2" y="8.2" width="1.35" height="4" fill="currentColor" />
+          <rect x="17.45" y="8.2" width="1.35" height="4" fill="currentColor" />
+          <rect x="14.55" y="8.8" width="2.9" height="2.8" fill="currentColor" opacity="0.26" />
+          {/* Gallery deck rail */}
+          <rect x="11" y="12.1" width="10" height="1.9" rx="0.45" fill="currentColor" />
+          {/* Tapered watchtower body with transparent arched doorway */}
+          <path
+            d="M11.6 27 L13.3 14 L18.7 14 L20.4 27 Z"
+            fill="currentColor"
+            mask={`url(#${maskPrefix}-lumen)`}
+          />
+          {/* Ground line */}
+          <line x1="7.2" y1="27.3" x2="24.8" y2="27.3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
         </g>
       )}
 
       {house === 'verdant' && (
-        <g>
-          {/* Symmetrical three-branched oak/cypress silhouette rooted in a solid horizontal baseline */}
-          <rect x="4" y="25.5" width="24" height="3" rx="1.2" fill="currentColor" />
-          {/* Central trunk & upright center bough */}
-          <path
-            d="M16 3 C18.5 6.8 18.7 10.5 17.5 13.5 L17.5 26 L14.5 26 L14.5 13.5 C13.3 10.5 13.5 6.8 16 3 Z"
-            fill="currentColor"
-          />
-          {/* Symmetrical left branch */}
-          <path
-            d="M14.8 20.5 C10.4 19.6 7.2 16.4 6.6 11.6 C9.6 11.8 12.6 13.6 14.8 17 Z"
-            fill="currentColor"
-          />
-          {/* Symmetrical right branch */}
-          <path
-            d="M17.2 20.5 C21.6 19.6 24.8 16.4 25.4 11.6 C22.4 11.8 19.4 13.6 17.2 17 Z"
-            fill="currentColor"
-          />
+        <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="5" y1="26.2" x2="27" y2="26.2" strokeWidth="1.8" />
+          <line x1="9" y1="28.4" x2="23" y2="28.4" strokeWidth="0.9" opacity="0.65" />
+          {/* Tapered central trunk and leaf crown */}
+          <path d="M16 4.2 C17.7 7.6 18.2 10.6 16.9 14 L16.7 26 L15.3 26 L15.1 14 C13.8 10.6 14.3 7.6 16 4.2 Z" fill="currentColor" stroke="none" />
+          {/* Graceful left & right arched boughs */}
+          <path d="M15.4 21.2 C11.4 20.1 8.4 17.2 7.4 12.6 C10.4 12.9 13.2 14.8 15.4 18.4 Z" fill="currentColor" stroke="none" />
+          <path d="M16.6 21.2 C20.6 20.1 23.6 17.2 24.6 12.6 C21.6 12.9 18.8 14.8 16.6 18.4 Z" fill="currentColor" stroke="none" />
+          <path d="M16 7.8 C13.5 9.2 11.8 10.8 11 12.8" strokeWidth="0.95" opacity="0.7" />
+          <path d="M16 7.8 C18.5 9.2 20.2 10.8 21 12.8" strokeWidth="0.95" opacity="0.7" />
         </g>
       )}
 
       {house === 'umbra' && (
         <g>
-          {/* Three tapered flat stones balanced vertically in a clean totemic column */}
-          <polygon points="11.2,4.5 20.8,4.5 19.3,9.5 12.7,9.5" fill="currentColor" />
-          <polygon points="8.5,12.5 23.5,12.5 21.8,18 10.2,18" fill="currentColor" />
-          <polygon points="5.5,21 26.5,21 24.5,27 7.5,27" fill="currentColor" />
+          <polygon points="11.8,5.2 20.2,5.2 19,9.6 13,9.6" fill="currentColor" />
+          <polygon points="8.8,12.6 23.2,12.6 21.4,17.8 10.6,17.8" fill="currentColor" />
+          <polygon points="5.6,20.8 26.4,20.8 24.2,26.2 7.8,26.2" fill="currentColor" />
+          <line x1="12.6" y1="11.1" x2="19.4" y2="11.1" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" opacity="0.55" />
+          <line x1="9.6" y1="19.3" x2="22.4" y2="19.3" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" opacity="0.55" />
         </g>
       )}
 
       {house === 'crimson' && (
         <g>
-          {/* Stylized horned anvil silhouette */}
+          <defs>
+            <mask id={`${maskPrefix}-crimson`}>
+              <rect x="0" y="0" width="32" height="32" fill="#FFFFFF" />
+              <line
+                x1="10.4"
+                y1="12.2"
+                x2="23.8"
+                y2="12.2"
+                stroke="#000000"
+                strokeWidth="0.95"
+                strokeLinecap="round"
+                opacity="0.65"
+              />
+            </mask>
+          </defs>
           <path
-            d="M2.8 11 L10.2 9.5 L26.5 9.5 L28 13.2 L21.2 14.4 L19.6 20.6 L24.5 24.8 L24.5 27.2 L7.5 27.2 L7.5 24.8 L12.4 20.6 L11.4 15.6 C7.4 15.2 4.3 13.6 2.8 11 Z"
+            d="M3.2 11.6 L10.6 10.2 L26.2 10.2 L27.6 12.8 L20.6 14.1 C19.1 16.3 19.2 19.2 20.4 21.6 L24.6 24.6 L24.6 26.4 L7.4 26.4 L7.4 24.6 L11.8 21.6 C12.9 19.3 12.9 16.8 11.5 14.9 C7.9 14.4 4.8 13.3 3.2 11.6 Z"
             fill="currentColor"
+            mask={`url(#${maskPrefix}-crimson)`}
           />
         </g>
       )}

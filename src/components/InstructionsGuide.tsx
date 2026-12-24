@@ -25,6 +25,7 @@ import { HouseSymbol } from './HouseSymbol';
 import { DunbarPodExplorer } from './DunbarPodExplorer';
 
 interface InstructionsGuideProps {
+  viewMode?: 'producer' | 'player';
   onNavigate: (section: 'atlas' | 'arena' | 'puzzles' | 'trade' | 'guilds') => void;
 }
 
@@ -68,7 +69,11 @@ const VAULT_PATHS = [
   },
 ];
 
-export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate }) => {
+export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({
+  viewMode = 'producer',
+  onNavigate,
+}) => {
+  const isProducerView = viewMode === 'producer';
   const [topic, setTopic] = useState<GuideTopic>('overview');
   const [trailerPreviewFallback, setTrailerPreviewFallback] = useState(false);
 
@@ -78,7 +83,11 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
     { id: 'arena', label: '02. Card Arena (Best of 3)', icon: <Swords className="w-4 h-4" /> },
     { id: 'puzzles', label: '03. Seal Chambers', icon: <Puzzle className="w-4 h-4" /> },
     { id: 'trade', label: '04. Trade Bazaar', icon: <ArrowLeftRight className="w-4 h-4" /> },
-    { id: 'guilds', label: '05. Dunbar Guilds & Chat', icon: <Users className="w-4 h-4" /> },
+    {
+      id: 'guilds',
+      label: isProducerView ? '05. Dunbar Guilds & Chat' : '05. Guilds & Chat',
+      icon: <Users className="w-4 h-4" />,
+    },
   ];
 
   return (
@@ -95,7 +104,8 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
             </h1>
             <p className="text-sm text-stone-700 leading-relaxed">
               Follow the updated 25-Vault path combining Best-of-3 Signet card series, hard-copy physical Puzzle
-              Cards, live Co-op Seal Chambers, Vault cipher riddles, escrow trading, and 150-member Dunbar Guilds.
+              Cards, live Co-op Seal Chambers, Vault cipher riddles, escrow trading, and{' '}
+              {isProducerView ? '150-member Dunbar Guilds.' : '150-member Guild Archives.'}{' '}
               This playable framework pairs online multiplayer play with real-world collectibles and puzzle hunts.
             </p>
             <p className="text-xs text-stone-600">
@@ -222,8 +232,9 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
                   <div className="text-xs font-mono-nums font-bold text-violet-800">Step 4 · Team Up</div>
                   <h4 className="text-base font-bold text-stone-900">150-Member Guilds</h4>
                   <p className="text-xs text-stone-700 leading-relaxed">
-                    Organize friends across Dunbar’s 5 / 15 / 50 / 150 rings, chat live in the bottom dock, and tackle
-                    Seals #09, #15, and #23 together.
+                    Organize friends across{' '}
+                    {isProducerView ? 'Dunbar’s 5 / 15 / 50 / 150 rings,' : '5 / 15 / 50 / 150 squad tiers,'} chat live
+                    in the bottom dock, and tackle Seals #09, #15, and #23 together.
                   </p>
                 </div>
               </div>
@@ -268,10 +279,12 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
                   Card Archetypes, House Art &amp; Vault Epics
                 </div>
                 <p className="text-xs text-stone-700 leading-relaxed">
-                  Every card features artwork color-coordinated to its Signet House across three archetypes:{' '}
-                  <strong>Imprints</strong> (characters that Quest &amp; Challenge), <strong>Resonance Writs</strong>{' '}
-                  (scroll-crested spells), and <strong>Relics</strong> (key-crested artifacts). Top{' '}
-                  <strong>Vault Epic</strong> cards stand out with gold borders, shimmer trim, and bespoke hero art.
+                  Every card features artwork color-coordinated to its Signet House across three playable deck
+                  archetypes: <strong>Imprints</strong> (characters that Quest &amp; Challenge),{' '}
+                  <strong>Resonance Writs</strong> (scroll-crested spells), and <strong>Deck Relic Cards</strong>{' '}
+                  (key-crested artifact cards that stay in play). Top <strong>Vault Epic</strong> cards stand out with
+                  gold borders, shimmer trim, and bespoke hero art. These are separate from the 6{' '}
+                  <strong>Collectible Vault Relics</strong> earned from Vaults #01, #02, #03, #08, #13, and #21.
                 </p>
               </div>
             </div>
@@ -286,7 +299,7 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
                 <strong>#17, #25</strong> via Vault Atlas cipher riddles.
               </p>
               <p>
-                <strong>Booster Packs:</strong> Melt <strong>50 Wax</strong> in the Vault Atlas to open a 3-Card Vault
+                <strong>Booster Packs:</strong> Spend <strong>50 Wax</strong> in the Vault Atlas to open a 3-Card Vault
                 Pack (guaranteed Common/Uncommon + Rare or Vault Epic slot) to expand your 20–24 card decks.
               </p>
             </div>
@@ -498,20 +511,22 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
 
             <div className="space-y-3 text-sm text-stone-700 leading-relaxed">
               <p>
-                <strong>Open Bazaar Listings:</strong> Select a spare Imprint, Writ, or Relic from your Codex to offer,
-                pick the item you want in return, and post it. Your offered item is held safely in escrow while listed.
+                <strong>Open Bazaar Listings:</strong> Offer either a spare <strong>Playable Deck Card</strong>{' '}
+                (Imprint, Writ, or Deck Relic Card) or a <strong>Collectible Vault Relic</strong> (Vault trophy artifact
+                not used in Card Arena decks), pick the item you want in return, and post it. Your offered item is held
+                safely in escrow while listed.
               </p>
               <p>
                 <strong>Fulfilling &amp; Claiming Escrow:</strong> When another Explorer clicks{' '}
                 <strong>Accept &amp; Swap Now</strong> on your listing, they immediately receive your offered item, and
-                a green <strong>Claim Item</strong> banner appears at the top of your Bazaar tab so you can collect your
-                new card or relic.
+                a <strong>Claim Item</strong> banner appears at the top of your Bazaar tab so you can collect your new
+                Deck Card or Vault Relic.
               </p>
               <p>
                 <strong>Direct Offers &amp; Escrow Reclaim:</strong> Switch to <strong>Direct Offers</strong> to send a
-                1-for-1 card proposal with a personal note. Pending offers can be withdrawn anytime via{' '}
-                <strong>Cancel Offer</strong>, and declined offers let you tap <strong>Reclaim Card</strong> to return
-                your escrowed card immediately.
+                1-for-1 <strong>Deck Card</strong> proposal with a personal note (use Open Bazaar for Vault Relics).
+                Pending offers can be withdrawn anytime via <strong>Cancel Offer</strong>, and declined offers let you
+                tap <strong>Reclaim Card</strong> to return your escrowed card immediately.
               </p>
             </div>
           </div>
@@ -521,7 +536,9 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
                 <div>
-                  <h2 className="text-xl font-bold text-stone-900">Dunbar Guilds, Friends &amp; Live Chat</h2>
+                  <h2 className="text-xl font-bold text-stone-900">
+                    {isProducerView ? 'Dunbar Guilds, Friends & Live Chat' : 'Guilds, Friends & Live Chat'}
+                  </h2>
                   <p className="text-xs text-stone-500">Human-scale social circles capped at 150 members</p>
                 </div>
                 <button
@@ -534,13 +551,24 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({ onNavigate
               </div>
 
               <p className="text-sm text-stone-700 leading-relaxed">
-                Instead of anonymous mega-clans, every Five Signets Guild is engineered for game producers around
-                bottom-up nested pods—growing from a <strong>Quorum (5)</strong> to a <strong>Chapter (15)</strong>,
-                a <strong>Circle (50)</strong>, and an <strong>Archive (150 cap)</strong> so player bonds remain intact
-                as communities scale.
+                {isProducerView ? (
+                  <>
+                    Instead of anonymous mega-clans, every Five Signets Guild is engineered for game producers around
+                    bottom-up nested pods—growing from a <strong>Quorum (5)</strong> to a <strong>Chapter (15)</strong>,
+                    a <strong>Circle (50)</strong>, and an <strong>Archive (150 cap)</strong> so player bonds remain
+                    intact as communities scale.
+                  </>
+                ) : (
+                  <>
+                    Instead of crowded mega-clans, every Five Signets Guild grows naturally from small squads—moving
+                    from a <strong>Quorum (5)</strong> to a <strong>Chapter (15)</strong>, a{' '}
+                    <strong>Circle (50)</strong>, and an <strong>Archive (150 cap)</strong> so you always play alongside
+                    familiar teammates.
+                  </>
+                )}
               </p>
 
-              <DunbarPodExplorer />
+              <DunbarPodExplorer viewMode={viewMode} />
 
               <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 text-xs text-stone-700 leading-relaxed flex items-start gap-2.5">
                 <Shield className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />

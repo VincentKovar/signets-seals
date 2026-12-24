@@ -5,11 +5,18 @@ import { HOUSE_META } from '../data/inkboundCatalog';
 
 interface SocialDrawerProps {
   open: boolean;
+  viewMode?: 'producer' | 'player';
   onClose: () => void;
   onNavigateSafety?: () => void;
 }
 
-export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose, onNavigateSafety }) => {
+export const SocialDrawer: React.FC<SocialDrawerProps> = ({
+  open,
+  viewMode = 'producer',
+  onClose,
+  onNavigateSafety,
+}) => {
+  const isProducerView = viewMode === 'producer';
   const {
     user,
     profile,
@@ -54,7 +61,7 @@ export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose, onNav
             {wsConnected && <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />}
             <span>{wsConnected ? `${presence.length} Explorers Live` : 'Reconnecting...'}</span>
           </div>
-          {onNavigateSafety && (
+          {isProducerView && onNavigateSafety && (
             <button
               type="button"
               onClick={onNavigateSafety}
@@ -102,7 +109,8 @@ export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose, onNav
       {!user ? (
         <div className="flex-1 p-6 flex flex-col items-center justify-center text-center gap-3">
           <p className="text-sm text-stone-600">
-            Sign in with Google to chat with other Explorers, manage your Friends list, and join Dunbar Guild channels.
+            Sign in with Google to chat with other Explorers, manage your Friends list, and join{' '}
+            {isProducerView ? 'Dunbar Guild' : 'Guild'} channels.
           </p>
           <button
             type="button"
@@ -133,7 +141,8 @@ export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose, onNav
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {channel === 'guild' && !currentGuild ? (
               <p className="text-xs text-stone-500 text-center py-8">
-                Join or found a Dunbar Guild in the Community tab to unlock your private Guild Hall channel.
+                Join or found {isProducerView ? 'a Dunbar Guild' : 'a Guild'} in the Community tab to unlock your
+                private Guild Hall channel.
               </p>
             ) : visibleMessages.length === 0 ? (
               <p className="text-xs text-stone-500 text-center py-8">
@@ -238,8 +247,8 @@ export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose, onNav
         </div>
       )}
 
-      {/* Placeholder Report Footer */}
-      {onNavigateSafety && (
+      {/* Safety Footer: interactive link in Producer View, read-only rules note in Player View */}
+      {isProducerView && onNavigateSafety ? (
         <div className="px-4 py-2.5 border-t border-stone-200 bg-stone-50/70">
           <button
             type="button"
@@ -249,6 +258,11 @@ export const SocialDrawer: React.FC<SocialDrawerProps> = ({ open, onClose, onNav
             <Flag className="w-3 h-3 text-amber-800 shrink-0" />
             Report community guidelines issues
           </button>
+        </div>
+      ) : (
+        <div className="px-4 py-2.5 border-t border-stone-200 bg-emerald-50/50 text-[11px] text-emerald-900 flex items-center gap-1.5">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+          <span>Family-friendly chat: keep messages kind and never share personal info.</span>
         </div>
       )}
     </aside>

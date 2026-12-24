@@ -15,12 +15,62 @@ import { GuildsHub } from './components/GuildsHub';
 import { SocialDrawer } from './components/SocialDrawer';
 import { InstructionsGuide } from './components/InstructionsGuide';
 import { SecurityGuide } from './components/SecurityGuide';
+import { StoreMockup } from './components/StoreMockup';
 import { ArchitectureGuide } from './components/ArchitectureGuide';
 import { HouseSymbol } from './components/HouseSymbol';
 import { HOUSE_META } from './data/inkboundCatalog';
 import type { HouseId } from './types/game';
 
-type NavSection = 'atlas' | 'arena' | 'puzzles' | 'trade' | 'guilds' | 'security' | 'architecture' | 'guide';
+type NavSection = 'atlas' | 'arena' | 'puzzles' | 'trade' | 'guilds' | 'security' | 'store' | 'architecture' | 'guide';
+type ViewMode = 'producer' | 'player';
+
+const PRODUCER_ONLY_SECTIONS: ReadonlySet<NavSection> = new Set(['security', 'architecture']);
+
+const ViewModeSwitch: React.FC<{
+  value: ViewMode;
+  onChange: (next: ViewMode) => void;
+  compact?: boolean;
+}> = ({ value, onChange, compact = false }) => {
+  const isProducer = value === 'producer';
+  return (
+    <div
+      role="radiogroup"
+      aria-label="View mode"
+      className={`relative inline-grid grid-cols-2 items-center rounded-full bg-emerald-50 border border-emerald-900/15 p-0.5 shrink-0 ${
+        compact ? 'text-[11px]' : 'text-[11px]'
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-white shadow-xs border border-emerald-900/10 transition-transform duration-150 ease-out motion-reduce:transition-none ${
+          isProducer ? 'translate-x-full' : 'translate-x-0'
+        }`}
+      />
+      <button
+        type="button"
+        role="radio"
+        aria-checked={!isProducer}
+        onClick={() => onChange('player')}
+        className={`relative z-10 px-2.5 py-1 rounded-full font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+          !isProducer ? 'text-emerald-950' : 'text-stone-600 hover:text-stone-900'
+        }`}
+      >
+        Player
+      </button>
+      <button
+        type="button"
+        role="radio"
+        aria-checked={isProducer}
+        onClick={() => onChange('producer')}
+        className={`relative z-10 px-2.5 py-1 rounded-full font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+          isProducer ? 'text-emerald-950' : 'text-stone-600 hover:text-stone-900'
+        }`}
+      >
+        Producer
+      </button>
+    </div>
+  );
+};
 
 const InkboundShell: React.FC = () => {
   const {
@@ -36,24 +86,51 @@ const InkboundShell: React.FC = () => {
   } = useGameSession();
 
   const [section, setSection] = useState<NavSection>('atlas');
+  const [viewMode, setViewMode] = useState<ViewMode>(() => {
+    if (typeof window === 'undefined') return 'producer';
+    const param = new URLSearchParams(window.location.search).get('view');
+    return param?.toLowerCase() === 'player' ? 'player' : 'producer';
+  });
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [editName, setEditName] = useState('');
   const [editHouse, setEditHouse] = useState<HouseId>('solis');
 
+  const handleViewModeChange = (next: ViewMode) => {
+    setViewMode(next);
+    if (next === 'player' && PRODUCER_ONLY_SECTIONS.has(section)) {
+      setSection('atlas');
+    }
+  };
+
   useEffect(() => {
     const labels: Record<NavSection, string> = {
       atlas: 'Vault Atlas',
       arena: 'Card Arena',
-      puzzles: 'Co-op Seal Chambers',
+      puzzles: 'Seal Chambers',
       trade: 'Trade Bazaar',
       guilds: 'Community',
       security: 'Safety',
+      store: 'Merch Store',
       architecture: 'Architecture',
       guide: 'How to Play',
     };
     setActiveLocation(labels[section]);
   }, [section, setActiveLocation]);
+
+  const navItems: ReadonlyArray<readonly [NavSection, string]> = (
+    [
+      ['atlas', 'Vault Atlas'],
+      ['arena', 'Card Arena'],
+      ['puzzles', 'Seal Chambers'],
+      ['trade', 'Trade'],
+      ['guilds', 'Community'],
+      ['security', 'Safety'],
+      ['store', 'Store'],
+      ['architecture', 'Architecture'],
+      ['guide', 'Instructions'],
+    ] as const
+  ).filter(([key]) => viewMode === 'producer' || !PRODUCER_ONLY_SECTIONS.has(key));
 
   const openProfileModal = () => {
     if (profile) {
@@ -71,10 +148,10 @@ const InkboundShell: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#5DBE5B] via-[#4BA453] to-[#3C8E4B] text-[#1E2430] flex flex-col">
-      {/* Strict 3-Zone Top Bar Contract */}
+      {/* Top Bar */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-emerald-900/15 shadow-xs">
-        <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand Wordmark */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4 lg:gap-6">
+          {/* Brand Wordmark */}
           <button
             type="button"
             onClick={() => setSection('atlas')}
@@ -83,84 +160,29 @@ const InkboundShell: React.FC = () => {
             Five Signets
           </button>
 
-          {/* Zone 2: Concise Single-Line Nav Links */}
-          <nav className="hidden md:flex items-center gap-3.5 lg:gap-5 text-xs lg:text-sm font-medium text-stone-700">
-            <button
-              type="button"
-              onClick={() => setSection('atlas')}
-              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                section === 'atlas' ? 'text-stone-950 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
-              }`}
-            >
-              Vault Atlas
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection('arena')}
-              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                section === 'arena' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
-              }`}
-            >
-              Card Arena
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection('puzzles')}
-              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                section === 'puzzles' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
-              }`}
-            >
-              Seal Chambers
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection('trade')}
-              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                section === 'trade' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
-              }`}
-            >
-              Trade
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection('guilds')}
-              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                section === 'guilds' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
-              }`}
-            >
-              Community
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection('security')}
-              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                section === 'security' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
-              }`}
-            >
-              Safety
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection('architecture')}
-              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                section === 'architecture' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
-              }`}
-            >
-              Architecture
-            </button>
-            <button
-              type="button"
-              onClick={() => setSection('guide')}
-              className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                section === 'guide' ? 'text-stone-900 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2' : 'hover:text-stone-950'
-              }`}
-            >
-              Instructions
-            </button>
+          {/* Single-Line Nav Links */}
+          <nav className="hidden xl:flex items-center gap-4 text-[13px] font-medium text-stone-700">
+            {navItems.map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setSection(key)}
+                className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  section === key
+                    ? 'text-stone-950 font-semibold underline underline-offset-8 decoration-[#D1357A] decoration-2'
+                    : 'hover:text-stone-950'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </nav>
 
-          {/* Zone 3: 1 Primary Action */}
-          <div className="shrink-0">
+          {/* View Switch + Primary Action */}
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="hidden xl:flex items-center">
+              <ViewModeSwitch value={viewMode} onChange={handleViewModeChange} />
+            </div>
             {user && profile ? (
               <button
                 type="button"
@@ -182,20 +204,12 @@ const InkboundShell: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Nav Strip */}
-        <div className="md:hidden flex items-center gap-2 overflow-x-auto px-4 pb-2.5 text-xs font-medium text-stone-600">
-          {(
-            [
-              ['atlas', 'Vault Atlas'],
-              ['arena', 'Card Arena'],
-              ['puzzles', 'Seal Chambers'],
-              ['trade', 'Trade'],
-              ['guilds', 'Community'],
-              ['security', 'Safety'],
-              ['architecture', 'Architecture'],
-              ['guide', 'Instructions'],
-            ] as const
-          ).map(([key, label]) => (
+        {/* Tablet / Mobile Nav Strip + Compact View Switch */}
+        <div className="xl:hidden flex items-center gap-2 overflow-x-auto px-4 pb-2.5 text-xs font-medium text-stone-600">
+          <div className="shrink-0 pr-1.5 border-r border-emerald-900/10">
+            <ViewModeSwitch value={viewMode} onChange={handleViewModeChange} compact />
+          </div>
+          {navItems.map(([key, label]) => (
             <button
               key={key}
               type="button"
@@ -214,6 +228,7 @@ const InkboundShell: React.FC = () => {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 pb-24">
         {section === 'atlas' && (
           <VaultAtlas
+            viewMode={viewMode}
             onNavigatePlay={() => setSection('arena')}
             onNavigatePuzzles={() => setSection('puzzles')}
           />
@@ -221,17 +236,28 @@ const InkboundShell: React.FC = () => {
         {section === 'arena' && <CardArena />}
         {section === 'puzzles' && <CoopPuzzles />}
         {section === 'trade' && <TradeBazaar />}
-        {section === 'guilds' && <GuildsHub />}
-        {section === 'security' && <SecurityGuide onNavigate={(target) => setSection(target)} />}
-        {section === 'architecture' && <ArchitectureGuide onNavigate={(target) => setSection(target)} />}
-        {section === 'guide' && <InstructionsGuide onNavigate={(target) => setSection(target)} />}
+        {section === 'guilds' && <GuildsHub viewMode={viewMode} />}
+        {section === 'security' && viewMode === 'producer' && (
+          <SecurityGuide onNavigate={(target) => setSection(target)} />
+        )}
+        {section === 'store' && <StoreMockup viewMode={viewMode} />}
+        {section === 'architecture' && viewMode === 'producer' && (
+          <ArchitectureGuide onNavigate={(target) => setSection(target)} />
+        )}
+        {section === 'guide' && (
+          <InstructionsGuide viewMode={viewMode} onNavigate={(target) => setSection(target)} />
+        )}
       </main>
 
       {/* Footer */}
       <footer className="border-t border-emerald-900/15 bg-white/90 backdrop-blur-xs py-5 px-6 text-xs text-emerald-950/80">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <span>Signet &amp; Seal: 25 Vaults · Family-Friendly Signet Card Game &amp; Treasure Hunt</span>
-          <span>Dunbar Guild Architecture (5 / 15 / 50 / 150)</span>
+          <span>
+            {viewMode === 'producer'
+              ? 'Dunbar Guild Architecture (5 / 15 / 50 / 150)'
+              : 'Five Signet Houses · Team Up Across 25 Vaults'}
+          </span>
         </div>
       </footer>
 
@@ -247,11 +273,16 @@ const InkboundShell: React.FC = () => {
 
       <SocialDrawer
         open={drawerOpen}
+        viewMode={viewMode}
         onClose={() => setDrawerOpen(false)}
-        onNavigateSafety={() => {
-          setSection('security');
-          setDrawerOpen(false);
-        }}
+        onNavigateSafety={
+          viewMode === 'producer'
+            ? () => {
+                setSection('security');
+                setDrawerOpen(false);
+              }
+            : undefined
+        }
       />
 
       {/* Explorer Profile Modal */}

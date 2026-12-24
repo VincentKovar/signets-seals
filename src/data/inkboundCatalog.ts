@@ -33,14 +33,14 @@ export const HOUSE_META: Record<HouseId, HouseMeta> = {
     id: 'lumen',
     name: 'House Lantern',
     title: 'Watchman Navigators',
-    motto: 'One slit of light pierces any fog.',
+    motto: 'Twin beams pierce any fog.',
     accentHex: '#64748B',
     softBg: 'bg-slate-100',
     badgeText: 'text-slate-800',
     borderClass: 'border-slate-300',
     pillBg: 'bg-slate-600',
     loreSummary:
-      'Silver-badged watchmen and skyship cartographers who bear the shuttered diamond lantern, drawing extra pages from the Chronicle and evading ground-bound foes.',
+      'Silver-badged watchmen and skyship cartographers who bear the twin-beam beacon tower, drawing extra pages from the Chronicle and evading ground-bound foes.',
     playstyle: 'Card Draw, Evasive Flyers & Clue Discovery',
   },
   verdant: {

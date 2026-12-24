@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Compass,
@@ -31,17 +31,20 @@ import { HouseSymbol } from './HouseSymbol';
 const AUDIO_OVERVIEW_URL = 'https://notebooklm.link.google/aeXZIWJ09N9s';
 
 interface VaultAtlasProps {
+  viewMode?: 'producer' | 'player';
   onNavigatePlay: () => void;
   onNavigatePuzzles: () => void;
 }
 
-const UNLOCK_METHOD_LABELS: Record<ClueVault['unlockMethod'], string> = {
-  starter: 'Starter Vault',
-  duel: 'Card Arena · Best of 3',
-  puzzle: 'Co-op Seal Chamber',
-  'physical-card': 'Physical Puzzle Card',
-  code: 'Vault Riddle',
-};
+const SOLO_SEAL_CHAMBER_VAULTS: ReadonlySet<number> = new Set([3, 7, 11]);
+
+function getUnlockMethodLabel(vault: ClueVault): string {
+  if (vault.unlockMethod === 'starter') return 'Starter Vault';
+  if (vault.unlockMethod === 'duel') return 'Card Arena · Best of 3';
+  if (vault.unlockMethod === 'physical-card') return 'Physical Puzzle Card';
+  if (vault.unlockMethod === 'code') return 'Vault Riddle';
+  return SOLO_SEAL_CHAMBER_VAULTS.has(vault.number) ? 'Solo Seal Chamber' : 'Co-op Seal Chamber';
+}
 
 async function sha256Hex(text: string): Promise<string> {
   const data = new TextEncoder().encode(text);
@@ -51,7 +54,11 @@ async function sha256Hex(text: string): Promise<string> {
     .join('');
 }
 
-export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNavigatePuzzles }) => {
+export const VaultAtlas: React.FC<VaultAtlasProps> = ({
+  viewMode = 'producer',
+  onNavigatePlay,
+  onNavigatePuzzles,
+}) => {
   const {
     profile,
     privateAccount,
@@ -72,6 +79,14 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
   const [relicImgErrors, setRelicImgErrors] = useState<Record<string, boolean>>({});
   const [showSampleCardsModal, setShowSampleCardsModal] = useState(false);
   const [revealedHintNums, setRevealedHintNums] = useState<Record<number, boolean>>({});
+
+  const isProducerView = viewMode === 'producer';
+
+  useEffect(() => {
+    if (!isProducerView && audioPanelOpen) {
+      setAudioPanelOpen(false);
+    }
+  }, [isProducerView, audioPanelOpen]);
 
   const unlockedSet = new Set(unlockedClues);
   const unlockedCount = unlockedSet.size;
@@ -136,14 +151,17 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
         <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-6">
           <div className="space-y-4">
             <div className="text-xs font-semibold text-emerald-800">
-              25 Seal Vaults · Signet Card Duels · Co-op Seal Chambers &amp; Dunbar Guilds
+              {isProducerView
+                ? '25 Seal Vaults · Signet Card Duels · Seal Chambers & Dunbar Guilds'
+                : '25 Seal Vaults · Signet Card Duels · Seal Chambers & Guild Archives'}
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-stone-900 leading-tight">
               Unseal the 25 Signet Vaults Together
             </h1>
             <p className="text-base text-stone-700 leading-relaxed max-w-xl">
               Journey across five floating Signet Houses, duel with custom Cipher-Shift and Resonance cards, crack
-              real-time co-op seals, trade relics, and band into 150-member Dunbar Guilds.
+              solo and co-op seals, trade relics, and band into{' '}
+              {isProducerView ? '150-member Dunbar Guilds.' : '150-member Guild Archives.'}
             </p>
           </div>
 
@@ -163,19 +181,21 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
               >
                 Open Seal Chambers
               </button>
-              <button
-                type="button"
-                onClick={() => setAudioPanelOpen((v) => !v)}
-                aria-expanded={audioPanelOpen}
-                className="flex-1 min-w-[150px] px-4 py-2.5 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-stone-950 border border-amber-500/70 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shadow-xs cursor-pointer inline-flex items-center justify-center gap-2"
-              >
-                <Headphones className="w-4 h-4 shrink-0" />
-                <span>Audio Overview</span>
-              </button>
+              {isProducerView && (
+                <button
+                  type="button"
+                  onClick={() => setAudioPanelOpen((v) => !v)}
+                  aria-expanded={audioPanelOpen}
+                  className="flex-1 min-w-[150px] px-4 py-2.5 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-stone-950 border border-amber-500/70 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shadow-xs cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  <Headphones className="w-4 h-4 shrink-0" />
+                  <span>Audio Overview</span>
+                </button>
+              )}
             </div>
 
             <AnimatePresence initial={false}>
-              {audioPanelOpen && (
+              {isProducerView && audioPanelOpen && (
                 <motion.div
                   key="vault-audio-overview"
                   initial={{ opacity: 0, y: -6 }}
@@ -218,6 +238,9 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
                       To play natively right here, upload the exported MP3/M4A file.
                     </span>
                   </div>
+                  <p className="text-[11px] font-medium text-amber-950/85 border-t border-amber-200/80 pt-2">
+                    Producer note: could be connected to affiliate sites or elsewhere in your brand.
+                  </p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -336,7 +359,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({ onNavigatePlay, onNaviga
               <div className="text-xs text-stone-500">
                 {activeClue.continent} · {HOUSE_META[activeClue.house].name} ·{' '}
                 <span className="font-semibold text-stone-700">
-                  {UNLOCK_METHOD_LABELS[activeClue.unlockMethod]}
+                  {getUnlockMethodLabel(activeClue)}
                 </span>
               </div>
               <h3 className="text-xl font-bold text-stone-900 mt-0.5">{activeClue.title}</h3>

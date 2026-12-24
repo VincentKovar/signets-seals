@@ -74,9 +74,9 @@ export const CARD_ECOSYSTEM_PILLARS: EcosystemPillar[] = [
     summary:
       'Built for Best-of-3 duels in the Card Arena today and printable tabletop sets as the catalog expands. Cards belong to Solis, Lumen, Verdant, Crimson, or Umbra.',
     bullets: [
-      '3 card types: Imprints (Agents), Writs (Actions), and Relics',
+      '3 playable card types: Imprints (Agents), Writs (Actions), and Deck Relic Cards',
       '4 rarities: Common, Uncommon, Rare, and Vault Epic',
-      'Balanced for play: Melt cards for Wax, deploy, defend, race to 20 Clues',
+      'Separate from 6 Collectible Vault Relics (Vault trophy artifacts, not for decks)',
     ],
     accentClass: 'text-emerald-900',
   },
