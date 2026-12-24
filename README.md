@@ -76,8 +76,14 @@ Designed for **game producers, brand leaders, experiential marketers, and puzzle
       <img src="public/assets/aistudio/Screenshot_2026-12-12_at_10.43.50_AM_d0bde460.jpeg" alt="How to Play Signet & Seal Field Manual" width="100%" /><br />
       <sub><strong>7. Field Manual</strong> — Complete Rules &amp; Brand Framework</sub>
     </td>
-    <td align="center" width="33%"></td>
-    <td align="center" width="33%"></td>
+    <td align="center" width="33%">
+      <img src="public/assets/Safety-Privacy-Guidance.jpg" alt="Security, COPPA and Layered Safety Controls" width="100%" /><br />
+      <sub><strong>8. Safety &amp; Privacy</strong> — Layered Controls &amp; COPPA Checklist</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="public/assets/eStore.jpg" alt="Official House Provisions and Keepsakes Store Mockup" width="100%" /><br />
+      <sub><strong>9. House Store</strong> — Official Provisions &amp; Keepsakes</sub>
+    </td>
   </tr>
 </table>
 
