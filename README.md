@@ -77,11 +77,11 @@ Designed for **game producers, brand leaders, experiential marketers, and puzzle
       <sub><strong>7. Field Manual</strong> — Complete Rules &amp; Brand Framework</sub>
     </td>
     <td align="center" width="33%">
-      <img src="public/assets/Safety-Privacy-Guidance.jpg" alt="Security, COPPA and Layered Safety Controls" width="100%" /><br />
+      <img src="public/assets/Safety-Privacy-Guidance.png" alt="Security, COPPA and Layered Safety Controls" width="100%" /><br />
       <sub><strong>8. Safety &amp; Privacy</strong> — Layered Controls &amp; COPPA Checklist</sub>
     </td>
     <td align="center" width="33%">
-      <img src="public/assets/eStore.jpg" alt="Official House Provisions and Keepsakes Store Mockup" width="100%" /><br />
+      <img src="public/assets/eStore.png" alt="Official House Provisions and Keepsakes Store Mockup" width="100%" /><br />
       <sub><strong>9. House Store</strong> — Official Provisions &amp; Keepsakes</sub>
     </td>
   </tr>
@@ -187,7 +187,7 @@ Built around anthropologist **Robin Dunbar’s cognitive social layers**, the **
 | House | Color | Signet Emblem | Signature Mechanic & Lore | Artwork |
 | :--- | :--- | :--- | :--- | :---: |
 | **House Solis** | **Gold** (`#D97706`) | Five-pointed solar crest | High-Willpower *Sentinel* & *Support* guardians who protect allies and generate steady Clues. | <img src="src/assets/images/card_art_solis_1797020931006.jpg" width="96" alt="House Solis Card Art" /> |
-| **House Lantern** | **Silver** (`#64748B`) | Hollow diamond with vertical light slit | Card draw, deck scrying, and *Clue-Lock* bursts triggered by precision timing. | <img src="src/assets/images/card_art_lumen_1797020933643.jpg" width="96" alt="House Lantern Card Art" /> |
+| **House Lantern** | **Silver** (`#64748B`) | Lighthouse beacon tower with twin outward beams | Card draw, deck scrying, and *Clue-Lock* bursts triggered by precision timing. | <img src="src/assets/images/card_art_lumen_1797020933643.jpg" width="96" alt="House Lantern Card Art" /> |
 | **House Verdant** | **Green** (`#059669`) | Symmetrical three-branched oak rooted on a baseline | Accelerates Signet Wax ramp, sustains board presence, and deploys early *Evasive* scouts. | <img src="src/assets/images/card_art_verdant_1797020933812.jpg" width="96" alt="House Verdant Card Art" /> |
 | **House Cairn** | **Very Dark Grey** (`#27272A`) | Three tapered flat stones balanced vertically | *Ward* protection, *Cipher-Shift* evolutions, and hand disruption from hidden trails. | <img src="src/assets/images/card_art_umbra_1797020932423.jpg" width="96" alt="House Cairn Card Art" /> |
 | **House Anvil** | **Rusty Red** (`#A93226`) | Stylized anvil | Aggressive challengers, Strength-boosting *Resonance Writs*, and rapid tempo pressure. | <img src="src/assets/images/card_art_crimson_1797020932936.jpg" width="96" alt="House Anvil Card Art" /> |
