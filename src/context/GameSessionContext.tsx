@@ -36,9 +36,12 @@ import type {
   Guild,
   GuildMember,
   HouseId,
+  HouseQuizRecord,
+  HouseQuizSymbolId,
   OnlinePresence,
   TradeListing,
 } from '../types/game';
+import { HOUSE_META } from '../data/inkboundCatalog';
 import { soundFx } from '../lib/soundFx';
 
 interface DuelRoomSummary {
@@ -54,6 +57,7 @@ interface DuelRoomSummary {
 
 interface GameSessionContextValue {
   authReady: boolean;
+  firebaseConfigured: boolean;
   user: User | null;
   profile: ExplorerProfile | null;
   privateAccount: ExplorerPrivateAccount | null;
@@ -75,6 +79,13 @@ interface GameSessionContextValue {
   unlockedClues: string[];
   arenaSeries: ArenaSeriesState;
   nextEvenVault: number | null;
+  guestQuizResult: HouseQuizRecord | null;
+  saveGuestQuizDraft: (record: HouseQuizRecord) => void;
+  clearGuestQuizDraft: () => void;
+  completeHouseQuiz: (
+    result: Omit<HouseQuizRecord, 'completed' | 'switchUsed' | 'completedAt'>
+  ) => Promise<boolean>;
+  switchHouseOnce: (newHouse: HouseId) => Promise<boolean>;
   toastMessage: string | null;
   clearToast: () => void;
   notify: (msg: string) => void;
@@ -115,6 +126,53 @@ interface GameSessionContextValue {
 }
 
 const GameSessionContext = createContext<GameSessionContextValue | null>(null);
+
+const GUEST_QUIZ_STORAGE_KEY = 'signet_house_quiz_guest_v1';
+const VALID_HOUSES: ReadonlySet<string> = new Set(['solis', 'lumen', 'verdant', 'crimson', 'umbra']);
+const VALID_QUIZ_SYMBOLS: ReadonlySet<string> = new Set([
+  'heron',
+  'salamander',
+  'stag',
+  'griffin',
+  'scarab',
+  'hourglass',
+  'keyhole',
+  'candle',
+  'bell',
+  'knot',
+]);
+
+function readGuestQuizDraft(): HouseQuizRecord | null {
+  try {
+    const raw = window.localStorage.getItem(GUEST_QUIZ_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<HouseQuizRecord>;
+    if (
+      parsed &&
+      typeof parsed.primaryHouse === 'string' &&
+      VALID_HOUSES.has(parsed.primaryHouse) &&
+      typeof parsed.secondaryHouse === 'string' &&
+      VALID_HOUSES.has(parsed.secondaryHouse) &&
+      typeof parsed.symbolEcho === 'string' &&
+      VALID_QUIZ_SYMBOLS.has(parsed.symbolEcho)
+    ) {
+      return {
+        completed: false,
+        primaryHouse: parsed.primaryHouse as HouseId,
+        secondaryHouse: parsed.secondaryHouse as HouseId,
+        symbolEcho: parsed.symbolEcho as HouseQuizSymbolId,
+        switchUsed: false,
+        completedAt:
+          typeof parsed.completedAt === 'string'
+            ? parsed.completedAt.slice(0, 40)
+            : new Date().toISOString(),
+      };
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
 
 const INITIAL_LOCAL_PUZZLES: Record<string, CoopPuzzleRoom> = {
   'cipher-dial': {
@@ -212,6 +270,9 @@ export const GameSessionProvider: React.FC<{ children: React.ReactNode }> = ({ c
     return ['1'];
   });
   const [arenaSeries, setArenaSeries] = useState<ArenaSeriesState>({ wins: 0, losses: 0 });
+  const [guestQuizResult, setGuestQuizResult] = useState<HouseQuizRecord | null>(() =>
+    readGuestQuizDraft()
+  );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
@@ -599,7 +660,9 @@ export const GameSessionProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
   const signInWithGoogle = async () => {
     if (!isFirebaseConfigured) {
-      notify('Add your Firebase API key in firebase-applet-config.json to enable cloud sign-in.');
+      notify(
+        'Demo preview mode: connect your own Firebase project & Firestore rules in firebase-applet-config.json to enable cloud sign-in.'
+      );
       return;
     }
     try {
@@ -615,16 +678,180 @@ export const GameSessionProvider: React.FC<{ children: React.ReactNode }> = ({ c
     notify('Signed out safely.');
   };
 
+  const saveGuestQuizDraft = useCallback((record: HouseQuizRecord) => {
+    const safeRecord: HouseQuizRecord = {
+      completed: false,
+      primaryHouse: record.primaryHouse,
+      secondaryHouse: record.secondaryHouse,
+      symbolEcho: record.symbolEcho,
+      switchUsed: false,
+      completedAt: (record.completedAt || new Date().toISOString()).slice(0, 40),
+    };
+    setGuestQuizResult(safeRecord);
+    try {
+      window.localStorage.setItem(GUEST_QUIZ_STORAGE_KEY, JSON.stringify(safeRecord));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const clearGuestQuizDraft = useCallback(() => {
+    setGuestQuizResult(null);
+    try {
+      window.localStorage.removeItem(GUEST_QUIZ_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const completeHouseQuiz = useCallback(
+    async (
+      result: Omit<HouseQuizRecord, 'completed' | 'switchUsed' | 'completedAt'>
+    ): Promise<boolean> => {
+      if (!user || !profile || !privateAccount) {
+        notify('Sign in with Google to save your House quiz match.');
+        return false;
+      }
+
+      const privRef = doc(db, 'users', user.uid, 'private', 'account');
+      const profRef = doc(db, 'users', user.uid);
+      const completedAt = new Date().toISOString();
+
+      try {
+        const outcome = await runTransaction(db, async (tx) => {
+          const [privSnap, profSnap] = await Promise.all([tx.get(privRef), tx.get(profRef)]);
+          if (!privSnap.exists() || !profSnap.exists()) {
+            return { ok: false as const, reason: 'Account record not found.' };
+          }
+          const privData = privSnap.data() as ExplorerPrivateAccount;
+          if (privData.houseQuiz?.completed) {
+            return { ok: true as const, alreadyCompleted: true, house: privData.houseQuiz.primaryHouse };
+          }
+
+          const record: HouseQuizRecord = {
+            completed: true,
+            primaryHouse: result.primaryHouse,
+            secondaryHouse: result.secondaryHouse,
+            symbolEcho: result.symbolEcho,
+            switchUsed: false,
+            completedAt,
+          };
+
+          tx.update(privRef, {
+            houseQuiz: record,
+            updatedAt: serverTimestamp(),
+          });
+          tx.update(profRef, {
+            house: result.primaryHouse,
+            updatedAt: serverTimestamp(),
+          });
+          return { ok: true as const, alreadyCompleted: false, house: result.primaryHouse };
+        });
+
+        if (!outcome.ok) {
+          notify(outcome.reason);
+          return false;
+        }
+
+        clearGuestQuizDraft();
+        sendWsMessage({
+          type: 'presence:identify',
+          uid: profile.uid,
+          displayName: profile.displayName,
+          house: outcome.house,
+          guildId: profile.guildId,
+          location: locationRef.current,
+        });
+        notify(`Welcome to ${HOUSE_META[outcome.house].name}! Your House match is saved.`);
+        return true;
+      } catch (err) {
+        handleFirestoreError(err, OperationType.UPDATE, `users/${user.uid}`);
+        return false;
+      }
+    },
+    [user, profile, privateAccount, clearGuestQuizDraft, notify, sendWsMessage]
+  );
+
+  const switchHouseOnce = useCallback(
+    async (newHouse: HouseId): Promise<boolean> => {
+      if (!user || !profile || !privateAccount) return false;
+      if (profile.house === newHouse) {
+        notify(`You are already in ${HOUSE_META[newHouse].name}.`);
+        return false;
+      }
+
+      const privRef = doc(db, 'users', user.uid, 'private', 'account');
+      const profRef = doc(db, 'users', user.uid);
+
+      try {
+        const outcome = await runTransaction(db, async (tx) => {
+          const [privSnap, profSnap] = await Promise.all([tx.get(privRef), tx.get(profRef)]);
+          if (!privSnap.exists() || !profSnap.exists()) {
+            return { ok: false as const, reason: 'Account record not found.' };
+          }
+          const privData = privSnap.data() as ExplorerPrivateAccount;
+          if (!privData.houseQuiz?.completed) {
+            return { ok: false as const, reason: 'Complete the House quiz first before switching.' };
+          }
+          if (privData.houseQuiz.switchUsed) {
+            return {
+              ok: false as const,
+              reason: 'Your one free House switch has already been used.',
+            };
+          }
+
+          tx.update(privRef, {
+            houseQuiz: {
+              ...privData.houseQuiz,
+              switchUsed: true,
+            },
+            updatedAt: serverTimestamp(),
+          });
+          tx.update(profRef, {
+            house: newHouse,
+            updatedAt: serverTimestamp(),
+          });
+          return { ok: true as const };
+        });
+
+        if (!outcome.ok) {
+          notify(outcome.reason);
+          return false;
+        }
+
+        soundFx.playVaultUnlock();
+        sendWsMessage({
+          type: 'presence:identify',
+          uid: profile.uid,
+          displayName: profile.displayName,
+          house: newHouse,
+          guildId: profile.guildId,
+          location: locationRef.current,
+        });
+        notify(`Switched to ${HOUSE_META[newHouse].name}! Your one free switch is now used.`);
+        return true;
+      } catch (err) {
+        handleFirestoreError(err, OperationType.UPDATE, `users/${user.uid}`);
+        return false;
+      }
+    },
+    [user, profile, privateAccount, notify, sendWsMessage]
+  );
+
   const updateHouseAndName = async (displayName: string, house: HouseId) => {
     if (!user || !profile) return;
     const cleanName = displayName.trim().slice(0, 40);
     if (!cleanName) return;
+    const quizLocked = Boolean(privateAccount?.houseQuiz?.completed);
     try {
-      await updateDoc(doc(db, 'users', user.uid), {
+      const payload: Record<string, unknown> = {
         displayName: cleanName,
-        house,
         updatedAt: serverTimestamp(),
-      });
+      };
+      if (!quizLocked) {
+        payload.house = house;
+      }
+      await updateDoc(doc(db, 'users', user.uid), payload);
       notify(`Updated profile to ${cleanName}`);
     } catch (err) {
       handleFirestoreError(err, OperationType.UPDATE, `users/${user.uid}`);
@@ -1759,6 +1986,7 @@ export const GameSessionProvider: React.FC<{ children: React.ReactNode }> = ({ c
     <GameSessionContext.Provider
       value={{
         authReady,
+        firebaseConfigured: isFirebaseConfigured,
         user,
         profile,
         privateAccount,
@@ -1780,6 +2008,11 @@ export const GameSessionProvider: React.FC<{ children: React.ReactNode }> = ({ c
         unlockedClues,
         arenaSeries,
         nextEvenVault,
+        guestQuizResult,
+        saveGuestQuizDraft,
+        clearGuestQuizDraft,
+        completeHouseQuiz,
+        switchHouseOnce,
         toastMessage,
         clearToast,
         notify,

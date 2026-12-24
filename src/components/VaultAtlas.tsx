@@ -34,6 +34,7 @@ interface VaultAtlasProps {
   viewMode?: 'producer' | 'player';
   onNavigatePlay: () => void;
   onNavigatePuzzles: () => void;
+  onOpenHouseQuiz?: () => void;
 }
 
 const SOLO_SEAL_CHAMBER_VAULTS: ReadonlySet<number> = new Set([3, 7, 11]);
@@ -58,6 +59,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({
   viewMode = 'producer',
   onNavigatePlay,
   onNavigatePuzzles,
+  onOpenHouseQuiz,
 }) => {
   const {
     profile,
@@ -193,6 +195,17 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({
                 </button>
               )}
             </div>
+
+            {onOpenHouseQuiz && (!profile || !privateAccount?.houseQuiz?.completed) && (
+              <button
+                type="button"
+                onClick={onOpenHouseQuiz}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 hover:text-[#B82867] underline underline-offset-4 decoration-amber-700/40 hover:decoration-[#B82867] transition-colors cursor-pointer"
+              >
+                <Compass className="w-3.5 h-3.5 shrink-0" />
+                <span>Find My House · 2-minute visual quiz</span>
+              </button>
+            )}
 
             <AnimatePresence initial={false}>
               {isProducerView && audioPanelOpen && (

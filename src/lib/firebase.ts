@@ -1,15 +1,37 @@
-import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider } from 'firebase/auth';
-import { getFirestore, doc, getDocFromServer } from 'firebase/firestore';
+import { initializeApp, type FirebaseApp } from 'firebase/app';
+import { getAuth, GoogleAuthProvider, type Auth } from 'firebase/auth';
+import { getFirestore, doc, getDocFromServer, type Firestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
+function isConfiguredValue(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  const lower = trimmed.toLowerCase();
+  return (
+    !lower.includes('insert your') &&
+    !lower.includes('your-project') &&
+    !lower.includes('your-firebase') &&
+    !lower.includes('your-firestore') &&
+    !lower.includes('placeholder') &&
+    !trimmed.startsWith('[') &&
+    !trimmed.startsWith('<')
+  );
+}
+
 export const isFirebaseConfigured = Boolean(
-  firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('insert your API key')
+  isConfiguredValue(firebaseConfig.apiKey) &&
+    isConfiguredValue(firebaseConfig.projectId) &&
+    isConfiguredValue(firebaseConfig.appId) &&
+    isConfiguredValue(firebaseConfig.authDomain) &&
+    isConfiguredValue(firebaseConfig.firestoreDatabaseId)
 );
 
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-export const auth = getAuth(app);
+const app: FirebaseApp | null = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
+export const db: Firestore = app
+  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+  : (null as unknown as Firestore);
+export const auth: Auth = app ? getAuth(app) : (null as unknown as Auth);
 export const googleProvider = new GoogleAuthProvider();
 
 export const OperationType = {
@@ -45,16 +67,17 @@ export function handleFirestoreError(
   operationType: OperationTypeValue,
   path: string | null
 ): never {
+  const currentUser = auth?.currentUser;
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-      tenantId: auth.currentUser?.tenantId,
+      userId: currentUser?.uid,
+      email: currentUser?.email,
+      emailVerified: currentUser?.emailVerified,
+      isAnonymous: currentUser?.isAnonymous,
+      tenantId: currentUser?.tenantId,
       providerInfo:
-        auth.currentUser?.providerData?.map((provider) => ({
+        currentUser?.providerData?.map((provider) => ({
           providerId: provider.providerId,
           email: provider.email,
         })) || [],
@@ -67,6 +90,7 @@ export function handleFirestoreError(
 }
 
 export async function testConnection(): Promise<boolean> {
+  if (!isFirebaseConfigured || !db) return false;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
     return true;

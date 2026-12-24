@@ -298,27 +298,26 @@ The **Safety** and **Community** tabs are designed as paired systems:
 npm install
 ```
 
-### 2. Configure API Keys
-This repository ships with sanitized placeholders (`[insert your API key here]`). Before enabling cloud persistence or AI features:
+### 2. Hook Up Firebase, Google Sign-In & Cloud Firestore
+This demo ships with **zero real API keys, secrets, or project IDs**—every field in `firebase-applet-config.json` and `.env.example` is an instructional placeholder.
 
-1. Copy `.env.example` to `.env` and insert your keys:
-   ```env
-   GEMINI_API_KEY="[insert your API key here]"
-   APP_URL="http://localhost:3000"
-   ```
-2. Update `firebase-applet-config.json` with your Firebase web app config:
+1. **Create a Firebase project & Web App**: Open the [Firebase Console](https://console.firebase.google.com/), create a project, and add a **Web App** (*Project Settings → General → Your apps*) to generate your own browser config.
+2. **Enable Google Sign-In**: Under *Authentication → Sign-in method*, enable **Google** and add your local or hosted domain to *Authorized domains*.
+3. **Create Cloud Firestore & deploy rules**: Create a **Cloud Firestore** database and publish the included `firestore.rules` (which enforces the schema in `firebase-blueprint.json`).
+4. **Update `firebase-applet-config.json`** with your own Web App values (never commit real secrets or service-account JSONs):
    ```json
    {
-     "projectId": "your-firebase-project-id",
-     "appId": "your-firebase-app-id",
-     "apiKey": "[insert your API key here]",
-     "authDomain": "your-project.firebaseapp.com",
+     "projectId": "<your-firebase-project-id>",
+     "appId": "<your-firebase-web-app-id>",
+     "apiKey": "<your-firebase-web-api-key>",
+     "authDomain": "<your-project-id>.firebaseapp.com",
      "firestoreDatabaseId": "(default)",
-     "storageBucket": "your-project.firebasestorage.app",
-     "messagingSenderId": "your-sender-id"
+     "storageBucket": "<your-project-id>.firebasestorage.app",
+     "messagingSenderId": "<your-messaging-sender-id>"
    }
    ```
-   > **Note:** When `apiKey` remains `[insert your API key here]`, the app gracefully runs in **local preview mode**—Solo Card Arena duels, Vault browsing, Instructions, and WebSocket Co-op Chambers remain playable immediately without Firebase errors.
+5. **Optional server secrets (`.env`)**: Copy `.env.example` to `.env` if you later add server-side AI or custom integrations (in AI Studio, store private secrets via **Settings → Secrets**).
+   > **Demo Preview Mode:** With placeholder values in `firebase-applet-config.json`, the app runs cleanly offline—Solo Card Arena duels, Vault browsing, the House Discovery Quiz preview, Instructions, and WebSocket Co-op Chambers all work immediately without Firebase errors.
 
 ### 3. Run Development Server
 ```bash

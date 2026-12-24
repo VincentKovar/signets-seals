@@ -99,6 +99,27 @@ export interface ExplorerProfile {
   updatedAt: unknown;
 }
 
+export type HouseQuizSymbolId =
+  | 'heron'
+  | 'salamander'
+  | 'stag'
+  | 'griffin'
+  | 'scarab'
+  | 'hourglass'
+  | 'keyhole'
+  | 'candle'
+  | 'bell'
+  | 'knot';
+
+export interface HouseQuizRecord {
+  completed: boolean;
+  primaryHouse: HouseId;
+  secondaryHouse: HouseId;
+  symbolEcho: HouseQuizSymbolId;
+  switchUsed: boolean;
+  completedAt: string;
+}
+
 export interface ExplorerPrivateAccount {
   uid: string;
   email: string;
@@ -108,6 +129,7 @@ export interface ExplorerPrivateAccount {
   cluesFound: string[];
   solvedPuzzles: string[];
   activeDeck: string[];
+  houseQuiz?: HouseQuizRecord;
   updatedAt: unknown;
 }
 

@@ -63,6 +63,31 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidQuizSymbol(sym) {
+      return sym in ['heron', 'salamander', 'stag', 'griffin', 'scarab', 'hourglass', 'keyhole', 'candle', 'bell', 'knot'];
+    }
+
+    function isValidHouseQuiz(quiz) {
+      return quiz is map
+        && quiz.keys().hasAll(['completed', 'primaryHouse', 'secondaryHouse', 'symbolEcho', 'switchUsed', 'completedAt'])
+        && quiz.keys().hasOnly(['completed', 'primaryHouse', 'secondaryHouse', 'symbolEcho', 'switchUsed', 'completedAt'])
+        && quiz.completed is bool
+        && quiz.primaryHouse is string && isValidHouse(quiz.primaryHouse)
+        && quiz.secondaryHouse is string && isValidHouse(quiz.secondaryHouse)
+        && quiz.symbolEcho is string && isValidQuizSymbol(quiz.symbolEcho)
+        && quiz.switchUsed is bool
+        && quiz.completedAt is string && quiz.completedAt.size() >= 10 && quiz.completedAt.size() <= 40;
+    }
+
+    function canChangePublicHouse(userId, oldHouse, newHouse) {
+      return oldHouse == newHouse
+        || !exists(/databases/$(database)/documents/users/$(userId)/private/account)
+        || !('houseQuiz' in get(/databases/$(database)/documents/users/$(userId)/private/account).data)
+        || get(/databases/$(database)/documents/users/$(userId)/private/account).data.houseQuiz.completed == false
+        || (get(/databases/$(database)/documents/users/$(userId)/private/account).data.houseQuiz.switchUsed == false
+          && getAfter(/databases/$(database)/documents/users/$(userId)/private/account).data.houseQuiz.switchUsed == true);
+    }
+
     function isValidPrivateAccount(data) {
       return data.uid is string && isValidId(data.uid)
         && data.email is string && data.email.size() <= 120
@@ -75,6 +100,7 @@ service cloud.firestore {
         && (data.solvedPuzzles.size() == 0 || data.solvedPuzzles[0] is string)
         && data.activeDeck is list && data.activeDeck.size() <= 40
         && (data.activeDeck.size() == 0 || data.activeDeck[0] is string)
+        && (!('houseQuiz' in data) || isValidHouseQuiz(data.houseQuiz))
         && data.updatedAt is timestamp;
     }
 
@@ -199,6 +225,7 @@ service cloud.firestore {
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
+        && canChangePublicHouse(userId, existing().house, incoming().house)
         && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'house', 'xp', 'cluesFoundCount', 'guildId', 'dunbarTier', 'searchable', 'updatedAt']);
 
       allow delete: if false;
@@ -212,7 +239,7 @@ service cloud.firestore {
           && isValidId(docId)
           && docId == 'account'
           && incoming().keys().hasAll(['uid', 'email', 'inkShards', 'cardCounts', 'relicCounts', 'cluesFound', 'solvedPuzzles', 'activeDeck', 'updatedAt'])
-          && incoming().keys().hasOnly(['uid', 'email', 'inkShards', 'cardCounts', 'relicCounts', 'cluesFound', 'solvedPuzzles', 'activeDeck', 'updatedAt'])
+          && incoming().keys().hasOnly(['uid', 'email', 'inkShards', 'cardCounts', 'relicCounts', 'cluesFound', 'solvedPuzzles', 'activeDeck', 'houseQuiz', 'updatedAt'])
           && isValidPrivateAccount(incoming())
           && incoming().uid == userId
           && incoming().updatedAt == request.time;
@@ -224,7 +251,21 @@ service cloud.firestore {
           && isValidPrivateAccount(incoming())
           && incoming().uid == existing().uid
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['inkShards', 'cardCounts', 'relicCounts', 'cluesFound', 'solvedPuzzles', 'activeDeck', 'updatedAt']);
+          && (
+            (!('houseQuiz' in existing())
+              && (!('houseQuiz' in incoming()) || incoming().houseQuiz.switchUsed == false))
+            || (('houseQuiz' in existing()) && existing().houseQuiz.completed == false)
+            || (('houseQuiz' in existing())
+              && existing().houseQuiz.completed == true
+              && 'houseQuiz' in incoming()
+              && incoming().houseQuiz.completed == true
+              && incoming().houseQuiz.primaryHouse == existing().houseQuiz.primaryHouse
+              && incoming().houseQuiz.secondaryHouse == existing().houseQuiz.secondaryHouse
+              && incoming().houseQuiz.symbolEcho == existing().houseQuiz.symbolEcho
+              && incoming().houseQuiz.completedAt == existing().houseQuiz.completedAt
+              && (existing().houseQuiz.switchUsed == false || incoming().houseQuiz.switchUsed == true))
+          )
+          && incoming().diff(existing()).affectedKeys().hasOnly(['inkShards', 'cardCounts', 'relicCounts', 'cluesFound', 'solvedPuzzles', 'activeDeck', 'houseQuiz', 'updatedAt']);
 
         allow delete: if false;
       }

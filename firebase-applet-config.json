@@ -1,11 +1,11 @@
 {
-  "projectId": "gen-lang-client-0281585446",
-  "appId": "1:665403498793:web:71f2f7ece128477b431738",
-  "apiKey": "[insert your API key here]",
-  "authDomain": "gen-lang-client-0281585446.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-2ff63931-15e0-4c42-bb24-cf5815e8628f",
-  "storageBucket": "gen-lang-client-0281585446.firebasestorage.app",
-  "messagingSenderId": "665403498793",
+  "projectId": "[insert your Firebase projectId — Firebase Console > Project Settings > General]",
+  "appId": "[insert your Firebase Web appId — Firebase Console > Project Settings > Your apps]",
+  "apiKey": "[insert your Firebase Web API key — Firebase Console > Project Settings > Your apps]",
+  "authDomain": "[insert your authDomain — e.g. your-project-id.firebaseapp.com]",
+  "firestoreDatabaseId": "[insert your Firestore database ID — e.g. (default) or your named DB ID]",
+  "storageBucket": "[insert your storageBucket — e.g. your-project-id.firebasestorage.app]",
+  "messagingSenderId": "[insert your messagingSenderId — Firebase Console > Project Settings > Cloud Messaging]",
   "measurementId": "",
   "oAuthClientId": "",
   "recaptchaSiteKey": ""

@@ -81,12 +81,48 @@
         "activeDeck": {
           "type": "array"
         },
+        "houseQuiz": {
+          "type": "object",
+          "description": "Private House Discovery Quiz outcome and single free switch latch.",
+          "$ref": "#/entities/HouseQuizRecord"
+        },
         "updatedAt": {
           "type": "string",
           "format": "date-time"
         }
       },
       "required": ["uid", "email", "inkShards", "cardCounts", "relicCounts", "cluesFound", "solvedPuzzles", "activeDeck", "updatedAt"]
+    },
+    "HouseQuizRecord": {
+      "title": "HouseQuizRecord",
+      "description": "Owner-only House discovery quiz match and switch latch.",
+      "type": "object",
+      "properties": {
+        "completed": {
+          "type": "boolean"
+        },
+        "primaryHouse": {
+          "type": "string",
+          "enum": ["solis", "lumen", "verdant", "crimson", "umbra"]
+        },
+        "secondaryHouse": {
+          "type": "string",
+          "enum": ["solis", "lumen", "verdant", "crimson", "umbra"]
+        },
+        "symbolEcho": {
+          "type": "string",
+          "enum": ["heron", "salamander", "stag", "griffin", "scarab", "hourglass", "keyhole", "candle", "bell", "knot"]
+        },
+        "switchUsed": {
+          "type": "boolean"
+        },
+        "completedAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        }
+      },
+      "required": ["completed", "primaryHouse", "secondaryHouse", "symbolEcho", "switchUsed", "completedAt"]
     },
     "Guild": {
       "title": "Guild",
