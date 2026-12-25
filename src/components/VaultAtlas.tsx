@@ -15,6 +15,7 @@ import {
   Eye,
   Headphones,
   ExternalLink,
+  HelpCircle,
 } from 'lucide-react';
 import {
   CARD_CATALOG,
@@ -35,6 +36,7 @@ interface VaultAtlasProps {
   onNavigatePlay: () => void;
   onNavigatePuzzles: () => void;
   onOpenHouseQuiz?: () => void;
+  onNavigateGuide?: () => void;
 }
 
 const SOLO_SEAL_CHAMBER_VAULTS: ReadonlySet<number> = new Set([3, 7, 11]);
@@ -60,6 +62,7 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({
   onNavigatePlay,
   onNavigatePuzzles,
   onOpenHouseQuiz,
+  onNavigateGuide,
 }) => {
   const {
     profile,
@@ -196,15 +199,29 @@ export const VaultAtlas: React.FC<VaultAtlasProps> = ({
               )}
             </div>
 
-            {onOpenHouseQuiz && (!profile || !privateAccount?.houseQuiz?.completed) && (
-              <button
-                type="button"
-                onClick={onOpenHouseQuiz}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 hover:text-[#B82867] underline underline-offset-4 decoration-amber-700/40 hover:decoration-[#B82867] transition-colors cursor-pointer"
-              >
-                <Compass className="w-3.5 h-3.5 shrink-0" />
-                <span>Find My House · 2-minute visual quiz</span>
-              </button>
+            {((onOpenHouseQuiz && (!profile || !privateAccount?.houseQuiz?.completed)) || onNavigateGuide) && (
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                {onOpenHouseQuiz && (!profile || !privateAccount?.houseQuiz?.completed) && (
+                  <button
+                    type="button"
+                    onClick={onOpenHouseQuiz}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 hover:text-[#B82867] underline underline-offset-4 decoration-amber-700/40 hover:decoration-[#B82867] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Compass className="w-3.5 h-3.5 shrink-0" />
+                    <span>Find My House · 2-minute visual quiz</span>
+                  </button>
+                )}
+                {onNavigateGuide && (
+                  <button
+                    type="button"
+                    onClick={onNavigateGuide}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 hover:text-[#B82867] underline underline-offset-4 decoration-amber-700/40 hover:decoration-[#B82867] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>Instructions · How to play</span>
+                  </button>
+                )}
+              </div>
             )}
 
             <AnimatePresence initial={false}>

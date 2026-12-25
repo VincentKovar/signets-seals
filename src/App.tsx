@@ -387,6 +387,7 @@ const InkboundShell: React.FC = () => {
             onOpenHouseQuiz={() =>
               openQuiz(user && profile && privateAccount ? 'activation' : 'guest')
             }
+            onNavigateGuide={() => setSection('guide')}
           />
         )}
         {section === 'arena' && <CardArena />}
