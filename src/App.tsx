@@ -20,14 +20,15 @@ import { ArchitectureGuide } from './components/ArchitectureGuide';
 import { HouseSymbol } from './components/HouseSymbol';
 import { HouseDiscoveryQuiz, type HouseQuizMode } from './components/HouseDiscoveryQuiz';
 import { FirestoreSetupModal } from './components/FirestoreSetupModal';
+import { LiveActionTbd } from './components/LiveActionTbd';
 import { HOUSE_META } from './data/inkboundCatalog';
 import { HOUSE_QUIZ_PROFILES, SYMBOL_ECHO_COPY } from './data/houseQuizData';
 import type { HouseId } from './types/game';
 
-type NavSection = 'atlas' | 'arena' | 'puzzles' | 'trade' | 'guilds' | 'security' | 'store' | 'architecture' | 'guide';
+type NavSection = 'atlas' | 'arena' | 'puzzles' | 'trade' | 'guilds' | 'security' | 'store' | 'architecture' | 'guide' | 'tbd';
 type ViewMode = 'producer' | 'player';
 
-const PRODUCER_ONLY_SECTIONS: ReadonlySet<NavSection> = new Set(['security', 'architecture']);
+const PRODUCER_ONLY_SECTIONS: ReadonlySet<NavSection> = new Set(['security', 'architecture', 'tbd']);
 
 const ViewModeSwitch: React.FC<{
   value: ViewMode;
@@ -184,6 +185,7 @@ const InkboundShell: React.FC = () => {
       store: 'Merch Store',
       architecture: 'Architecture',
       guide: 'How to Play',
+      tbd: 'TBD · Live Action',
     };
     setActiveLocation(labels[section]);
   }, [section, setActiveLocation]);
@@ -199,6 +201,7 @@ const InkboundShell: React.FC = () => {
       ['store', 'Store'],
       ['architecture', 'Architecture'],
       ['guide', 'Instructions'],
+      ['tbd', 'TBD'],
     ] as const
   ).filter(([key]) => viewMode === 'producer' || !PRODUCER_ONLY_SECTIONS.has(key));
 
@@ -403,6 +406,9 @@ const InkboundShell: React.FC = () => {
         )}
         {section === 'guide' && (
           <InstructionsGuide viewMode={viewMode} onNavigate={(target) => setSection(target)} />
+        )}
+        {section === 'tbd' && viewMode === 'producer' && (
+          <LiveActionTbd onNavigate={(target) => setSection(target)} />
         )}
       </main>
 
