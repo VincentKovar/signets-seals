@@ -371,6 +371,37 @@ export const LiveActionTbd: React.FC<LiveActionTbdProps> = ({ onNavigate }) => {
             </p>
           </div>
 
+          <div className="rounded-xl bg-emerald-50/75 border border-emerald-200/80 p-4 space-y-2">
+            <div className="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+              <span>Safety &amp; Accessibility</span>
+            </div>
+            <p className="text-xs text-stone-700 leading-relaxed">
+              Keep every active Signet Site on <strong>public sidewalks, parks, and plazas</strong>—never private
+              property. Always ship a fast <strong>2D map fallback</strong> for devices that struggle with 3D WebGL or
+              players who prefer reduced motion.
+            </p>
+            <p className="text-xs text-emerald-950 leading-relaxed flex items-start gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+              <span>
+                Live action sites can be <strong>age-tailored to each account</strong> and restricted to{' '}
+                <strong>parent-approved hours</strong>, so outdoor play stays safe and appropriate for every player.
+              </span>
+            </p>
+            {onNavigate && (
+              <div className="pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('security')}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B82867] hover:text-[#8F1D4F] underline underline-offset-4 decoration-[#D1357A]/40 hover:decoration-[#8F1D4F] transition-colors cursor-pointer"
+                >
+                  <span>See Safety Tab For More Info</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </button>
+              </div>
+            )}
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-emerald-900/12">
             <div className="space-y-1">
               <div className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
@@ -689,12 +720,12 @@ export const LiveActionTbd: React.FC<LiveActionTbdProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => setMapModalOpen(true)}
-              aria-label="Open full-size Overture Maps Foundation Sample image"
+              aria-label="Open full-size Overpass turbo Sample image"
               className="group relative block w-full overflow-hidden bg-stone-100 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D1357A]"
             >
               <img
                 src="/assets/live-ops-map.png"
-                alt="Overture Maps Foundation Sample showing neighborhood POI query and mapped Signet Site pins"
+                alt="Overpass turbo Sample showing neighborhood POI query and mapped Signet Site pins"
                 className="w-full aspect-[16/9] object-cover object-center transition-transform duration-300 group-hover:scale-[1.015]"
                 loading="lazy"
               />
@@ -705,7 +736,7 @@ export const LiveActionTbd: React.FC<LiveActionTbdProps> = ({ onNavigate }) => {
             </button>
             <figcaption className="px-3.5 py-2.5 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
               <span className="text-xs font-semibold text-stone-900">
-                Overture Maps Foundation Sample
+                Overpass turbo Sample
               </span>
               <span className="text-[11px] text-stone-500">
                 Click image to view full query &amp; pin layout
@@ -984,7 +1015,7 @@ export const LiveActionTbd: React.FC<LiveActionTbdProps> = ({ onNavigate }) => {
             className="fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-xs p-4 sm:p-6 flex items-center justify-center"
             role="dialog"
             aria-modal="true"
-            aria-label="Overture Maps Foundation Sample full preview"
+            aria-label="Overpass turbo Sample full preview"
           >
             <motion.div
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
@@ -996,7 +1027,7 @@ export const LiveActionTbd: React.FC<LiveActionTbdProps> = ({ onNavigate }) => {
             >
               <div className="px-4 sm:px-5 py-3 border-b border-stone-200 flex items-center justify-between gap-3">
                 <div className="text-sm font-bold text-stone-900">
-                  Overture Maps Foundation Sample
+                  Overpass turbo Sample
                 </div>
                 <button
                   type="button"
@@ -1010,7 +1041,7 @@ export const LiveActionTbd: React.FC<LiveActionTbdProps> = ({ onNavigate }) => {
               <div className="p-2 sm:p-3 bg-stone-100 max-h-[82vh] overflow-auto">
                 <img
                   src="/assets/live-ops-map.png"
-                  alt="Overture Maps Foundation Sample full preview"
+                  alt="Overpass turbo Sample full preview"
                   className="w-full h-auto rounded-lg block"
                 />
               </div>
