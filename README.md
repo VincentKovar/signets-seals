@@ -19,8 +19,10 @@
 
 **Signet & Seal: 25 Vaults** (*Five Signets*) is a full-stack, family-friendly multiplayer web game and live-ops framework built to demonstrate how **tactical digital trading cards, collaborative real-time puzzle rooms, collectible treasure hunts, and peer-to-peer trading** reinforce one another inside a single persistent world.
 
-Designed for **game producers, brand leaders, experiential marketers, and puzzle enthusiasts**, every game loop doubles as a natural, non-intrusive surface for **real-world collectibles, retail/event cipher codes, co-branded card drops, referral-driven guilds, and sustained player retention**.
+Designed for **game producers, brand leaders, experiential marketers, and puzzle enthusiasts**, every game loop doubles as a natural, non-intrusive surface for **real-world collectibles, retail/event cipher codes, co-branded card drops, referral-driven guilds, and sustained player retention**. Use the header **Player / Producer** view toggle inside the app to switch between the streamlined player experience and producer-only tabs (**Safety**, **Architecture**, and **TBD**).
 
+> **Audio Overview:** [Listen to the Five Signets Audio Overview](https://notebooklm.link.google/aeXZIWJ09N9s) — a quick spoken walkthrough of the concept, game loops, and partnership angle (also available directly inside the **Vault Atlas** hero in Producer view).
+>
 > **Note for Prospective Clients & Partners:** While the Signet House names, puzzle design, and core game concepts are **human-generated**, the current visual artwork is **AI-generated and should be considered FPO (for placement only)**. *The Five Signets* framework is designed to be modular and adaptable to a wide range of third-party IP, brand campaigns, and marketing use-cases.
 >
 > **Contact & Collaboration:** Built by [@VincentKovar](https://github.com/VincentKovar) — reach out on GitHub for partnerships, custom brand activations, or production development inquiries.
@@ -175,6 +177,27 @@ Built around anthropologist **Robin Dunbar’s cognitive social layers**, the **
 - **Archive (150 Cap)** — **3 Circles chartered within a single House**. Largest cohesive group before cognitive cohesion breaks down.
 - **The Charter Split (Cap: 150)** — When an Archive hits capacity, it charters a sibling Archive within the same House rather than bloating; existing **Quorums (5)** and **Chapters (15)** migrate intact to preserve player bonds while resetting the social ceiling.
 - **Live Multi-Channel Chat Dock**: Global Plaza, Trade Bazaar, and private Archive/Guild channels plus instant friend discovery.
+
+### 6. House Discovery Quiz (`Find My House`)
+- **Symbolic Visual Assessment (Ages 8–14)**: A short, 6–7 prompt personality test combining illustrated scenes and symbolic visual choices (subtle *Kolb* learning-style inspiration with an *Alethiometer*-style symbolic vibe) to match players to one of the Five Signet Houses.
+- **Guest Preview & Account Attachment**: Visitors can preview the quiz as guests from **Vault Atlas** (`Find My House · 2-minute visual quiz`, right beside the always-visible **Instructions · How to play** link) or take it directly under the **Sign In** button during account activation to attach their House result.
+- **Collaboration-First Outcomes**: Results celebrate each House’s strengths and gently suggest partnering with teammates from other Houses to form balanced **Quorums (5)**—plus **one free House switch** after the first result.
+
+### 7. Player / Producer View Toggle & Producer Blueprints
+A header **Player / Producer** toggle tailors navigation to the audience without duplicating the app:
+- **Player View**: Shows **Vault Atlas**, **Card Arena**, **Seal Chambers**, **Trade**, **Community**, **Store**, and **Instructions**—automatically redirecting back to **Vault Atlas** if you switch out of a Producer-only tab.
+- **Producer View**: Unlocks three additional strategy tabs alongside contextual Producer tools (including the **Audio Overview** panel inside **Vault Atlas**):
+  - **Safety** — Layered verification flow, COPPA readiness checklist, and comms/economy safeguards.
+  - **Architecture** — Platform design shift, modular rollout plan, and partner integration roadmap.
+  - **TBD** — Future development one-pager exploring *Five Signets: Live Action*.
+
+### 8. TBD — Future Development: *Five Signets: Live Action*
+Located immediately after **Instructions** in **Producer View only**, the **TBD** tab presents an animated, one-page concept overview for a lightweight, real-world companion game (similar in spirit to *Pokémon GO* and *Ingress*):
+- **Interactive Corridor Preview**: Stylized SVG neighborhood map with clickable Signet Site beacons, **Play/Pause** pulse animation, and a **2D Calm** reduced-motion fallback toggle.
+- **House-to-Landmark Mapping**: Maps public places (parks, libraries, plazas, museums, cafes) directly to the Five Signets for daily draws, Wax boosts, mini-puzzles, and temporary digital banners.
+- **Geospatial & POI Data Stack + Overpass turbo Sample**: Filterable 2026 comparison table covering **Overture Maps Foundation**, **OpenStreetMap & Overpass API**, **Foursquare Places API (FSQ OS Places)**, **Google Maps Platform (3D Tiles & `gmp-map-3d`)**, and **Niantic Spatial Platform (VPS / VPS2)**—paired with a click-to-zoom **Overpass turbo Sample** screenshot (`public/assets/live-ops-map.png`).
+- **Four-Phase Development Roadmap**: Interactive timeline moving from a Week 1–2 paper/map-pin prototype and Week 3–6 browser PWA MVP through Week 7–10 House Control rivalry and optional flagship AR events.
+- **Safety, Accessibility & Cost Guardrails**: Public ground only, zero-cost open data before metered APIs, a fast 2D fallback, **age-tailored sites per account**, and **parent-approved play hours**, highlighted in both the hero banner and bottom guardrails with a direct **See Safety Tab For More Info** link.
 
 ---
 
@@ -341,25 +364,33 @@ npm run build
 ├── firebase-blueprint.json           # Data model schema specification
 ├── firebase-applet-config.json       # Firebase client config (sanitized)
 ├── public/assets/
-│   ├── signet_and_seal_preview.gif # Lightweight animated gameplay preview for GitHub README
+│   ├── live-ops-map.png              # Overpass turbo Sample screenshot shown on the Producer TBD tab
+│   ├── signet_and_seal_preview.gif   # Lightweight animated gameplay preview for GitHub README
 │   ├── signet_and_seal_trailer_poster.jpg
 │   └── aistudio/                     # Signet Ring showcase illustrations & screenshots
 └── src/
-    ├── App.tsx                       # App shell, navigation & Explorer Ledger modal
-    ├── assets/images/                # House backgrounds, Vault Epic & Prism Relic art
-    ├── context/GameSessionContext.tsx # Auth, Firestore listeners & WebSocket state sync
-    ├── data/inkboundCatalog.ts       # 5 Signet Houses, 30 Cards, 4 Relics & 25 Clue Vaults
+    ├── App.tsx                       # App shell, Player/Producer toggle, navigation & Explorer Ledger
+    ├── assets/images/                # House backgrounds, Vault Epic, quiz visuals & Prism Relic art
+    ├── context/GameSessionContext.tsx # Auth, Firestore listeners, quiz transactions & WebSocket sync
+    ├── data/
+    │   ├── inkboundCatalog.ts        # 5 Signet Houses, 30 Cards, 4 Relics & 25 Clue Vaults
+    │   └── houseQuizData.ts          # Symbolic prompts & House scoring for Find My House
     └── components/
-        ├── VaultAtlas.tsx            # 25-Vault tracker, Physical Cards modal, Packs & Relics
+        ├── VaultAtlas.tsx            # 25-Vault tracker, Audio Overview, quick links, Packs & Relics
+        ├── HouseDiscoveryQuiz.tsx    # 6–7 prompt visual House test with guest preview & 1 free switch
+        ├── QuizSymbols.tsx           # Symbolic illustrated SVG badges for House Discovery Quiz
         ├── CardArena.tsx             # Solo & Multiplayer Best-of-3 Card Arena + Deck Builder
         ├── CardVisual.tsx            # House-coordinated Imprint, Writ, Relic & Vault Epic renderer
         ├── CoopPuzzles.tsx           # 3 Real-Time WebSocket Co-op Seal Chambers
         ├── TradeBazaar.tsx           # Escrow Marketplace & Direct 1:1 Player Swaps
         ├── GuildsHub.tsx             # Community / Archive Hall & Explorer Directory
         ├── DunbarPodExplorer.tsx     # Interactive Quorum -> Chapter -> Circle -> Archive diagram
-        ├── SecurityGuide.tsx         # Safety tab: Comms safeguards, Tier notes & Safe Charter Split
+        ├── SecurityGuide.tsx         # Safety tab (Producer): Comms safeguards, Tier notes & Safe Split
+        ├── ArchitectureGuide.tsx     # Architecture tab (Producer): System shift & rollout roadmap
+        ├── LiveActionTbd.tsx         # TBD tab (Producer): Live Action concept, stack table & roadmap
         ├── LayeredVerificationDiagram.tsx # Interactive 3-layer verification flow (TruAnon broker)
         ├── CoppaReadinessChecklist.tsx    # localStorage-persisted 10-item COPPA launch tracker
+        ├── FirestoreSetupModal.tsx   # Instructional 4-step Firebase & Firestore hookup guide
         ├── SocialDrawer.tsx          # Bottom-right live chat & friend request dock
         ├── HouseSymbol.tsx           # Vector emblems for all 5 Signet Houses
         └── InstructionsGuide.tsx     # Interactive Field Manual, Play-Flow & Trailer Player
@@ -376,6 +407,12 @@ Interested in adapting **Signet & Seal: 25 Vaults** for a brand promotion, live 
 ---
 
 ## Changelog
+
+### Producer TBD Live Action Overview, House Quiz, View Toggle & Demo Sanitization (Dec 25, 2026)
+- **Producer-Only `TBD` Tab — *Five Signets: Live Action* (`src/components/LiveActionTbd.tsx`, `src/App.tsx`, `public/assets/live-ops-map.png`)**: Added the animated one-page future development overview directly after **Instructions** in Producer view only. Includes an interactive SVG corridor preview (**Live Pulse** / **2D Calm** reduced-motion toggle), 5-House landmark mapping, a filterable 2026 geospatial data stack table (**Overture Maps Foundation**, **OpenStreetMap & Overpass API**, **Foursquare Places API / FSQ OS Places**, **Google Maps Platform 3D Tiles & `gmp-map-3d`**, **Niantic Spatial Platform VPS / VPS2**), a click-to-zoom **Overpass turbo Sample** screenshot, a four-phase development roadmap, and **Safety & Accessibility** notes (public sites only, 2D fallback, **age-tailored accounts**, and **parent-approved hours**) repeated in the hero box with a **See Safety Tab For More Info** link.
+- **Player / Producer View Toggle & Vault Atlas Quick Links (`src/App.tsx`, `src/components/VaultAtlas.tsx`)**: Documented the **Player / Producer** header toggle that restricts **Safety**, **Architecture**, and **TBD** to Producer view (redirecting cleanly to **Vault Atlas** when switching to Player view). Added the always-visible **Instructions · How to play** link beside **Find My House** and surfaced the **Audio Overview** link in both Vault Atlas (Producer view) and the README Executive Overview.
+- **House Discovery Quiz (`src/components/HouseDiscoveryQuiz.tsx`, `src/components/QuizSymbols.tsx`, `src/data/houseQuizData.ts`, `src/context/GameSessionContext.tsx`)**: Built the 6–7 prompt visual and symbolic House test for ages 8–14 (subtle Kolb learning-style inspiration, Alethiometer-inspired symbols) with guest preview, Sign-In activation attachment, atomic one-time House switching, and positive cross-House Quorum teammate guidance.
+- **Demo-Safe Firebase Config & Hookup Guide (`firebase-applet-config.json`, `src/lib/firebase.ts`, `src/components/FirestoreSetupModal.tsx`, `.env.example`)**: Replaced real project IDs and keys with instructional placeholders so the demo reveals zero secrets, added placeholder guards for clean offline preview mode, and added an in-app 4-step Firestore setup guide.
 
 ### Community Nested Pods, Safety Tab & COPPA Readiness Tooling (Dec 20, 2026)
 - **Navigation Renamed for Clarity (`src/App.tsx`)**: Renamed top-level **Guilds** tab to **Community** and added/renamed **Safety** (desktop nav, mobile nav strip, and active location labels).
