@@ -27,7 +27,7 @@ export const HOUSE_META: Record<HouseId, HouseMeta> = {
     pillBg: 'bg-amber-600',
     loreSummary:
       'Founded in the desert observatories of Heliopolis under a five-pointed sun crest, House Solis preserves golden astrolabes and sun-wards that mend wounded allies and unlock ancient locks.',
-    playstyle: 'Protective Sentinels, Healing Writs & Wax Surge',
+    playstyle: 'Protective Gatekeepers, Healing Writs & Wax Surge',
   },
   lumen: {
     id: 'lumen',
