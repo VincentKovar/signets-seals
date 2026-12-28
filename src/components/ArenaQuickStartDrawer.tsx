@@ -158,7 +158,7 @@ export const ArenaQuickStartDrawer: React.FC<ArenaQuickStartDrawerProps> = ({ op
                 </ol>
               </div>
 
-              {/* Quick Status Guide: Exerted vs. Sealed Shut */}
+              {/* Quick Status Guide: Stamped vs. Sealed Shut */}
               <div className="space-y-2.5">
                 <h3 className="text-xs font-bold text-stone-600">{copy.statusHeading}</h3>
                 <div className="space-y-2">

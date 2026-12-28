@@ -52,28 +52,28 @@ export const QUICK_START_CONTENT: Record<QuickStartLang, QuickStartContent> = {
       {
         number: '3',
         title: 'Play Cards',
-        body: 'Spend your Wax to play heroes (Agents), spells (Writs), or Relics from your hand. The number in the top corner is the Wax cost.',
+        body: 'Spend your Wax to play Imprints (characters), Writs (spells), or Relics from your hand. The number in the top corner is the Wax cost.',
       },
       {
         number: '4',
-        title: 'Get Clues or Battle',
-        body: 'Click a ready hero on your board to grab Clues toward 20 — OR click a tired (Exerted) enemy hero to battle them and knock them out!',
+        title: 'Crack a Seal or Intercept',
+        body: 'Click a ready Imprint on your board to Crack a Seal for Clues toward 20 — OR click a Stamped enemy Imprint to Intercept and defeat it!',
       },
       {
         number: '5',
         title: 'Defend & End Turn',
-        body: 'Keep strong heroes ready if you want to stay safe — tired heroes can be battled by your opponent. Hit "End Turn" when you are done.',
+        body: 'Keep strong Imprints ready if you want to stay safe — Stamped Imprints can be Intercepted by your opponent. Hit "End Turn" when you are done.',
       },
     ],
     statusHeading: 'Quick Status Guide',
     statuses: [
       {
-        label: 'Exerted (Tired)',
-        meaning: 'This card already acted. It stands back up at the start of your next turn.',
+        label: 'Stamped (Used)',
+        meaning: 'This card already acted. It lifts upright at the start of your next turn.',
       },
       {
         label: 'Sealed Shut',
-        meaning: 'Locked for 1 turn! A Sealed card cannot get Clues or battle until your turn ends.',
+        meaning: 'Locked for 1 turn! A Sealed Shut card cannot Crack a Seal or Intercept until your turn ends.',
       },
     ],
     tradeTitle: 'Want to Swap Cards?',
@@ -107,28 +107,28 @@ export const QUICK_START_CONTENT: Record<QuickStartLang, QuickStartContent> = {
       {
         number: '3',
         title: 'Joue tes cartes',
-        body: 'Dépense ta Cire pour poser des héros (Agents), des sorts ou des reliques. Le chiffre en haut indique le coût en Cire.',
+        body: 'Dépense ta Cire pour poser des Imprints (personnages), des Writs ou des reliques. Le chiffre en haut indique le coût en Cire.',
       },
       {
         number: '4',
-        title: 'Cherche des Indices ou attaque',
-        body: 'Clique sur un héros prêt pour gagner des Indices vers 20 — OU défie un héros adverse fatigué (Exerted) pour le vaincre !',
+        title: 'Brise un Sceau ou Intercepte',
+        body: 'Clique sur un Imprint prêt pour briser un Sceau (Indices vers 20) — OU Intercepte un Imprint adverse estampé (Stamped) pour le vaincre !',
       },
       {
         number: '5',
         title: 'Défends et termine ton tour',
-        body: 'Garde tes héros solides debout pour te protéger : seuls les héros fatigués peuvent être défiés. Clique sur « End Turn » quand tu as fini.',
+        body: 'Garde tes Imprints solides prêts pour te protéger : seuls les Imprints estampés (Stamped) peuvent être Interceptés. Clique sur « End Turn » quand tu as fini.',
       },
     ],
     statusHeading: 'États des cartes',
     statuses: [
       {
-        label: 'Fatiguée (Exerted)',
+        label: 'Estampée (Stamped)',
         meaning: 'Cette carte a déjà agi. Elle se redresse au début de ton prochain tour.',
       },
       {
         label: 'Scellée (Sealed Shut)',
-        meaning: 'Bloquée pendant 1 tour ! Elle ne peut ni chercher d’Indices ni attaquer avant la fin de ton tour.',
+        meaning: 'Bloquée pendant 1 tour ! Elle ne peut ni briser un Sceau ni Intercepter avant la fin de ton tour.',
       },
     ],
     tradeTitle: 'Envie d’échanger des cartes ?',
@@ -162,28 +162,28 @@ export const QUICK_START_CONTENT: Record<QuickStartLang, QuickStartContent> = {
       {
         number: '3',
         title: 'カードを出す',
-        body: 'ワックスを使ってヒーロー（Agent）や魔法、レリックを場に出そう。右上の数字が必要なワックスです。',
+        body: 'ワックスを使ってインプリント（Imprint）やリット、レリックを場に出そう。右上の数字が必要なワックスです。',
       },
       {
         number: '4',
-        title: '手がかりを集めるか、バトルする',
-        body: '起きているヒーローを選ぶと手がかりゲット！または、お休み中（Exerted）の相手ヒーローに勝負をしかけられます。',
+        title: 'シールを開くか、インターセプト',
+        body: '起きているインプリントを選ぶと手がかりゲット！または、押印ずみ（Stamped）の相手インプリントにインターセプトできます。',
       },
       {
         number: '5',
         title: '守ってターン終了',
-        body: 'お休み中のカードは相手にねらわれやすいよ。強いヒーローを残して、「End Turn」で交代しよう。',
+        body: '押印ずみ（Stamped）のカードは相手にねらわれやすいよ。強いインプリントを残して、「End Turn」で交代しよう。',
       },
     ],
     statusHeading: 'カードの状態',
     statuses: [
       {
-        label: 'お休み中 (Exerted)',
+        label: '押印ずみ (Stamped)',
         meaning: 'このターンは行動ずみ。次の自分のターンでまた起き上がります。',
       },
       {
         label: '封印 (Sealed Shut)',
-        meaning: '1ターンおあずけ！自分のターンが終わるまで、手がかり集めもバトルもできません。',
+        meaning: '1ターンおあずけ！自分のターンが終わるまで、シール開きもインターセプトもできません。',
       },
     ],
     tradeTitle: 'カードを交換したい？',
@@ -217,28 +217,28 @@ export const QUICK_START_CONTENT: Record<QuickStartLang, QuickStartContent> = {
       {
         number: '3',
         title: 'Juega cartas',
-        body: 'Gasta tu Cera para poner héroes (Agents), hechizos o reliquias en la mesa. El número arriba muestra su costo de Cera.',
+        body: 'Gasta tu Cera para poner Imprints (personajes), Writs o reliquias en la mesa. El número arriba muestra su costo de Cera.',
       },
       {
         number: '4',
-        title: 'Consigue Pistas o batalla',
-        body: 'Haz clic en un héroe listo para sumar Pistas hacia 20, o desafía a un héroe rival cansado (Exerted) para derrotarlo.',
+        title: 'Rompe un Sello o Intercepta',
+        body: 'Haz clic en un Imprint listo para sumar Pistas hacia 20, o Intercepta a un Imprint rival sellado (Stamped) para derrotarlo.',
       },
       {
         number: '5',
         title: 'Defiende y termina tu turno',
-        body: 'Los héroes cansados pueden ser atacados. Deja héroes fuertes listos y presiona «End Turn» cuando termines.',
+        body: 'Los Imprints usados (Stamped) pueden ser Interceptados. Deja Imprints fuertes listos y presiona «End Turn» cuando termines.',
       },
     ],
     statusHeading: 'Guía rápida de estados',
     statuses: [
       {
-        label: 'Cansada (Exerted)',
+        label: 'Estampada (Stamped)',
         meaning: 'Ya actuó en este turno. Se vuelve a levantar al empezar tu próximo turno.',
       },
       {
         label: 'Sellada (Sealed Shut)',
-        meaning: '¡Bloqueada por 1 turno! No puede conseguir Pistas ni pelear hasta que termine tu turno.',
+        meaning: '¡Bloqueada por 1 turno! No puede romper un Sello ni Interceptar hasta que termine tu turno.',
       },
     ],
     tradeTitle: '¿Quieres intercambiar cartas?',
@@ -272,28 +272,28 @@ export const QUICK_START_CONTENT: Record<QuickStartLang, QuickStartContent> = {
       {
         number: '3',
         title: 'Jogue cartas',
-        body: 'Gaste Cera para colocar heróis (Agents), feitiços ou relíquias na mesa. O número no topo é o custo de Cera.',
+        body: 'Gaste Cera para colocar Imprints (personagens), Writs ou relíquias na mesa. O número no topo é o custo de Cera.',
       },
       {
         number: '4',
-        title: 'Pegue Pistas ou batalhe',
-        body: 'Clique em um herói pronto para ganhar Pistas rumo a 20 — OU desafie um herói rival cansado (Exerted) para derrotá-lo!',
+        title: 'Quebre um Selo ou Intercepte',
+        body: 'Clique em um Imprint pronto para ganhar Pistas rumo a 20 — OU Intercepte um Imprint rival carimbado (Stamped) para derrotá-lo!',
       },
       {
         number: '5',
         title: 'Defenda e passe a vez',
-        body: 'Heróis cansados podem ser desafiados. Deixe heróis fortes prontos e clique em “End Turn” ao terminar.',
+        body: 'Imprints carimbados (Stamped) podem ser Interceptados. Deixe Imprints fortes prontos e clique em “End Turn” ao terminar.',
       },
     ],
     statusHeading: 'Status das cartas',
     statuses: [
       {
-        label: 'Cansada (Exerted)',
+        label: 'Carimbada (Stamped)',
         meaning: 'Já agiu neste turno. Ela volta a ficar pronta no começo do seu próximo turno.',
       },
       {
         label: 'Selada (Sealed Shut)',
-        meaning: 'Travada por 1 turno! Não pode pegar Pistas nem batalhar até o fim do seu turno.',
+        meaning: 'Travada por 1 turno! Não pode quebrar um Selo nem Interceptar até o fim do seu turno.',
       },
     ],
     tradeTitle: 'Quer trocar cartas?',

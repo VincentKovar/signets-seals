@@ -147,13 +147,13 @@ Every subsystem feeds directly into the others, turning solo card players into p
 
 ### 2. Signet Card Arena
 A streamlined, strategic digital trading card game inspired by modern ink-resource battlers with custom treasure-hunt mechanics:
-- **Match & Series Win Condition — Best-of-3 (Race to 20 Clues)**: Exert ready **Imprints** to quest for Clue pips toward 20, or challenge opposing exerted Imprints. First player to 20 Clues wins the match; winning **2 out of 3 matches** wins the series and unlocks the next sealed even Vault (`#02` → `#24`).
-- **Signet Wax Resource**: Meltable cards (marked with a golden cost ring) can be melted once per turn to permanently raise Max Signet Wax.
+- **Match & Series Win Condition — Best-of-3 (Race to 20 Clues)**: Stamp ready **Imprints** to **Crack a Seal** for Clue pips toward 20, or **Intercept** opposing **Stamped** Imprints using **Strike** vs. **Guard**. First player to 20 Clues wins the match; winning **2 out of 3 matches** wins the series and unlocks the next sealed even Vault (`#02` → `#24`).
+- **Signet Wax Resource**: **Wax-Ready** cards (marked with a golden cost ring) can be melted once per turn to permanently raise Max Signet Wax.
 - **Custom Mechanics**:
   - **Cipher-Shift**: Play evolved Imprints onto existing same-House Imprints at a reduced Wax cost—ready immediately.
-  - **Resonance Writs**: Invoke action cards for `0` Wax by exerting a ready Imprint of equal or higher cost.
+  - **Resonance Writs**: Invoke action cards for `0` Wax by Stamping a ready Imprint of equal or higher cost.
   - **Clue-Lock Charges**: Certain cards add Clue-Lock charges; reaching 3 charges bursts for **+2 Bonus Clues & Draw 1**.
-  - **Keywords**: *Sentinel*, *Ward*, *Evasive*, and *Support*.
+  - **Keywords**: *Gatekeeper*, *Cipher-Veiled*, *Cipher-Swift*, *Quick-Stamp*, and *Co-Sign*.
 - **House-Coordinated Art & Vault Epics**: Imprints, Writs, and Relics feature color-coordinated illustrations for each of the five Houses, while top-tier **Vault Epic** cards stand out with gold borders, shimmer trim, and bespoke hero/prism art.
 - **Dual Modes & Deck Builder**: Battle the **Rival Archivist** solo immediately or host/join live **WebSocket Multiplayer Tables**, using custom 20–24 card decks forged from your Codex.
 
@@ -209,11 +209,11 @@ Located immediately after **Instructions** in **Producer View only**, the **TBD*
 
 | House | Color | Signet Emblem | Signature Mechanic & Lore | Artwork |
 | :--- | :--- | :--- | :--- | :---: |
-| **House Solis** | **Gold** (`#D97706`) | Five-pointed solar crest | High-Willpower *Sentinel* & *Support* guardians who protect allies and generate steady Clues. | <img src="src/assets/images/card_art_solis_1797020931006.jpg" width="96" alt="House Solis Card Art" /> |
+| **House Solis** | **Gold** (`#D97706`) | Five-pointed solar crest | High-Guard *Gatekeeper* & *Co-Sign* guardians who protect allies and generate steady Clues. | <img src="src/assets/images/card_art_solis_1797020931006.jpg" width="96" alt="House Solis Card Art" /> |
 | **House Lantern** | **Silver** (`#64748B`) | Lighthouse beacon tower with twin outward beams | Card draw, deck scrying, and *Clue-Lock* bursts triggered by precision timing. | <img src="src/assets/images/card_art_lumen_1797020933643.jpg" width="96" alt="House Lantern Card Art" /> |
-| **House Verdant** | **Green** (`#059669`) | Symmetrical three-branched oak rooted on a baseline | Accelerates Signet Wax ramp, sustains board presence, and deploys early *Evasive* scouts. | <img src="src/assets/images/card_art_verdant_1797020933812.jpg" width="96" alt="House Verdant Card Art" /> |
-| **House Cairn** | **Very Dark Grey** (`#27272A`) | Three tapered flat stones balanced vertically | *Ward* protection, *Cipher-Shift* evolutions, and hand disruption from hidden trails. | <img src="src/assets/images/card_art_umbra_1797020932423.jpg" width="96" alt="House Cairn Card Art" /> |
-| **House Anvil** | **Rusty Red** (`#A93226`) | Stylized anvil | Aggressive challengers, Strength-boosting *Resonance Writs*, and rapid tempo pressure. | <img src="src/assets/images/card_art_crimson_1797020932936.jpg" width="96" alt="House Anvil Card Art" /> |
+| **House Verdant** | **Green** (`#059669`) | Symmetrical three-branched oak rooted on a baseline | Accelerates Signet Wax ramp, sustains board presence, and deploys early *Cipher-Swift* scouts. | <img src="src/assets/images/card_art_verdant_1797020933812.jpg" width="96" alt="House Verdant Card Art" /> |
+| **House Cairn** | **Very Dark Grey** (`#27272A`) | Three tapered flat stones balanced vertically | *Cipher-Veiled* protection, *Cipher-Shift* evolutions, and hand disruption from hidden trails. | <img src="src/assets/images/card_art_umbra_1797020932423.jpg" width="96" alt="House Cairn Card Art" /> |
+| **House Anvil** | **Rusty Red** (`#A93226`) | Stylized anvil | Aggressive *Quick-Stamp* Interceptors, Strike-boosting *Resonance Writs*, and rapid tempo pressure. | <img src="src/assets/images/card_art_crimson_1797020932936.jpg" width="96" alt="House Anvil Card Art" /> |
 
 <details>
   <summary><strong>Explore Featured Signet Ring Artworks (Verdant, Cairn &amp; Anvil)</strong></summary>
@@ -249,7 +249,7 @@ The visual system balances **sunlit botanical warmth** with **high-contrast jewe
 | **Arena Felt** | Emerald Table | `#17644E` → `#0D4133` | Duel tabletop surface framed by warm oak (`#A56936`) |
 | **Card & Panel Surface** | Parchment White | `#FFFFFF` | Elevated cards, ledgers, and clean readable containers |
 | **Ink Typography** | Slate Charcoal | `#1E2430` | Primary body and heading text |
-| **Currency & Clues** | Amber Wax | `#D97706` | Wax balances, Clue pips, and Meltable cost rings |
+| **Currency & Clues** | Amber Wax | `#D97706` | Wax balances, Clue pips, and Wax-Ready cost rings |
 
 ---
 
@@ -407,6 +407,13 @@ Interested in adapting **Signet & Seal: 25 Vaults** for a brand promotion, live 
 ---
 
 ## Changelog
+
+### Seal & Cipher Lexicon Overhaul (Dec 28, 2026)
+- **Centralized Terminology & Keyword Reminders (`src/data/signetsGlossary.ts`)**: Created a single player-facing glossary mapping familiar TCG terms to original *Five Signets* Seal & Cipher language while keeping **Race to 20 Clues**, deck sizes (`20–24`), card IDs, replay exports, and Firestore schemas 100% backwards-compatible.
+- **Original Keywords & Stats Across Catalog, Arena & Guides**: Renamed *Exerted* → **Stamped** (clearly distinct from **Sealed Shut**), *Quest* → **Crack a Seal**, *Challenge* → **Intercept**, *Meltable* → **Wax-Ready**, *Strength / Willpower* → **Strike / Guard**, *Ward* → **Cipher-Veiled**, *Evasive* → **Cipher-Swift**, *Rush* → **Quick-Stamp**, *Sentinel* → **Gatekeeper**, and *Support* → **Co-Sign** across `src/data/inkboundCatalog.ts`, `src/components/CardVisual.tsx`, `src/components/CardArena.tsx` (plus keyword reminder lines in the Card Inspector and unified `Imprint` terminology), `src/components/InstructionsGuide.tsx` (with Quick Lexicon grid), `src/components/HowToComicPanel.tsx`, all 5 languages in `src/data/arenaQuickStart.ts` (EN/FR/JA/ES/PT-BR), producer briefs, and `README.md`.
+
+### Expanded Card Arena Soundscape (Dec 26, 2026)
+- **Layered Web Audio Foley & Opponent Cadence (`src/lib/soundFx.ts`, `src/components/CardArena.tsx`)**: Upgraded core synthesized sounds with crisp parchment snaps, card-draw slides, warm wax-seal drops, brass/wood clicks for **Melt a Card** and attacker selection/cancel, defeat drops when Imprints leave play, polite double-buzz illegal-move alerts, distinct turn-handoff chimes, a gentle descending match-loss motif, staggered lower-pitched bot/multiplayer opponent cues, and `localStorage`-persisted mute state.
 
 ### Producer TBD Live Action Overview, House Quiz, View Toggle & Demo Sanitization (Dec 25, 2026)
 - **Producer-Only `TBD` Tab — *Five Signets: Live Action* (`src/components/LiveActionTbd.tsx`, `src/App.tsx`, `public/assets/live-ops-map.png`)**: Added the animated one-page future development overview directly after **Instructions** in Producer view only. Includes an interactive SVG corridor preview (**Live Pulse** / **2D Calm** reduced-motion toggle), 5-House landmark mapping, a filterable 2026 geospatial data stack table (**Overture Maps Foundation**, **OpenStreetMap & Overpass API**, **Foursquare Places API / FSQ OS Places**, **Google Maps Platform 3D Tiles & `gmp-map-3d`**, **Niantic Spatial Platform VPS / VPS2**), a click-to-zoom **Overpass turbo Sample** screenshot, a four-phase development roadmap, and **Safety & Accessibility** notes (public sites only, 2D fallback, **age-tailored accounts**, and **parent-approved hours**) repeated in the hero box with a **See Safety Tab For More Info** link.

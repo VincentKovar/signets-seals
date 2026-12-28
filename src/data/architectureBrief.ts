@@ -118,7 +118,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     capability: 'Keyword Coverage & Layer Resolution',
     todayStatus: 'Partial',
     todayDetail:
-      'Catalog labels Ward, Evasive, Rush, Sentinel, Cipher-Shift, Resonance, and Clue-Lock—but most engine definitions currently carry empty effects arrays.',
+      'Catalog labels Cipher-Veiled, Cipher-Swift, Quick-Stamp, Gatekeeper, Cipher-Shift, Resonance, and Clue-Lock—but most engine definitions currently carry empty effects arrays.',
     targetStatus: 'Full Parity',
     targetDetail:
       'Every catalog keyword implemented as executable modifiers checked inside legality guards, targeting filters, and deterministic layer ordering.',
@@ -369,7 +369,7 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
       'Close the gap between prototype convenience and trustworthy execution before expanding content or marketing spend.',
     deliverables: [
       'Move duel resolution onto the server: clients submit GameCommand intents, server runs RulesEngine and filters private hand/deck data.',
-      'Implement executable DSL handlers for all 7 printed keywords (Ward, Evasive, Rush, Sentinel, Cipher-Shift, Resonance, Clue-Lock).',
+      'Implement executable DSL handlers for all 7 printed keywords (Cipher-Veiled, Cipher-Swift, Quick-Stamp, Gatekeeper, Cipher-Shift, Resonance, Clue-Lock).',
       'Wire the 14 existing edge-case assertions into automated CI alongside JSON card-schema validation and engine-version tags.',
       'Add structured error logging and attach MatchReplay IDs to failed commands and bug reports.',
     ],

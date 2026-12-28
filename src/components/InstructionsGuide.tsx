@@ -20,6 +20,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { HOUSE_META } from '../data/inkboundCatalog';
+import { KEYWORD_REMINDERS, LEXICON_REFERENCE_ROWS } from '../data/signetsGlossary';
 import type { HouseId } from '../types/game';
 import { HouseSymbol } from './HouseSymbol';
 import { DunbarPodExplorer } from './DunbarPodExplorer';
@@ -280,7 +281,7 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({
                 </div>
                 <p className="text-xs text-stone-700 leading-relaxed">
                   Every card features artwork color-coordinated to its Signet House across three playable deck
-                  archetypes: <strong>Imprints</strong> (characters that Quest &amp; Challenge),{' '}
+                  archetypes: <strong>Imprints</strong> (characters that Crack Seals &amp; Intercept),{' '}
                   <strong>Resonance Writs</strong> (scroll-crested spells), and <strong>Deck Relic Cards</strong>{' '}
                   (key-crested artifact cards that stay in play). Top <strong>Vault Epic</strong> cards stand out with
                   gold borders, shimmer trim, and bespoke hero art. These are separate from the 6{' '}
@@ -357,10 +358,10 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({
 
             <div className="space-y-2 text-sm text-stone-700 leading-relaxed">
               <p>
-                <strong>Turn Structure:</strong> At the start of your turn, all your exerted Imprints ready upright,
+                <strong>Turn Structure:</strong> At the start of your turn, all your Stamped Imprints lift upright,
                 your Signet Wax refills to maximum, and you draw 1 card. Click any card’s{' '}
                 <Eye className="w-3.5 h-3.5 inline-block mx-0.5 text-stone-600" /> inspect icon to view full artwork
-                and lore, or click <strong>End Turn</strong> when ready.
+                and keyword reminders, or click <strong>End Turn</strong> when ready.
               </p>
             </div>
 
@@ -371,22 +372,21 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({
                   Signet Wax Resource (1 per Turn)
                 </div>
                 <p className="text-xs text-stone-700 leading-relaxed">
-                  Cards with a <strong>golden ring</strong> around their cost are Meltable. Click{' '}
-                  <strong>Melt a Card</strong> and pick one from your hand to permanently increase your Max Wax by +1.
-                  (<strong>Sealed Shut</strong> means a different thing: a card is locked for 1 turn and cannot act until
-                  its owner’s turn ends.)
+                  Cards with a <strong>golden ring</strong> around their cost are <strong>Wax-Ready</strong>. Click{' '}
+                  <strong>Melt a Card</strong> and pick one from your hand to permanently raise Max Wax by +1.
+                  (<strong>Sealed Shut</strong> is separate: a card locked by an opponent until its owner’s turn ends.)
                 </p>
               </div>
 
               <div className="bg-amber-50/75 border border-amber-200 rounded-xl p-4 space-y-1.5">
                 <div className="text-xs font-bold text-amber-800 flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4" />
-                  Questing vs. Challenging
+                  Cracking a Seal vs. Intercepting
                 </div>
                 <p className="text-xs text-stone-700 leading-relaxed">
-                  Imprints set for 1 turn after being played. Once ready, click an Imprint on your board to{' '}
-                  <strong>Quest</strong> for Clue pips toward 20, or <strong>Challenge</strong> an opponent’s exerted
-                  Imprint.
+                  Imprints settle for 1 turn after being played. Once ready, Stamp an Imprint on your board to{' '}
+                  <strong>Crack a Seal</strong> for Clue pips toward 20, or <strong>Intercept</strong> an opponent’s{' '}
+                  <strong>Stamped</strong> Imprint using <strong>Strike</strong> vs. <strong>Guard</strong>.
                 </p>
               </div>
 
@@ -397,7 +397,7 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({
                 </div>
                 <p className="text-xs text-stone-700 leading-relaxed">
                   <strong>Cipher-Shift</strong> Imprints play onto an existing same-House Imprint at reduced cost and are
-                  ready immediately. <strong>Writs</strong> can be invoked for 0 Wax by exerting a ready Imprint of
+                  ready immediately. <strong>Writs</strong> can be invoked for 0 Wax by Stamping a ready Imprint of
                   equal or higher cost.
                 </p>
               </div>
@@ -405,13 +405,32 @@ export const InstructionsGuide: React.FC<InstructionsGuideProps> = ({
               <div className="bg-emerald-50/75 border border-emerald-200 rounded-xl p-4 space-y-1.5">
                 <div className="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
                   <KeyRound className="w-4 h-4" />
-                  Clue-Lock, Sentinel, Ward &amp; Evasive
+                  Seal &amp; Cipher Keywords
                 </div>
                 <p className="text-xs text-stone-700 leading-relaxed">
-                  <strong>Clue-Lock</strong> adds Clue-Lock charges—3 charges trigger{' '}
-                  <strong>+2 Bonus Clues &amp; Draw 1</strong>. Sentinels block challenges first; Ward blocks enemy
-                  Writs; Evasive requires Evasive challengers.
+                  <strong>Clue-Lock</strong> builds 3 charges for <strong>+2 Bonus Clues &amp; Draw 1</strong>.{' '}
+                  <strong>Gatekeeper</strong> intercepts first; <strong>Cipher-Veiled</strong> blocks enemy Writs;{' '}
+                  <strong>Cipher-Swift</strong> requires Cipher-Swift interceptors; <strong>Quick-Stamp</strong>{' '}
+                  intercepts on turn played; <strong>Co-Sign</strong> lends Strike to an ally when Cracking a Seal.
                 </p>
+              </div>
+            </div>
+
+            <div className="border border-stone-200 rounded-xl p-4 bg-stone-50/70 space-y-2.5">
+              <div className="text-xs font-bold text-stone-900">Five Signets Quick Lexicon</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2 text-xs">
+                {LEXICON_REFERENCE_ROWS.map((row) => (
+                  <div key={row.term} className="leading-snug text-stone-700">
+                    <strong className="text-stone-900">{row.term}:</strong> {row.meaning}
+                  </div>
+                ))}
+              </div>
+              <div className="pt-2 border-t border-stone-200/80 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5 text-[11px] text-stone-600">
+                {Object.entries(KEYWORD_REMINDERS).map(([kw, desc]) => (
+                  <div key={kw} className="leading-snug">
+                    <strong className="text-stone-800">{kw}:</strong> {desc}
+                  </div>
+                ))}
               </div>
             </div>
 

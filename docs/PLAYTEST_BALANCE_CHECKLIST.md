@@ -10,8 +10,8 @@ Use this checklist while playtesting 20-card decks across the five Signet Houses
 
 ## House Identity & Matchups
 - [ ] **Test Solis (tempo & Clues) paired with Lantern (control & Sealed Shut):** Check if `Sealed Shut` + fast Clue generation locks opponents out of Intercepting too easily.
-- [ ] **Test Verdant (growth & Wax) paired with Cairn (resilience & defense):** Verify whether high-Willpower Cairn Agents survive Intercepts long enough to out-value aggressive decks.
-- [ ] **Test Anvil (combat & damage) against fast Clue-racing decks:** Confirm Anvil's Intercept-heavy gameplan can punish exerted Agents before the opponent hits 20 Clues.
+- [ ] **Test Verdant (growth & Wax) paired with Cairn (resilience & defense):** Verify whether high-Guard Cairn Imprints survive Intercepts long enough to out-value aggressive decks.
+- [ ] **Test Anvil (combat & damage) against fast Clue-racing decks:** Confirm Anvil's Intercept-heavy gameplan can punish Stamped Imprints before the opponent hits 20 Clues.
 - [ ] **Spot auto-include & dead cards across all 5 houses:** Tag any card you always play on curve (potential nerf) and any card you only ever Seal for Wax (potential buff or cost drop).
 
 ## Edge Cases & UI Feel

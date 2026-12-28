@@ -35,6 +35,7 @@ import { HouseSymbol } from './HouseSymbol';
 import { ArenaQuickStartDrawer } from './ArenaQuickStartDrawer';
 import { HowToComicPanel } from './HowToComicPanel';
 import { soundFx } from '../lib/soundFx';
+import { getKeywordReminder, SIGNET_TERMS } from '../data/signetsGlossary';
 import {
   CLUES_TO_WIN,
   ENGINE_CARD_CATALOG,
@@ -225,7 +226,7 @@ function derivePostGameSummary(state: GameState) {
 
 function explainRejection(state: GameState, cmd: GameCommand): string {
   if (state.phase === 'GAME_OVER') return 'Match is already over. Start a new match to play again.';
-  if (state.phase === 'WAITING_FOR_TARGET') return 'Choose a highlighted Agent target first.';
+  if (state.phase === 'WAITING_FOR_TARGET') return 'Choose a highlighted Imprint target first.';
   if (cmd.type !== 'APPLY_EFFECT' && state.activePlayerId !== cmd.playerId) {
     return 'Wait for your turn before acting.';
   }
@@ -257,28 +258,28 @@ function explainRejection(state: GameState, cmd: GameCommand): string {
     case 'CRACK_SEAL': {
       const card = state.cards[cmd.instanceId];
       if (!card || card.ownerId !== cmd.playerId || card.zone !== 'play') {
-        return 'Only your cards in play can be cracked for Clues.';
+        return 'Only your cards in play can Crack a Seal for Clues.';
       }
       if (card.sealedShut) return 'This card is Sealed Shut and cannot act this turn.';
-      if (card.exerted) return 'This card is already exerted.';
-      return 'Unable to crack this seal right now.';
+      if (card.exerted) return 'This card is already Stamped this turn.';
+      return 'Unable to Crack this Seal right now.';
     }
     case 'INTERCEPT': {
       const attacker = state.cards[cmd.attackerId];
       const defender = state.cards[cmd.defenderId];
-      if (!attacker || !defender) return 'Select two Agents in play to intercept.';
+      if (!attacker || !defender) return 'Select two Imprints in play to Intercept.';
       if (attacker.zone !== 'play' || defender.zone !== 'play') {
-        return 'Both Agents must be in play to intercept.';
+        return 'Both Imprints must be in play to Intercept.';
       }
-      if (attacker.sealedShut) return 'Your Agent is Sealed Shut and cannot intercept.';
-      if (attacker.exerted) return 'Your Agent is already exerted.';
-      if (!defender.exerted) return 'You may only Intercept exerted opposing Agents.';
+      if (attacker.sealedShut) return 'Your Imprint is Sealed Shut and cannot Intercept.';
+      if (attacker.exerted) return 'Your Imprint is already Stamped this turn.';
+      if (!defender.exerted) return 'You may only Intercept Stamped opposing Imprints.';
       const aDef = getEngineDef(attacker.definitionId);
       const dDef = getEngineDef(defender.definitionId);
       if (aDef?.type !== 'AGENT' || dDef?.type !== 'AGENT') {
-        return 'Only Agents can perform or be targeted by an Intercept.';
+        return 'Only Imprints can perform or be targeted by an Intercept.';
       }
-      return 'Unable to intercept right now.';
+      return 'Unable to Intercept right now.';
     }
     case 'END_TURN':
       return 'Cannot end turn right now.';
@@ -337,7 +338,7 @@ export const CardArena: React.FC = () => {
   const [inkMode, setInkMode] = useState(false);
   const [selectedAttackerId, setSelectedAttackerId] = useState<string | null>(null);
   const [shakingKey, setShakingKey] = useState<string | null>(null);
-  const [soundMuted, setSoundMuted] = useState(false);
+  const [soundMuted, setSoundMuted] = useState(() => soundFx.muted);
   const [replayModalJson, setReplayModalJson] = useState<string | null>(null);
   const [replayModalFilename, setReplayModalFilename] = useState('');
   const [replayCopied, setReplayCopied] = useState(false);
@@ -441,6 +442,7 @@ export const CardArena: React.FC = () => {
 
       if (next === prev) {
         if (!options?.silentReject) {
+          soundFx.playIllegalMove();
           notify(explainRejection(prev, command));
         }
         if (options?.shakeKey) {
@@ -480,7 +482,8 @@ export const CardArena: React.FC = () => {
           : rulesEngine.provideTarget(prev, targetId);
 
       if (next === prev) {
-        notify('Select one of the highlighted Agents in play.');
+        soundFx.playIllegalMove();
+        notify('Select one of the highlighted Imprints in play.');
         if (options?.shakeKey) triggerShake(options.shakeKey);
         return false;
       }
@@ -505,7 +508,33 @@ export const CardArena: React.FC = () => {
       state: Partial<WireDuelState> | null;
     };
     if (room.roomId === activeMpRoomId && room.state && room.state.engineState) {
+      const prevState = gameStateRef.current;
       const nextState = room.state.engineState;
+      const mySeatNow = localSeat;
+      const oppSeatNow: 'p1' | 'p2' = mySeatNow === 'p1' ? 'p2' : 'p1';
+      if (
+        metaRef.current.matchId === (room.state.matchId || metaRef.current.matchId) &&
+        prevState !== nextState &&
+        !nextState.winnerId
+      ) {
+        if (prevState.activePlayerId === oppSeatNow && nextState.activePlayerId === mySeatNow) {
+          soundFx.playTurnChime(true);
+          soundFx.playCardDraw(0.11);
+        } else if (prevState.activePlayerId === oppSeatNow && nextState.activePlayerId === oppSeatNow) {
+          const prevOpp = prevState.players[oppSeatNow];
+          const nextOpp = nextState.players[oppSeatNow];
+          if (nextOpp.clues > prevOpp.clues) {
+            soundFx.playBotQuestLore();
+          } else if (nextOpp.maxWax > prevOpp.maxWax) {
+            soundFx.playBotInkDrop();
+          } else if (nextOpp.zones.play.length > prevOpp.zones.play.length) {
+            soundFx.playBotCardSnap();
+          }
+          if (nextState.players[mySeatNow].zones.play.length < prevState.players[mySeatNow].zones.play.length) {
+            soundFx.playCardDefeat(0.12);
+          }
+        }
+      }
       gameStateRef.current = nextState;
       setGameState(nextState);
       const nextMeta: ArenaMeta = {
@@ -518,7 +547,7 @@ export const CardArena: React.FC = () => {
       metaRef.current = nextMeta;
       setMeta(nextMeta);
     }
-  }, [activeDuelPayload, activeMpRoomId]);
+  }, [activeDuelPayload, activeMpRoomId, localSeat]);
 
   // Capture roomId only from rooms created/joined by this client and not already left
   useEffect(() => {
@@ -566,6 +595,8 @@ export const CardArena: React.FC = () => {
     const lossesAfter = wonMatch ? arenaSeries.losses : arenaSeries.losses + 1;
     if (wonMatch) {
       soundFx.playVaultUnlock();
+    } else {
+      soundFx.playMatchLoss();
     }
     void recordArenaMatchResult(wonMatch).then((res) => {
       setSeriesOutcome({
@@ -587,6 +618,12 @@ export const CardArena: React.FC = () => {
 
     botTimerRef.current = setTimeout(() => {
       const botMeta = metaRef.current.p2;
+      let botSfxOffset = 0;
+      const nextBotDelay = (step = 0.16) => {
+        const at = Math.min(botSfxOffset, 1.25);
+        botSfxOffset += step;
+        return at;
+      };
 
       // Resolve any pending target left from a previous step first
       const resolvePendingForBot = () => {
@@ -602,11 +639,21 @@ export const CardArena: React.FC = () => {
           const chosen = oppTarget || ids[0];
           if (!chosen) break;
           selectPendingTarget(chosen, {
+            onAccepted: (next) => {
+              const tgt = next.cards[chosen];
+              const delay = nextBotDelay(0.14);
+              if (tgt?.ownerId === 'p1') {
+                soundFx.playBotClash(delay);
+                if (tgt.zone !== 'play') soundFx.playCardDefeat(delay + 0.14);
+              } else {
+                soundFx.playBotCardSnap(delay);
+              }
+            },
             buildLog: (next) => {
               const tgt = next.cards[chosen];
               const tgtDef = tgt ? getEngineDef(tgt.definitionId) : undefined;
               return {
-                text: `${botMeta.name} targeted ${tgtDef?.name || 'an Agent'}.`,
+                text: `${botMeta.name} targeted ${tgtDef?.name || 'an Imprint'}.`,
                 house: botMeta.house,
               };
             },
@@ -625,6 +672,7 @@ export const CardArena: React.FC = () => {
           { type: 'SEAL_CARD', playerId: 'p2', instanceId: sealCandidate },
           {
             silentReject: true,
+            onAccepted: () => soundFx.playBotInkDrop(nextBotDelay(0.16)),
             buildLog: () => ({
               text: `${botMeta.name} melted ${sealDef?.name || 'a card'} (+1 Max Wax).`,
               house: botMeta.house,
@@ -648,6 +696,7 @@ export const CardArena: React.FC = () => {
           { type: 'PLAY_CARD', playerId: 'p2', instanceId: playableId },
           {
             silentReject: true,
+            onAccepted: () => soundFx.playBotCardSnap(nextBotDelay(0.16)),
             buildLog: () => ({
               text: `${botMeta.name} played ${def?.name || 'a card'}.`,
               house: botMeta.house,
@@ -696,8 +745,17 @@ export const CardArena: React.FC = () => {
             },
             {
               silentReject: true,
+              onAccepted: (next) => {
+                const clashDelay = nextBotDelay(0.2);
+                soundFx.playBotClash(clashDelay);
+                const defDead = next.cards[lethalTarget.instanceId]?.zone !== 'play';
+                const atkDead = next.cards[agentId]?.zone !== 'play';
+                if (defDead || atkDead) {
+                  soundFx.playCardDefeat(clashDelay + 0.14);
+                }
+              },
               buildLog: () => ({
-                text: `${botMeta.name}'s ${aDef?.name || 'Agent'} intercepted ${tDef?.name || 'an Agent'}!`,
+                text: `${botMeta.name}'s ${aDef?.name || 'Imprint'} intercepted ${tDef?.name || 'an Imprint'}!`,
                 house: botMeta.house,
               }),
             }
@@ -708,8 +766,9 @@ export const CardArena: React.FC = () => {
             { type: 'CRACK_SEAL', playerId: 'p2', instanceId: agentId },
             {
               silentReject: true,
+              onAccepted: () => soundFx.playBotQuestLore(nextBotDelay(0.18)),
               buildLog: () => ({
-                text: `${botMeta.name}'s ${aDef?.name || 'Agent'} cracked a seal for +${aDef?.cluesValue ?? 0} Clues.`,
+                text: `${botMeta.name}'s ${aDef?.name || 'Imprint'} cracked a Seal for +${aDef?.cluesValue ?? 0} Clues.`,
                 house: botMeta.house,
               }),
             }
@@ -725,7 +784,11 @@ export const CardArena: React.FC = () => {
         { type: 'END_TURN', playerId: 'p2' },
         {
           silentReject: true,
-          onAccepted: () => soundFx.playCardSnap(),
+          onAccepted: () => {
+            const handoffDelay = nextBotDelay(0.18);
+            soundFx.playTurnChime(true, handoffDelay);
+            soundFx.playCardDraw(handoffDelay + 0.11);
+          },
         }
       );
     }, 850);
@@ -764,6 +827,7 @@ export const CardArena: React.FC = () => {
     setGameState(fresh.gameState);
     setMeta(fresh.meta);
     soundFx.playCardSnap();
+    soundFx.playCardDraw(0.08);
   };
 
   const handleRestartBot = () => startSoloMatch(rivalHouse);
@@ -797,7 +861,7 @@ export const CardArena: React.FC = () => {
         onAccepted: (next) => {
           soundFx.playCardSnap();
           if (next.phase === 'WAITING_FOR_TARGET') {
-            notify(`Choose a highlighted Agent in play to resolve ${visual.name}.`);
+            notify(`Choose a highlighted Imprint in play to resolve ${visual.name}.`);
           }
         },
         buildLog: () => ({
@@ -833,12 +897,14 @@ export const CardArena: React.FC = () => {
 
     // Toggle attacker selection when opposing Agents are exerted so player can Intercept or Crack Seal
     if (selectedAttackerId === inst.instanceId) {
+      soundFx.playSelectAttacker(false);
       setSelectedAttackerId(null);
       return;
     }
 
     const def = getEngineDef(inst.definitionId);
     if (def?.type === 'AGENT' && !inst.exerted && !inst.sealedShut && hasExertedOpponents) {
+      soundFx.playSelectAttacker(true);
       setSelectedAttackerId(inst.instanceId);
       return;
     }
@@ -874,7 +940,7 @@ export const CardArena: React.FC = () => {
           soundFx.playQuestLore();
         },
         buildLog: () => ({
-          text: `${meMeta.name}'s ${visual?.name || 'Agent'} cracked a seal for +${def?.cluesValue ?? 0} Clues.`,
+          text: `${meMeta.name}'s ${visual?.name || 'Imprint'} cracked a Seal for +${def?.cluesValue ?? 0} Clues.`,
           house: meMeta.house,
         }),
       }
@@ -887,7 +953,12 @@ export const CardArena: React.FC = () => {
     if (isWaitingForTarget) {
       selectPendingTarget(target.instanceId, {
         shakeKey: target.instanceId,
-        onAccepted: () => soundFx.playChallengeClash(),
+        onAccepted: (next) => {
+          soundFx.playChallengeClash();
+          if (next.cards[target.instanceId]?.zone !== 'play') {
+            soundFx.playCardDefeat(0.14);
+          }
+        },
         buildLog: () => ({
           text: `${meMeta.name} targeted ${targetVisual.name}.`,
           house: meMeta.house,
@@ -911,14 +982,19 @@ export const CardArena: React.FC = () => {
       },
       {
         shakeKey: target.instanceId,
-        onAccepted: () => {
+        onAccepted: (next) => {
           setSelectedAttackerId(null);
           soundFx.playChallengeClash();
+          const defDead = next.cards[target.instanceId]?.zone !== 'play';
+          const atkDead = next.cards[selectedAttackerId]?.zone !== 'play';
+          if (defDead || atkDead) {
+            soundFx.playCardDefeat(0.14);
+          }
         },
         buildLog: (prev, next) => {
           const defStillInPlay = next.cards[target.instanceId]?.zone === 'play';
-          const prevName = attackerVisual?.name || 'Agent';
-          const tgtName = targetVisual.name || prev.cards[target.instanceId]?.definitionId || 'Agent';
+          const prevName = attackerVisual?.name || 'Imprint';
+          const tgtName = targetVisual.name || prev.cards[target.instanceId]?.definitionId || 'Imprint';
           return {
             text: !defStillInPlay
               ? `${meMeta.name}'s ${prevName} defeated ${tgtName} in an Intercept!`
@@ -938,7 +1014,7 @@ export const CardArena: React.FC = () => {
         onAccepted: () => {
           setInkMode(false);
           setSelectedAttackerId(null);
-          soundFx.playCardSnap();
+          soundFx.playTurnChime(false);
         },
       }
     );
@@ -1071,8 +1147,12 @@ export const CardArena: React.FC = () => {
   };
 
   const toggleMute = () => {
-    soundFx.muted = !soundMuted;
-    setSoundMuted(!soundMuted);
+    const nextMuted = !soundMuted;
+    soundFx.setMuted(nextMuted);
+    setSoundMuted(nextMuted);
+    if (!nextMuted) {
+      soundFx.playSelectAttacker(true);
+    }
   };
 
   const deckIds = privateAccount?.activeDeck || DEFAULT_STARTER_DECK;
@@ -1401,11 +1481,11 @@ export const CardArena: React.FC = () => {
               {isWaitingForTarget ? (
                 <span className="text-amber-300 font-semibold flex items-center gap-1">
                   <Crosshair className="w-3.5 h-3.5" />
-                  Select a highlighted Agent to target!
+                  Select a highlighted Imprint to target!
                 </span>
               ) : selectedAttackerId ? (
                 <span className="text-amber-300 font-semibold">
-                  Click an exerted opposing Imprint to Intercept!
+                  Click a Stamped opposing Imprint to Intercept!
                 </span>
               ) : null}
             </div>
@@ -1501,7 +1581,10 @@ export const CardArena: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSelectedAttackerId(null)}
+                    onClick={() => {
+                      soundFx.playSelectAttacker(false);
+                      setSelectedAttackerId(null);
+                    }}
                     className="px-2.5 py-1 bg-emerald-900 hover:bg-emerald-800 text-xs rounded-md cursor-pointer"
                   >
                     Cancel
@@ -1511,7 +1594,7 @@ export const CardArena: React.FC = () => {
               {isWaitingForTarget && (
                 <div className="text-xs text-amber-200 flex items-center gap-1.5 font-semibold">
                   <Crosshair className="w-3.5 h-3.5" />
-                  Select any highlighted Agent on either board to finish resolving.
+                  Select any highlighted Imprint on either board to finish resolving.
                 </div>
               )}
             </div>
@@ -1570,7 +1653,11 @@ export const CardArena: React.FC = () => {
                 <button
                   type="button"
                   disabled={!isMyTurn || isWaitingForTarget || me.sealedThisTurn}
-                  onClick={() => setInkMode((v) => !v)}
+                  onClick={() => {
+                    const next = !inkMode;
+                    soundFx.playSealToggle(next);
+                    setInkMode(next);
+                  }}
                   className={`px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
                     inkMode
                       ? 'bg-sky-500 text-white border-sky-300'
@@ -1852,24 +1939,38 @@ export const CardArena: React.FC = () => {
                 {inspectedCard.archetype === 'glimmer' && (
                   <div className="flex items-center gap-4 text-sm font-mono-nums font-bold bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5">
                     <span className="flex items-center gap-1 text-rose-700">
-                      <Swords className="w-4 h-4" /> {inspectedCard.strength} Strength
+                      <Swords className="w-4 h-4" /> {inspectedCard.strength} {SIGNET_TERMS.strike}
                     </span>
                     <span className="flex items-center gap-1 text-sky-700">
-                      <Shield className="w-4 h-4" /> {inspectedCard.willpower} Willpower
+                      <Shield className="w-4 h-4" /> {inspectedCard.willpower} {SIGNET_TERMS.guard}
                     </span>
                     <span className="flex items-center gap-1 text-amber-700">
-                      <Sparkles className="w-4 h-4" /> {inspectedCard.loreValue} Clues
+                      <Sparkles className="w-4 h-4" /> {inspectedCard.loreValue} {SIGNET_TERMS.clues}
                     </span>
                   </div>
                 )}
 
                 <div className="space-y-2">
                   <div className="text-xs font-semibold text-stone-500">
-                    {inspectedCard.keywords.length > 0 ? inspectedCard.keywords.join(' · ') : 'Card Rules'} · Meltable into Wax
+                    {inspectedCard.keywords.length > 0 ? inspectedCard.keywords.join(' · ') : 'Card Rules'} ·{' '}
+                    {inspectedCard.inkable ? `${SIGNET_TERMS.waxReady} (Melt for Wax)` : SIGNET_TERMS.notWaxReady}
                   </div>
                   <p className="text-sm text-stone-800 leading-relaxed bg-amber-50/60 border border-amber-200/80 rounded-xl p-3.5">
                     {inspectedCard.abilityText}
                   </p>
+                  {inspectedCard.keywords.some((kw) => getKeywordReminder(kw)) && (
+                    <div className="space-y-1 pt-0.5">
+                      {inspectedCard.keywords.map((kw) => {
+                        const reminder = getKeywordReminder(kw);
+                        if (!reminder) return null;
+                        return (
+                          <div key={kw} className="text-[11px] text-stone-600 leading-snug">
+                            <strong className="text-stone-800">{kw}:</strong> {reminder}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                   <p className="text-xs text-stone-600 italic leading-relaxed">
                     “{inspectedCard.loreSnippet}”
                   </p>

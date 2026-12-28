@@ -5,10 +5,11 @@ export type CardArchetype = 'glimmer' | 'canto' | 'relic';
 export type CardRarity = 'Common' | 'Uncommon' | 'Rare' | 'Vault Epic';
 
 export type KeywordAbility =
-  | 'Rush'
-  | 'Ward'
-  | 'Evasive'
-  | 'Sentinel'
+  | 'Quick-Stamp'
+  | 'Cipher-Veiled'
+  | 'Cipher-Swift'
+  | 'Gatekeeper'
+  | 'Co-Sign'
   | 'Cipher-Shift'
   | 'Resonance'
   | 'Clue-Lock';

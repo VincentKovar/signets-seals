@@ -8,7 +8,7 @@ export const HOW_TO_COMIC_PDF_URL =
 const COMIC_PAGES = [
   { page: 1, label: 'Start & 5 Steps', src: '/assets/how-to-comic/page-1.jpg', alt: 'How to Comic page 1: Meet Maya and Leo, race to 20 Clues, and the 5-step turn overview.' },
   { page: 2, label: 'Melt & Sealed Shut', src: '/assets/how-to-comic/page-2.jpg', alt: 'How to Comic page 2: Stand and refill, Melt a Card for Wax, play cards, and Sealed Shut lock.' },
-  { page: 3, label: 'Clues & Battle', src: '/assets/how-to-comic/page-3.jpg', alt: 'How to Comic page 3: Seal breaks next turn, grab Clues or battle Exerted heroes, keep defenders Ready.' },
+  { page: 3, label: 'Clues & Battle', src: '/assets/how-to-comic/page-3.jpg', alt: 'How to Comic page 3: Seal breaks next turn, Crack a Seal for Clues or Intercept Stamped Imprints, keep defenders Ready.' },
   { page: 4, label: 'Win & Trade', src: '/assets/how-to-comic/page-4.jpg', alt: 'How to Comic page 4: Hit 20 Clues to open Vault #02 and swap spare cards in the Trade tab.' },
   { page: 5, label: 'Live Treasure Hunts', src: '/assets/how-to-comic/page-5.jpg', alt: 'How to Comic page 5: Adapt Five Signets for brands, physical Puzzle Cards, and pop-up Co-op Seal Chambers.' },
 ] as const;

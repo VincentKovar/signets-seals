@@ -120,7 +120,7 @@ export const CardVisual: React.FC<CardVisualProps> = ({
           selected ? 'ring-4 ring-[#D1357A] -translate-y-1.5 shadow-lg' : ''
         } ${onClick ? 'hover:-translate-y-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D1357A]' : 'cursor-default'}`}
       >
-        {/* Top Bar: Wax Cost + Meltable ring + Name */}
+        {/* Top Bar: Wax Cost + Wax-Ready ring + Name */}
         <div
           className={`flex items-center justify-between gap-1.5 px-2.5 shrink-0 text-white ${
             compact ? 'h-8' : 'h-9'
@@ -131,7 +131,7 @@ export const CardVisual: React.FC<CardVisualProps> = ({
               className={`${compact ? 'w-5 h-5 text-[11px]' : 'w-6 h-6 text-xs'} rounded-full flex items-center justify-center font-mono-nums font-bold shrink-0 ${
                 card.inkable ? 'ring-2 ring-amber-300 bg-black/30 text-amber-200' : 'bg-black/25 text-white/90'
               }`}
-              title={card.inkable ? 'Meltable (Can be melted into Signet Wax)' : 'Non-Meltable'}
+              title={card.inkable ? 'Wax-Ready (Melt for +1 Max Signet Wax)' : 'Not Wax-Ready'}
             >
               {card.cost}
             </span>
@@ -220,14 +220,14 @@ export const CardVisual: React.FC<CardVisualProps> = ({
           >
             <HouseSymbol house={card.house} className="w-3.5 h-3.5" color={meta.accentHex} />
           </div>
-          {/* Exerted / Sealed Shut banner */}
+          {/* Stamped / Sealed Shut banner */}
           {(sealedShut || exerted) && (
             <div
               className={`absolute inset-x-0 bottom-0 text-[10px] font-mono-nums text-center py-0.5 ${
                 sealedShut ? 'bg-rose-950/90 text-rose-200' : 'bg-stone-900/80 text-amber-200'
               }`}
             >
-              {sealedShut && exerted ? 'EXERTED · SEALED' : sealedShut ? 'SEALED SHUT' : 'EXERTED'}
+              {sealedShut && exerted ? 'STAMPED · SEALED' : sealedShut ? 'SEALED SHUT' : 'STAMPED'}
             </div>
           )}
         </div>
@@ -247,7 +247,10 @@ export const CardVisual: React.FC<CardVisualProps> = ({
                 {card.abilityText}
               </p>
             ) : (
-              <p className="h-4 text-[10px] font-medium text-stone-600 truncate mt-0.5">
+              <p
+                className="h-4 text-[10px] font-medium tracking-[-0.01em] text-stone-600 truncate mt-0.5"
+                title={card.keywords.length > 0 ? card.keywords.join(' · ') : undefined}
+              >
                 {card.keywords.length > 0 ? card.keywords.join(' · ') : card.archetype === 'canto' ? 'Resonance Writ' : card.archetype === 'relic' ? 'Vault Relic' : 'Expedition Imprint'}
               </p>
             )}
@@ -257,13 +260,13 @@ export const CardVisual: React.FC<CardVisualProps> = ({
           <div className="flex items-center justify-between pt-1 border-t border-stone-100 text-xs font-mono-nums font-bold min-h-[22px] shrink-0">
             {card.archetype === 'glimmer' ? (
               <div className="flex items-center gap-2">
-                <span className={`flex items-center gap-0.5 ${isPowerBuffed ? 'text-amber-600' : 'text-rose-700'}`} title="Strength">
+                <span className={`flex items-center gap-0.5 ${isPowerBuffed ? 'text-amber-600' : 'text-rose-700'}`} title="Strike">
                   <Swords className="w-3.5 h-3.5" />
                   {currentStrength}
                 </span>
                 <span
                   className={`flex items-center gap-0.5 ${damage > 0 ? 'text-amber-600' : 'text-sky-700'}`}
-                  title="Willpower"
+                  title="Guard"
                 >
                   <Shield className="w-3.5 h-3.5" />
                   {currentWillpower}
@@ -276,7 +279,7 @@ export const CardVisual: React.FC<CardVisualProps> = ({
             )}
 
             {card.loreValue > 0 && (
-              <span className="flex items-center gap-0.5 text-amber-700" title="Clues per Quest">
+              <span className="flex items-center gap-0.5 text-amber-700" title="Clues per Crack">
                 <Sparkles className="w-3.5 h-3.5" />
                 {card.loreValue}
               </span>
