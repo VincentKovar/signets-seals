@@ -87,6 +87,16 @@ Designed for **game producers, brand leaders, experiential marketers, and puzzle
       <sub><strong>9. House Store</strong> — Official Provisions &amp; Keepsakes</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" colspan="2" width="66%">
+      <img src="public/assets/aistudio/Screenshot_2026-12-28_at_2.49.33_PM_7d24abac.png" alt="Five Signets: Live Action (TBD) Producer View Tab" width="100%" /><br />
+      <sub><strong>10. Five Signets: Live Action (TBD — Producer View)</strong> — This tab describes converting Five Signets into a Pokémon GO–style real-world hunt. It can be tailored to include AR and includes parental controls, age-tailored accounts, and parent-approved play hours.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="public/assets/live-pulse-corridor.svg" alt="Live Pulse Interactive Corridor Preview animation" width="100%" /><br />
+      <sub><strong>Live Pulse — Interactive Corridor Preview</strong> — Animated 5-House loop showing 50–100m GPS unlock radii and public POI digital traces.</sub>
+    </td>
+  </tr>
 </table>
 
 ---
